@@ -48,6 +48,13 @@ class BenchmarkConfig:
     baseline_model_path: str | None = None
     bootstrap_samples: int = 500
     memory_safety_factor: float = 1.5
+    # Optional PEFT (LoRA) scenarios next to every zero-shot model that supports them.
+    #   include_peft:       add one "<model>+peft" scenario per eligible ready model
+    #   peft_experimental:  also plan models TabTune marks experimental for PEFT (may fall back or fail)
+    #   peft_models:        optional allow-list of base model names; None means every eligible model
+    include_peft: bool = False
+    peft_experimental: bool = False
+    peft_models: list[str] | None = None
 
 
 @dataclass
@@ -68,6 +75,15 @@ class ModelPlan:
     processor_params: dict[str, Any] = field(default_factory=dict)
     prediction_batch_rows: int = 1024
     adaptations: list[str] = field(default_factory=list)
+    # "inference" (zero-shot) or "peft". A PEFT scenario is its own plan entry named
+    # "<base_model>+peft"; ``base_model`` is the TabTune registry name used to build the pipeline.
+    strategy: str = "inference"
+    base_model: str | None = None
+    training: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def registry_name(self) -> str:
+        return self.base_model or self.name
 
 
 @dataclass

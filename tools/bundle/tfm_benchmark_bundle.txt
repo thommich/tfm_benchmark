@@ -1,34 +1,34 @@
 @@@BUNDLE v1 tfm_benchmark
-@@@COMMIT 0e0af0c9a08941bcd8a5b8ad09da6b8288dc3fe5
+@@@COMMIT 2a9945c9f5bcbae5b650ec244de4bfa11183bc22
 @@@FILES 38
 @@@MANIFEST aff53124f968644dee98d53ec79a879b78b46b067d238c2d991363ff7f25d21f 78 .gitignore
-@@@MANIFEST 5bd1ab44c029f946cba18cb3f620c4235ffc235557a71ec800be651a5d18c060 11815 README.md
-@@@MANIFEST c717667947747607c868272e48f34b298b6f31a9dc70544e9213478330eadb88 7826 SAGEMAKER_FIRST_RUN_VALIDATION.md
+@@@MANIFEST 34ebc4db1132b0b2c68206dd85c2cde3a1ec9d708b2ea1a621a041fe1534d19c 14392 README.md
+@@@MANIFEST 83b955f2df13eadb7ec6279be5fb9ae774777d5ebf86bd07447849fbfdd992f2 8689 SAGEMAKER_FIRST_RUN_VALIDATION.md
 @@@MANIFEST f6c131fdd738efdcb29c2689922ec4f09564f1a9e218b8ce9ee328725f1a1f77 8172 notebooks/sagemaker_processing.ipynb
 @@@MANIFEST 1f813ac791149086d77545ad26cec68c7685c9189a94ab88d3ddeb0647b9ace5 819 pyproject.toml
 @@@MANIFEST 83f321b2328a0a10741c97869c3bf58cdd1279554724aea67fcaa5ece5c83f95 642 src/tabtune_baseline/__init__.py
 @@@MANIFEST bcff8cd1ea83c9631f1625c6edbf5237df7c45090c6ff8253008642255f36498 3059 src/tabtune_baseline/cloud_adapter.py
 @@@MANIFEST 2cc61e5056b5f757679b0820e66fda67e3799e816dad6a27b6b7ea3490aa2917 11002 src/tabtune_baseline/cloud_artifacts.py
-@@@MANIFEST 67472291e4204ac3a0330d98d2cfd587ad484053b1244c082c6fee14206214c4 3705 src/tabtune_baseline/cloud_catalog.py
+@@@MANIFEST 0aa2844b8459c794cce581d4450e453bb0e31c04a856b94d8426a171e9e08a02 3749 src/tabtune_baseline/cloud_catalog.py
 @@@MANIFEST da5d14e5d03a9d7c8d5ae88973df9651395a86f10956cbca91abb5e89c22295d 1116 src/tabtune_baseline/cloud_code.py
-@@@MANIFEST 38ba07ed6ec4764b54d5841310d4cd9da6c76dfa310778497b556d255807bd6a 9263 src/tabtune_baseline/cloud_estimate.py
-@@@MANIFEST f7a538d3468dab1e7828c3b6cbe5ee8d6a51987377d52f205457d235dd5e97ba 6046 src/tabtune_baseline/cloud_planning.py
+@@@MANIFEST 21d6589210af89f6f2067798c9780b8990410ae494f2e29d5cda605d2d01733f 12982 src/tabtune_baseline/cloud_estimate.py
+@@@MANIFEST 4993f6a7f09ae46274b82c79ff1f473cde32850ba38f2236908d6f69dfea597b 6820 src/tabtune_baseline/cloud_planning.py
 @@@MANIFEST 63df901982d2388cfa627b8416be8eecaeb8c68d038f5d550922fb125e454a98 5537 src/tabtune_baseline/cloud_preflight.py
 @@@MANIFEST 96d2351667efa9876bbf29531ece7c7160aabb437fc2cf63e143775423215b00 5624 src/tabtune_baseline/cloud_retry.py
 @@@MANIFEST 05afc227b726d45417e9724b63ebc556204c9ec78455306beae4bd033bd8d67f 10569 src/tabtune_baseline/cloud_runtime.py
 @@@MANIFEST 31e438cdaba5d369c72ddc47a30d16d41082e42d9a5d5f13a18c0be3b92ce75c 14625 src/tabtune_baseline/cloud_scheduler.py
 @@@MANIFEST 458aa8f6df0ca29be3325376557e50bb0b8b889fb504920a7b9308f13d3c4e45 6704 src/tabtune_baseline/cloud_store.py
-@@@MANIFEST 90d189b2d14cbce11de6005590a0e44dd8ca521743520ad0c2b3e17fef54e54a 6709 src/tabtune_baseline/cloud_worker.py
+@@@MANIFEST 6d3b627ccb27b3d66874bd18a72790e8406214b7e54861dc1f931f9db1d3ac2a 6859 src/tabtune_baseline/cloud_worker.py
 @@@MANIFEST cc442fa0a1c7be46de63c95fce8905a4d609858059a20c93cf7e8e2e095ec1f9 5899 src/tabtune_baseline/data/sa_east_1_processing_prices.json
 @@@MANIFEST d6ec6ba3d1c314b67ee796978a719937b6c9b0342888acd499b3e009c014a079 8355 src/tabtune_baseline/gbm.py
 @@@MANIFEST 52a454cad4a1c505d6384b23c647f82a0fcd59ede8274d9a2fbdcd94e5b51d6f 2473 src/tabtune_baseline/metrics.py
-@@@MANIFEST a937b214d26f8b4b9d8d82beeb20a623ae961854e27f1444aa932453ad5ad99d 9266 src/tabtune_baseline/models.py
-@@@MANIFEST 9efe5cd14ec8f724ce905d2e1f0f618c52619b34be77516176e36c16670ea54b 9216 src/tabtune_baseline/plan_io.py
-@@@MANIFEST 4a54c03843fb61343ed7d91a594b442ea4f3f84afd00b373622c4801e40ff60e 23419 src/tabtune_baseline/planning.py
+@@@MANIFEST 989c45fcd61d2ffcfe7af2f556be96fd71c620843fe75aa786a66e0220bdc499 10156 src/tabtune_baseline/models.py
+@@@MANIFEST 86e0d460469e0df6fb605b9eedc6bd23f9e8e002a2a091368948d80d1d7be11e 10135 src/tabtune_baseline/plan_io.py
+@@@MANIFEST f953a7c5685e304efa437049280cc5716920c3556f680ef6395079134aa0a992 26916 src/tabtune_baseline/planning.py
 @@@MANIFEST 328e2bf5cc819036f55b35186d71be565b1af3b5c6099c035391ead94a3378e0 1696 src/tabtune_baseline/processing_entry.py
-@@@MANIFEST 962f025b6d6203801e455f74247dbd03013af921c92e2f07e236852f2eda6d91 11705 src/tabtune_baseline/report.py
+@@@MANIFEST 44cf2fd8131058bf2a4e392e3e0d688d63c75dd5e6aea60b98f95b436c3da470 13770 src/tabtune_baseline/report.py
 @@@MANIFEST 06b83beee931bbe1383c0212b5e9a91e5ce7fc23321e5a835dabfe8c93ab4173 1950 src/tabtune_baseline/sagemaker.py
-@@@MANIFEST 20d24545b92af076ffb486936bbd61da12620b49a604217c474dc361fca7a476 10266 src/tabtune_baseline/worker.py
+@@@MANIFEST 7927f15395b038a4a15eb172becb248fd1081d602c3feadfd736db56d928ec06 18590 src/tabtune_baseline/worker.py
 @@@MANIFEST dcbf4fb9b9c858e8152ae9e71088d9d86e33c02b206afbf43d6079f56902a359 14271 tests/test_baseline.py
 @@@MANIFEST ad0e87edd840fccbe35211bd79c12fe7091108175097eac906b4113a71a4329c 3383 tests/test_cloud_adapter.py
 @@@MANIFEST c303641eb70bbe1fd55717891e48a4435bf29a9a8c606b07be9d707ce1c29db2 3687 tests/test_cloud_retry.py
@@ -50,7 +50,7 @@ dist/
 baseline-runs/
 
 @@@END
-@@@FILE 5bd1ab44c029f946cba18cb3f620c4235ffc235557a71ec800be651a5d18c060 11815 README.md
+@@@FILE 34ebc4db1132b0b2c68206dd85c2cde3a1ec9d708b2ea1a621a041fe1534d19c 14392 README.md
 # TFM benchmark: tabular foundation models vs your GBM
 
 A tool for credit-risk teams to compare a production-ready **gradient-boosting model (GBM)** against the **zero-shot tabular foundation models** in the installed TabTune registry, on the same out-of-time (OOT) sample. It runs on **Amazon SageMaker only** (planning in a CPU Studio kernel, inference in GPU Processing jobs in `sa-east-1`). Every model is scored on every OOT row; metrics are Gini (`2 × ROC AUC − 1`) with 95% bootstrap intervals, the paired Gini difference versus the GBM, KS and per-month Gini.
@@ -130,6 +130,18 @@ plan = load_plan("plan.json")       # validates the edits, re-estimates memory, 
 
 Only these fields may be edited: per model `context_rows` and `prediction_batch_rows` (never above the planned values), `model_params` (`batch_size`, `n_estimators`, `kv_cache`, `offload_mode`) and `status` (a ready model may be set to `"excluded"`), and per cloud model `pinned_instance`. A pinned instance is tried first and is rejected if its per-GPU VRAM or host RAM is below the estimate. Any other edit (data fingerprint, split, seed, features, licences, cloud settings) is rejected: re-plan instead. `load_plan` refreshes prices and the instance list of edited models and recomputes the plan identity; the data must still match at run time.
 
+### Optional PEFT (LoRA) scenarios
+
+`BenchmarkConfig(include_peft=True, early_stop_months=2)` adds one `<model>+peft` entry next to each zero-shot model that TabTune supports with LoRA (TabICL, OrionMSP, OrionBix, TabDPT, Mitra, TabFM). `peft_experimental=True` also plans TabPFN, ContextTab, MitraV2 and OrionMSPv1.5, which TabTune marks experimental; `peft_models=[...]` restricts the list. PEFT needs `early_stop_months >= 1`.
+
+- **Fair comparison:** adapters are fitted, and the context is taken, from the months **before** the early-stop months (the rows the GBM trains on). The early-stop months pick the epoch count. OOT is scored once, with the chosen epoch count, on the same rows and features as every other row of the report. Zero-shot models still use train + early-stop months as context, so the report states this difference.
+- **Epoch selection:** TabTune has no validation hook, so the planner proposes an `epoch_ladder` (default `[1, 2, 4, 8]`); each rung is a fresh fit with the same seed, scored on the early-stop months (at most `es_eval_rows`, a seeded sample), and the ladder stops after `patience` rungs without improvement. The best rung stays in memory; the rest are released.
+- **Proposed values (editable in the plan file):** LoRA `r=8, alpha=16, dropout=0.05`, `learning_rate=1e-4`, `support_size`/`query_size` 512/256 (capped by the context), `n_episodes=200` per epoch. These are starting points, not tuned values.
+- **Sizing:** the estimate takes the larger of context inference and one training episode (activations x3, attention maps, a second weights copy for the resident best rung). The worst-case ladder time is estimated and added to the cost; the planner trims the ladder to fit 80% of `max_runtime_seconds`. Both numbers are uncalibrated until a real run: `calibration.json` now records strategy, episode size, training seconds and steps.
+- **Safety:** TabTune silently falls back to full fine-tuning when LoRA cannot be applied. The worker inspects the network and fails the scenario if no LoRA parameters are active, so a fallback is never reported as PEFT.
+- **Plan file:** for `strategy: "peft"` entries you may also edit `tuning_params` (learning rate, episode sizes, `n_episodes`, `peft_config`, `epochs`) and `training` (`epoch_ladder`, `patience`, `es_eval_rows`); epochs are capped at 32 and `n_episodes` at 5000.
+- Not covered yet: spot instances and mid-training checkpoints (a PEFT job restarts from scratch on retry), PEFT inside cross-validation folds, and final inference with the early-stop months added to the context.
+
 ### Choosing the right instance the first time
 
 The plan recommends one instance per model (`CloudModelPlan.recommended_instance`, the cheapest priced GPU whose per-GPU VRAM, host RAM and disk cover the estimate) so that no GPU time is wasted on OOM retries.
@@ -161,7 +173,7 @@ python3.11 -m pip install -e ".[test]" && python3.11 -m pytest -q
 Unit tests use stub pipelines and fake S3; they download no checkpoints. `tests/test_real_smoke.py` is opt-in (`TABTUNE_REAL_SMOKE=1`) because it downloads weights.
 
 @@@END
-@@@FILE c717667947747607c868272e48f34b298b6f31a9dc70544e9213478330eadb88 7826 SAGEMAKER_FIRST_RUN_VALIDATION.md
+@@@FILE 83b955f2df13eadb7ec6279be5fb9ae774777d5ebf86bd07447849fbfdd992f2 8689 SAGEMAKER_FIRST_RUN_VALIDATION.md
 # First SageMaker Processing run: validation record
 
 Use this checklist for the first real run in `sa-east-1`. Keep AWS account IDs,
@@ -284,6 +296,18 @@ SDK requests do not substitute for them.
 ## Calibration (do this once per model set)
 
 After the smoke run, keep `calibration.json` from the run directory and pass it to the next `plan_sagemaker_baseline(..., calibration=...)`. Record, per model, the measured `peak_vram_reserved_gib` against the planned `vram_per_gpu_gib` estimate; if any measured peak exceeds the estimate, raise `memory_safety_factor` and report it.
+
+## PEFT scenarios (only when `include_peft=True`)
+
+Run after the zero-shot smoke passes, with one model (for example `peft_models=["TabICL"]`) on a small dataset
+with at least `early_stop_months=1`.
+
+- Confirm the job log shows LoRA being applied and `results.json` has `training.peft` with a nonzero
+  `lora_params` and a `trainable_fraction` well below 1. A run that reports full fine-tuning must fail, not complete.
+- Compare `training.rungs[*].train_seconds` with the planned `training_minutes`, and the measured
+  `peak_vram_reserved_gib` with the plan estimate; both are uncalibrated before this run. Feed `calibration.json` back in.
+- Check that `selected_epochs` and the rung AUCs make sense and that OOT scores exist exactly once
+  (`training.oot_scored_once`). The S3 prefix for the scenario contains a `+` in its name; confirm it uploads and resumes.
 
 @@@END
 @@@FILE f6c131fdd738efdcb29c2689922ec4f09564f1a9e218b8ce9ee328725f1a1f77 8172 notebooks/sagemaker_processing.ipynb
@@ -762,7 +786,7 @@ def finalize_run(plan: SageMakerPlan, state: dict, store, output_dir: Path) -> C
         staged.unlink(missing_ok=True)
 
 @@@END
-@@@FILE 67472291e4204ac3a0330d98d2cfd587ad484053b1244c082c6fee14206214c4 3705 src/tabtune_baseline/cloud_catalog.py
+@@@FILE 0aa2844b8459c794cce581d4450e453bb0e31c04a856b94d8426a171e9e08a02 3749 src/tabtune_baseline/cloud_catalog.py
 """Verified São Paulo Processing catalog and AWS bulk-price lookup."""
 
 from __future__ import annotations
@@ -828,7 +852,7 @@ def suitable_candidates(estimate: dict[str, Any], cloud: SageMakerConfig,
                         priced_at: str) -> list[InstanceCandidate]:
     candidates: list[InstanceCandidate] = []
     minutes = max(15.0, 15 + estimate["reference_rows"] / 20_000 +
-                  estimate["validation_rows"] / 50_000)
+                  estimate["validation_rows"] / 50_000) + (estimate.get("training_minutes") or 0.0)
     usable_disk = cloud.volume_size_gb - 10
     for row in catalog:
         rate = row.get("usd_per_hour")
@@ -877,7 +901,7 @@ def build_code_archive() -> bytes:
     return buffer.getvalue()
 
 @@@END
-@@@FILE 38ba07ed6ec4764b54d5841310d4cd9da6c76dfa310778497b556d255807bd6a 9263 src/tabtune_baseline/cloud_estimate.py
+@@@FILE 21d6589210af89f6f2067798c9780b8990410ae494f2e29d5cda605d2d01733f 12982 src/tabtune_baseline/cloud_estimate.py
 """Per-model GPU/host memory estimates, with measured-peak calibration.
 
 The planner recommends the cheapest instance whose per-GPU VRAM, host RAM and disk cover
@@ -950,6 +974,25 @@ def analytic_vram_gib(model_name: str, ctx: int, feats: int, batch: int,
         "floor_gib": arch.floor_gib, "activations_gib": round(activations, 3), "attention_gib": round(attention, 3)}
 
 
+TRAIN_ACT_FACTOR = 3.0      # saved activations + gradients versus a forward-only pass
+TRAIN_LAYERS = 12           # attention score maps kept for backward (generous)
+TRAIN_FIXED_GIB = 0.75      # LoRA weights, Adam state, allocator slack
+
+
+def analytic_training_vram_gib(arch_name: str, feats: int, tuning: dict[str, Any]) -> tuple[float, dict[str, float]]:
+    """Unscaled extra VRAM of one PEFT episode (support + query rows), on top of the weights floor."""
+    arch = PROFILES.get(arch_name, DEFAULT_ARCH)
+    episode = int(tuning.get("support_size", 512)) + int(tuning.get("query_size", 256))
+    groups = math.ceil(feats / arch.group)
+    acts = TRAIN_ACT_FACTOR * arch.live * arch.bytes_per * arch.dim * episode * groups / GIB
+    attention = TRAIN_LAYERS * episode * episode * arch.heads * 4 / GIB
+    # The best-so-far pipeline stays resident while the next ladder rung trains: one more weights copy.
+    extra = arch.floor_gib + TRAIN_FIXED_GIB
+    return acts + attention + extra, {"training_activations_gib": round(acts, 3),
+                                      "training_attention_gib": round(attention, 3),
+                                      "training_extra_gib": round(extra, 3)}
+
+
 def analytic_host_gib(profile: dict[str, Any], ctx: int, feats: int, model_name: str,
                       model_params: dict[str, Any] | None = None) -> float:
     row_bytes = max(1, profile["dataframe_bytes"] / profile["rows"])
@@ -985,9 +1028,16 @@ def calibration_records_from_results(results: dict[str, Any], plan_attempts: dic
         attempts = plan_attempts.get(model["name"]) or [{}]
         params = {k: v for k, v in (model.get("model_params") or {}).items()
                   if k in {"batch_size", "n_estimators", "kv_cache", "offload_mode"}}
+        tuning = {k: v for k, v in (model.get("tuning_params") or {}).items()
+                  if k in {"support_size", "query_size", "n_episodes", "epochs"}}
         records.append({
             "model": model["name"], "context_rows": model["context_rows"], "features": model["feature_count"],
             "batch_rows": model.get("prediction_batch_rows"), "model_params": params,
+            "strategy": model.get("strategy", "inference"), "tuning_params": tuning,
+            "seconds": model.get("seconds"), "training_seconds": (model.get("training") or {}).get("train_seconds"),
+            "train_steps": (model.get("training") or {}).get("total_steps"),
+            "es_eval_rows": (model.get("training") or {}).get("es_eval_rows"),
+            "scored_rows": model.get("scored_rows"),
             "peak_vram_reserved_gib": memory.get("peak_vram_reserved_gib"),
             "peak_vram_allocated_gib": memory.get("peak_vram_allocated_gib"),
             "peak_ram_gib": memory.get("peak_host_rss_gib"), "gpu_total_gib": memory.get("gpu_total_gib"),
@@ -999,11 +1049,20 @@ def estimate_model_resources(profile: dict[str, Any], context_rows: int, feature
                              batch_rows: int, model_name: str, *,
                              model_params: dict[str, Any] | None = None,
                              safety_factor: float = 1.5,
-                             calibration: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+                             calibration: list[dict[str, Any]] | None = None,
+                             training: dict[str, Any] | None = None,
+                             strategy: str = "inference", base_model: str | None = None,
+                             tuning_params: dict[str, Any] | None = None) -> dict[str, Any]:
     """Conservative sizing for one attempt; measured peaks replace the formula when available."""
     params = model_params or {}
-    vram, parts = analytic_vram_gib(model_name, context_rows, feature_count, batch_rows, params)
-    host = analytic_host_gib(profile, context_rows, feature_count, model_name, params)
+    arch_name = base_model or model_name
+    vram, parts = analytic_vram_gib(arch_name, context_rows, feature_count, batch_rows, params)
+    if strategy == "peft":
+        train_vram, train_parts = analytic_training_vram_gib(arch_name, feature_count, tuning_params or {})
+        # Peak is the larger of context inference and one training episode on top of the resident copies.
+        vram = max(vram, train_vram)
+        parts = {**parts, **train_parts}
+    host = analytic_host_gib(profile, context_rows, feature_count, arch_name, params)
     row_bytes = max(1, profile["dataframe_bytes"] / profile["rows"])
     reference_bytes = max(row_bytes * context_rows, context_rows * feature_count * 8)
     validation_bytes = max(row_bytes * profile["validation_rows"], profile["validation_rows"] * feature_count * 8)
@@ -1012,12 +1071,17 @@ def estimate_model_resources(profile: dict[str, Any], context_rows: int, feature
     notes = ["Analytic estimate x safety factor: uncalibrated until a real run is measured"]
     matches = [r for r in (calibration or []) if r.get("model") == model_name and r.get("peak_vram_reserved_gib")]
     if matches:
-        act_new = parts["activations_gib"] + parts["attention_gib"]
+        act_new = (parts["activations_gib"] + parts["attention_gib"] + parts.get("training_activations_gib", 0)
+                   + parts.get("training_attention_gib", 0))
         best_vram, best_host, worst_ratio = 0.0, 0.0, 0.0
         for rec in matches:
-            _, old_parts = analytic_vram_gib(model_name, rec["context_rows"], rec["features"],
+            _, old_parts = analytic_vram_gib(arch_name, rec["context_rows"], rec["features"],
                                              rec.get("batch_rows") or batch_rows, rec.get("model_params"))
-            act_old = max(old_parts["activations_gib"] + old_parts["attention_gib"], 1e-6)
+            act_old = old_parts["activations_gib"] + old_parts["attention_gib"]
+            if strategy == "peft":
+                _, old_train = analytic_training_vram_gib(arch_name, rec["features"], rec.get("tuning_params") or {})
+                act_old += old_train["training_activations_gib"] + old_train["training_attention_gib"]
+            act_old = max(act_old, 1e-6)
             ratio = act_new / act_old
             worst_ratio = max(worst_ratio, ratio)
             margin = EXTRAPOLATION_MARGIN if ratio > EXTRAPOLATION_LIMIT else CALIBRATED_MARGIN
@@ -1025,7 +1089,7 @@ def estimate_model_resources(profile: dict[str, Any], context_rows: int, feature
             base = min(1.5, measured * 0.25)  # weights + CUDA context do not scale with the data
             best_vram = max(best_vram, (base + (measured - base) * max(ratio, 1.0)) * margin)
             if rec.get("peak_ram_gib"):
-                old_host = analytic_host_gib(profile, rec["context_rows"], rec["features"], model_name,
+                old_host = analytic_host_gib(profile, rec["context_rows"], rec["features"], arch_name,
                                              rec.get("model_params"))
                 best_host = max(best_host, rec["peak_ram_gib"] * max(host / old_host, 1.0) * margin)
         # Beyond 4x the measured size the formula is as trustworthy as the extrapolation: keep the larger.
@@ -1035,7 +1099,13 @@ def estimate_model_resources(profile: dict[str, Any], context_rows: int, feature
         confidence = "medium" if worst_ratio > EXTRAPOLATION_LIMIT else "high"
         notes = [f"Scaled from {len(matches)} measured run(s) of {model_name}; "
                  f"activation size {worst_ratio:.2f}x the measured configuration"]
+    es_rows = int((profile.get("split") or {}).get("early_stop_rows") or 0)
+    training_minutes = None
+    if strategy == "peft" and training:
+        from .peft import training_minutes as _tm
+        training_minutes = round(_tm(training, tuning_params or {}, es_rows), 2)
     return {
+        "strategy": strategy, "training_minutes": training_minutes,
         "cpu_ram_gib": round(host_final, 3), "vram_per_gpu_gib": round(vram_final, 3),
         "scratch_gib": round(scratch * 1.3, 3),
         "input_bytes": profile["dataframe_bytes"], "reference_rows": context_rows,
@@ -1048,8 +1118,18 @@ def estimate_model_resources(profile: dict[str, Any], context_rows: int, feature
                         "resulting calibration.json to the next plan"),
     }
 
+
+def estimate_for_item(profile: dict[str, Any], item: Any, safety_factor: float,
+                      calibration: list[dict[str, Any]] | None) -> dict[str, Any]:
+    """Estimate one plan entry, zero-shot or PEFT, from its own (possibly edited) settings."""
+    return estimate_model_resources(
+        profile, item.context_rows, len(item.feature_cols), item.prediction_batch_rows, item.name,
+        model_params=item.model_params, safety_factor=safety_factor, calibration=calibration,
+        training=item.training or None, strategy=item.strategy, base_model=item.base_model,
+        tuning_params=item.tuning_params)
+
 @@@END
-@@@FILE f7a538d3468dab1e7828c3b6cbe5ee8d6a51987377d52f205457d235dd5e97ba 6046 src/tabtune_baseline/cloud_planning.py
+@@@FILE 4993f6a7f09ae46274b82c79ff1f473cde32850ba38f2236908d6f69dfea597b 6820 src/tabtune_baseline/cloud_planning.py
 """CPU-only planning against declared Processing resources, never Studio hardware."""
 
 from __future__ import annotations
@@ -1063,7 +1143,8 @@ from .models import (BenchmarkConfig, CloudModelPlan, SageMakerConfig,
                      SageMakerPlan, new_cloud_run_id)
 from .planning import _assemble_plan, _validate_config, resolve_seed, split_masks
 from .cloud_catalog import processing_catalog, suitable_candidates
-from .cloud_estimate import estimate_model_resources, load_calibration
+from .cloud_estimate import estimate_for_item, estimate_model_resources, load_calibration  # noqa: F401
+from . import peft as peft_mod
 
 GIB = 1024 ** 3
 
@@ -1094,9 +1175,7 @@ MIN_FIT_CONTEXT = 1_000
 
 
 def _estimate(profile, item, config, calibration):
-    return estimate_model_resources(profile, item.context_rows, len(item.feature_cols),
-                                    item.prediction_batch_rows, item.name, model_params=item.model_params,
-                                    safety_factor=config.memory_safety_factor, calibration=calibration)
+    return estimate_for_item(profile, item, config.memory_safety_factor, calibration)
 
 
 def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibration) -> None:
@@ -1110,6 +1189,8 @@ def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibrat
             estimate = _estimate(profile, item, config, calibration)
             if suitable_candidates(estimate, cloud, catalog, source, priced_at):
                 break
+            if item.strategy == "peft" and peft_mod.halve_episode(item):
+                continue
             if item.name == "TabICLv2" and item.model_params.get("batch_size", 8) > 1:
                 # Ensemble members are independent: fewer in flight saves VRAM without changing results.
                 item.model_params["batch_size"] = max(1, item.model_params.get("batch_size", 8) // 2)
@@ -1120,9 +1201,12 @@ def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibrat
             item.adaptations.append(f"Context reduced to fit the largest priced GPU: {original} -> {item.context_rows}")
     ready = [m for m in baseline.models if m.status == "ready"]
     if config.limits_policy == "harmonize" and ready:
-        common = min(m.context_rows for m in ready)
+        # PEFT scenarios train on pre-early-stop rows only, so they may sit below the common context.
+        common = min(m.context_rows for m in ready if m.strategy == "inference")
         for item in ready:
-            if item.context_rows != common:
+            if item.strategy == "peft":
+                item.context_rows = min(item.context_rows, common)
+            elif item.context_rows != common:
                 item.adaptations.append(f"Common context for comparability: {item.context_rows} -> {common}")
                 item.context_rows = common
     elif config.limits_policy == "exclude_limited" and config.target_context_rows:
@@ -1131,6 +1215,15 @@ def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibrat
                 item.status = "excluded"
                 item.reason = (f"Only {item.context_rows} context rows fit; below target_context_rows="
                                f"{config.target_context_rows} (limits_policy=exclude_limited)")
+
+
+def _fit_training_budget(baseline, profile, cloud) -> None:
+    """Keep the worst-case PEFT epoch ladder inside the job runtime limit (with 20% headroom)."""
+    es_rows = int((profile.get("split") or {}).get("early_stop_rows") or 0)
+    for item in baseline.models:
+        if item.status == "ready" and item.strategy == "peft":
+            base_minutes = 15 + item.context_rows / 20_000 + item.validation_rows / 50_000
+            peft_mod.trim_ladder_to_budget(item, es_rows, cloud.max_runtime_seconds / 60 * 0.8 - base_minutes)
 
 
 def build_cloud_plan(df: pd.DataFrame, config: BenchmarkConfig,
@@ -1145,6 +1238,7 @@ def build_cloud_plan(df: pd.DataFrame, config: BenchmarkConfig,
                               train, valid, source, cutoff, profile)
     catalog, price_source, priced_at = processing_catalog(cloud)
     _fit_contexts(baseline, profile, cloud, catalog, price_source, priced_at, records)
+    _fit_training_budget(baseline, profile, cloud)
     models: list[CloudModelPlan] = []
     for item in baseline.models:
         estimate = _estimate(profile, item, config, records) if item.status == "ready" else {}
@@ -2083,7 +2177,7 @@ def _conflict(exc: Exception) -> bool:
     return _error_code(exc) in {"409", "412", "PreconditionFailed", "ConditionalRequestConflict"}
 
 @@@END
-@@@FILE 90d189b2d14cbce11de6005590a0e44dd8ca521743520ad0c2b3e17fef54e54a 6709 src/tabtune_baseline/cloud_worker.py
+@@@FILE 6d3b627ccb27b3d66874bd18a72790e8406214b7e54861dc1f931f9db1d3ac2a 6859 src/tabtune_baseline/cloud_worker.py
 """One GPU Processing job, one TabTune model, no accepted partial result."""
 
 from __future__ import annotations
@@ -2146,6 +2240,8 @@ def run_one(data: Path, plan_file: Path, attempt_file: Path, output: Path) -> di
                 item.context_rows > original.context_rows or
                 item.prediction_batch_rows > original.prediction_batch_rows or
                 item.tuning_params != original.tuning_params or
+                item.strategy != original.strategy or item.base_model != original.base_model or
+                item.training != original.training or
                 item.processor_params != original.processor_params or
                 not 1 <= attempt["number"] <= cloud.cloud.max_started_attempts or
                 set(item.model_params).difference(set(original.model_params) |
@@ -2692,7 +2788,7 @@ def month_labels(months: pd.Series) -> np.ndarray:
     return months.astype(str).to_numpy()
 
 @@@END
-@@@FILE a937b214d26f8b4b9d8d82beeb20a623ae961854e27f1444aa932453ad5ad99d 9266 src/tabtune_baseline/models.py
+@@@FILE 989c45fcd61d2ffcfe7af2f556be96fd71c620843fe75aa786a66e0220bdc499 10156 src/tabtune_baseline/models.py
 """Public configuration and result types. Plans are JSON serializable and editable."""
 
 from __future__ import annotations
@@ -2743,6 +2839,13 @@ class BenchmarkConfig:
     baseline_model_path: str | None = None
     bootstrap_samples: int = 500
     memory_safety_factor: float = 1.5
+    # Optional PEFT (LoRA) scenarios next to every zero-shot model that supports them.
+    #   include_peft:       add one "<model>+peft" scenario per eligible ready model
+    #   peft_experimental:  also plan models TabTune marks experimental for PEFT (may fall back or fail)
+    #   peft_models:        optional allow-list of base model names; None means every eligible model
+    include_peft: bool = False
+    peft_experimental: bool = False
+    peft_models: list[str] | None = None
 
 
 @dataclass
@@ -2763,6 +2866,15 @@ class ModelPlan:
     processor_params: dict[str, Any] = field(default_factory=dict)
     prediction_batch_rows: int = 1024
     adaptations: list[str] = field(default_factory=list)
+    # "inference" (zero-shot) or "peft". A PEFT scenario is its own plan entry named
+    # "<base_model>+peft"; ``base_model`` is the TabTune registry name used to build the pipeline.
+    strategy: str = "inference"
+    base_model: str | None = None
+    training: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def registry_name(self) -> str:
+        return self.base_model or self.name
 
 
 @dataclass
@@ -2975,14 +3087,16 @@ def new_cloud_run_id() -> str:
     return uuid4().hex
 
 @@@END
-@@@FILE 9efe5cd14ec8f724ce905d2e1f0f618c52619b34be77516176e36c16670ea54b 9216 src/tabtune_baseline/plan_io.py
+@@@FILE 86e0d460469e0df6fb605b9eedc6bd23f9e8e002a2a091368948d80d1d7be11e 10135 src/tabtune_baseline/plan_io.py
 """Editable plan files.
 
 ``save_plan`` writes the reviewed plan as JSON. ``load_plan`` accepts only a bounded set of
 edits, re-estimates memory and instances for edited models, and re-seals the plan identity:
 
 * per model: ``context_rows`` and ``prediction_batch_rows`` (never above the planned values),
-  ``model_params`` (batch_size, n_estimators, kv_cache, offload_mode), and ``status``
+  ``model_params`` (batch_size, n_estimators, kv_cache, offload_mode), for ``strategy: "peft"`` entries
+  also ``tuning_params`` (learning_rate, support/query size, n_episodes, peft_config, epochs) and
+  ``training`` (epoch_ladder, patience, es_eval_rows), and ``status``
   (a ready model may be set to ``"excluded"``; nothing excluded can become ready);
 * per model in ``cloud``: ``pinned_instance`` (an instance type whose VRAM covers the estimate).
 
@@ -3001,11 +3115,13 @@ from pathlib import Path
 from typing import Any
 
 from .cloud_catalog import processing_catalog, suitable_candidates
-from .cloud_estimate import estimate_model_resources
-from .models import SageMakerPlan
+from .cloud_estimate import estimate_for_item
+from .models import BenchmarkConfig, ModelPlan, SageMakerPlan
+from . import peft as peft_mod
 
 FORMAT = "tabtune-plan/1"
-EDITABLE_MODEL_FIELDS = ("context_rows", "prediction_batch_rows", "model_params", "status", "reason", "adaptations")
+EDITABLE_MODEL_FIELDS = ("context_rows", "prediction_batch_rows", "model_params", "status", "reason", "adaptations",
+                         "tuning_params", "training")
 EDITABLE_PARAM_KEYS = {"batch_size", "n_estimators", "kv_cache", "offload_mode"}
 GUIDE = [
     "Edit only: baseline.models[*].context_rows / prediction_batch_rows / model_params / status (to 'excluded'),",
@@ -3034,7 +3150,8 @@ def save_plan(plan: SageMakerPlan, path: str | Path) -> Path:
     path = Path(path)
     data = plan.to_dict()
     planned = {m["name"]: {"status": m["status"], "context_rows": m["context_rows"],
-                           "prediction_batch_rows": m["prediction_batch_rows"]}
+                           "prediction_batch_rows": m["prediction_batch_rows"],
+                           "tuning_params": m["tuning_params"], "training": m["training"]}
                for m in data["baseline"]["models"]}
     summary = [{"model": c.name, "recommended_instance": c.recommended_instance,
                 "vram_gib_needed": c.estimate.get("vram_per_gpu_gib"),
@@ -3072,6 +3189,14 @@ def _validate_edits(document: dict[str, Any]) -> None:
             raise ValueError(f"{name}: model_params {sorted(extra)} cannot be edited")
         if model["model_params"].get("use_pretrained_weights", True) is not True:
             raise ValueError(f"{name}: use_pretrained_weights must stay true (zero-shot comparison)")
+        if model.get("strategy", "inference") == "peft":
+            config = BenchmarkConfig(**data["baseline"]["config"])
+            item = ModelPlan(**model)
+            peft_mod.validate_peft_item(item, config, peft_mod.peft_support(item.registry_name, config))
+            if item.training.get("es_eval_rows") and item.training["es_eval_rows"] > 1_000_000:
+                raise ValueError(f"{name}: es_eval_rows is capped at 1,000,000")
+        elif model["tuning_params"] != original["tuning_params"] or model["training"] != original["training"]:
+            raise ValueError(f"{name}: tuning_params/training can only be edited for PEFT scenarios")
     for name, cloud in by_cloud.items():
         pin = cloud.get("pinned_instance")
         if pin and not isinstance(pin, str):
@@ -3118,15 +3243,14 @@ def _reestimate(plan: SageMakerPlan, planned: dict[str, Any], refresh_prices: bo
             continue
         changed = (item.context_rows != planned[cloud.name]["context_rows"] or
                    item.prediction_batch_rows != planned[cloud.name]["prediction_batch_rows"] or
+                   item.tuning_params != planned[cloud.name]["tuning_params"] or
+                   item.training != planned[cloud.name]["training"] or
                    cloud.pinned_instance is not None)
         if not changed and cloud.estimate:
             continue
         if catalog is None:
             catalog, source, priced_at = processing_catalog(plan.cloud, use_live=refresh_prices)
-        estimate = estimate_model_resources(profile, item.context_rows, len(item.feature_cols),
-                                            item.prediction_batch_rows, item.name,
-                                            model_params=item.model_params,
-                                            safety_factor=config.memory_safety_factor, calibration=calibration)
+        estimate = estimate_for_item(profile, item, config.memory_safety_factor, calibration)
         candidates = suitable_candidates(estimate, plan.cloud, catalog, source, priced_at)
         pin = cloud.pinned_instance
         if pin:
@@ -3150,7 +3274,7 @@ def _reestimate(plan: SageMakerPlan, planned: dict[str, Any], refresh_prices: bo
                                      ["No priced sa-east-1 Processing GPU meets estimated RAM, per-GPU VRAM and EBS needs"])
 
 @@@END
-@@@FILE 4a54c03843fb61343ed7d91a594b442ea4f3f84afd00b373622c4801e40ff60e 23419 src/tabtune_baseline/planning.py
+@@@FILE f953a7c5685e304efa437049280cc5716920c3556f680ef6395079134aa0a992 26916 src/tabtune_baseline/planning.py
 """Time-aware validation, profiling, and comparability-aware model planning.
 
 Everything here is CPU-only: planning never loads or downloads a checkpoint.
@@ -3168,6 +3292,7 @@ import numpy as np
 import pandas as pd
 
 from .models import BenchmarkConfig, ModelPlan, POLICY_VERSION, RunPlan
+from . import peft as peft_mod
 
 LIMIT_POLICIES = ("per_model", "harmonize", "exclude_limited")
 MI_BINS = 20
@@ -3246,6 +3371,10 @@ def _validate_config(df: pd.DataFrame, config: BenchmarkConfig) -> tuple[list[st
         raise ValueError("context_positive_rate must be between 0 and 1")
     if config.memory_safety_factor < 1.0:
         raise ValueError("memory_safety_factor must be >= 1")
+    if config.peft_models is not None and not config.include_peft:
+        raise ValueError("peft_models needs include_peft=True")
+    if config.include_peft and config.early_stop_months < 1:
+        raise ValueError("include_peft needs early_stop_months >= 1 (epochs are selected before OOT)")
     if config.bootstrap_samples < 0:
         raise ValueError("bootstrap_samples must be >= 0")
     return features, positive, negative
@@ -3512,12 +3641,52 @@ def plan_models(df: pd.DataFrame, config: BenchmarkConfig, features: list[str], 
         sorted(features, key=rank.get)[:common_n], key=features.index))
 
 
+def plan_peft_models(df: pd.DataFrame, config: BenchmarkConfig, models: list[ModelPlan],
+                     specs: list[Any], parts: dict[str, Any]) -> list[ModelPlan]:
+    """One ``<model>+peft`` scenario per ready zero-shot model that TabTune can LoRA-tune.
+
+    Adapters and context use the pre-early-stop months only; the early-stop months select
+    the epoch count; OOT is untouched. Same features as the zero-shot model.
+    """
+    by_name = {s.name: s for s in specs}
+    train_only = int(parts["train"].sum())
+    out: list[ModelPlan] = []
+    for base in models:
+        spec = by_name.get(base.name)
+        support = peft_mod.peft_support(base.name, config) if spec is not None else None
+        if support is None or "peft" not in spec.classification_strategies or base.status != "ready":
+            continue
+        item = ModelPlan(
+            name=peft_mod.peft_name(base.name), status="ready", license=base.license, license_url=base.license_url,
+            attribution_required=base.attribution_required, commercial_ok=base.commercial_ok,
+            weights=base.weights, feature_cols=list(base.feature_cols),
+            context_rows=min(base.context_rows, train_only), validation_rows=base.validation_rows,
+            model_params=dict(base.model_params), processor_params=dict(base.processor_params),
+            prediction_batch_rows=base.prediction_batch_rows, adaptations=list(base.adaptations),
+            strategy="peft", base_model=base.name)
+        tuning, training = peft_mod.propose_training(item.context_rows)
+        item.tuning_params = {**base.tuning_params, **tuning}
+        item.training = training
+        item.adaptations.append(
+            "PEFT (LoRA): adapters fitted on pre-early-stop months only; epochs chosen on the early-stop months; "
+            "OOT scored once")
+        if support == "experimental":
+            item.adaptations.append("EXPERIMENTAL PEFT in TabTune: LoRA may be skipped (the run then fails, "
+                                    "it is never reported as PEFT)")
+        if item.context_rows < 2:
+            item.status, item.reason = "excluded", "Too few pre-early-stop rows for a PEFT context"
+        out.append(item)
+    return out
+
+
 def _assemble_plan(df: pd.DataFrame, config: BenchmarkConfig, features: list[str],
                    positive: Any, negative: Any, train: np.ndarray, valid: np.ndarray,
                    source: str, cutoff: str | None, profile: dict[str, Any]) -> RunPlan:
     from tabtune.registry import list_models
     specs = list_models()
     models, table, common = plan_models(df, config, features, train, valid, profile, specs, positive)
+    if config.include_peft:
+        models.extend(plan_peft_models(df, config, models, specs, split_parts(df, config)))
     profile["limits"] = table
     profile["common_features"] = common
     profile["target_counts"] = {str(k): int(v) for k, v in df[config.target_col].value_counts().items()}
@@ -3557,12 +3726,15 @@ def validate_plan(df: pd.DataFrame, plan: RunPlan) -> None:
     if len({m.name for m in plan.models}) != len(plan.models):
         raise ValueError("Plan contains duplicate model entries")
     from tabtune.registry import check_envelope, get_model_spec, list_models
-    if {m.name for m in plan.models} != {s.name for s in list_models()}:
+    registry = {s.name for s in list_models()}
+    if {m.name for m in plan.models if m.strategy == "inference"} != registry:
         raise ValueError("Plan must retain every registered model for the report")
+    if any(m.strategy not in ("inference", "peft") for m in plan.models):
+        raise ValueError("Unknown model strategy in plan")
     for item in plan.models:
         if item.status != "ready":
             continue
-        spec = get_model_spec(item.name)
+        spec = get_model_spec(item.registry_name)
         if item.name.upper() == "XRFM":
             raise ValueError("xRFM trains from scratch and is not eligible")
         if spec.license.commercial_use_ok is not True and not plan.config.include_noncommercial:
@@ -3574,7 +3746,15 @@ def validate_plan(df: pd.DataFrame, plan: RunPlan) -> None:
         if item.context_rows > plan.train_rows or item.context_rows < 2 or item.prediction_batch_rows < 1:
             raise ValueError(f"{item.name} has invalid context or batch size")
         check_envelope(spec, n_rows=item.context_rows, n_features=len(item.feature_cols), n_classes=2, mode="error")
-        if {"epochs", "learning_rate", "peft_config", "save_checkpoint_path"}.intersection(item.tuning_params):
+        if item.strategy == "peft":
+            if not plan.config.include_peft:
+                raise ValueError(f"{item.name} is a PEFT scenario but include_peft is off")
+            if "peft" not in spec.classification_strategies:
+                raise ValueError(f"{item.name} has no PEFT strategy in the TabTune registry")
+            peft_mod.validate_peft_item(item, plan.config, peft_mod.peft_support(item.registry_name, plan.config))
+            if item.context_rows > int(split_parts(df, plan.config)["train"].sum()):
+                raise ValueError(f"{item.name}: PEFT context must come from the pre-early-stop months only")
+        elif {"epochs", "learning_rate", "peft_config", "save_checkpoint_path"}.intersection(item.tuning_params):
             raise ValueError(f"{item.name} includes training-only parameters")
 
 @@@END
@@ -3619,7 +3799,7 @@ if __name__ == "__main__":
     main()
 
 @@@END
-@@@FILE 962f025b6d6203801e455f74247dbd03013af921c92e2f07e236852f2eda6d91 11705 src/tabtune_baseline/report.py
+@@@FILE 44cf2fd8131058bf2a4e392e3e0d688d63c75dd5e6aea60b98f95b436c3da470 13770 src/tabtune_baseline/report.py
 """Self-contained HTML summary for a completed benchmark run."""
 
 from __future__ import annotations
@@ -3667,14 +3847,17 @@ def render_report(plan: RunPlan, results: list[dict[str, Any]], run_id: str,
         license_text = _s(result.get("license") or "Unknown")
         if result.get("attribution_required"):
             license_text += " · attribution required"
-        if result["name"] == "TabPFN":
+        if (result.get("base_model") or result["name"]) == "TabPFN":
             license_text += " · Built with PriorLabs-TabPFN"
         noncommercial = result.get("commercial_ok") is False
         if noncommercial:
             license_text = ("<span class='warn'>NOT FOR COMMERCIAL USE · do not deploy</span><br>" + license_text)
         ks_text = f"{result['ks']:.3f}" if "ks" in result else "—"
+        peft_tag = ""
+        if result.get("strategy") == "peft":
+            peft_tag = (f" <span class='badge'>PEFT · LoRA · {result['training']['selected_epochs']} epochs</span>")
         rows.append(
-            f"<tr class='{'nc' if noncommercial else ''}'><td>{rank}</td><td><strong>{_s(result['name'])}</strong></td>"
+            f"<tr class='{'nc' if noncommercial else ''}'><td>{rank}</td><td><strong>{_s(result['name'])}</strong>{peft_tag}</td>"
             f"<td class='num'>{result['gini']:.4f}</td><td class='num'>{_ci(result.get('gini_ci'))}</td>"
             f"<td class='num'>{_delta(result.get('delta_vs_baseline'))}</td><td class='num'>{ks_text}</td>"
             f"<td class='num'>{result['context_rows']:,}</td><td class='num'>{result['feature_count']:,}</td>"
@@ -3696,6 +3879,30 @@ def render_report(plan: RunPlan, results: list[dict[str, Any]], run_id: str,
             f"<td><code>{_s(json.dumps(result.get('model_params', item.model_params), default=str))}</code></td>"
             f"<td>{_s(result.get('weights') or item.weights or '—')}<br><small>{_s(checkpoint_text)}</small></td></tr>"
         )
+    peft_rows = []
+    for result in completed:
+        training = result.get("training")
+        if result.get("strategy") != "peft" or not training:
+            continue
+        ladder = "<br>".join(f"{r['epochs']} epochs: early-stop AUC {r['es_auc']:.4f} ({r['train_seconds']:.0f}s)"
+                             for r in training["rungs"])
+        peft = training.get("peft") or {}
+        fraction = peft.get("trainable_fraction")
+        peft_rows.append(
+            f"<tr><td>{_s(result['name'])}</td><td class='num'>{training['selected_epochs']}</td><td>{ladder}</td>"
+            f"<td class='num'>{training['fit_rows']:,}</td><td class='num'>{training['early_stop_rows']:,}"
+            f" ({training['es_eval_rows']:,} scored)</td>"
+            f"<td class='num'>{'—' if fraction is None else format(fraction, '.2%')}</td>"
+            f"<td class='num'>{training['train_seconds']/60:.1f} min</td></tr>")
+    peft_section = ""
+    if peft_rows:
+        peft_section = ("<section><h2>PEFT (LoRA) scenarios</h2><p class='muted'>Adapters are fitted on the pre-early-stop "
+                        "months only (the rows the GBM trains on); the early-stop months pick the epoch count; the OOT "
+                        "months are scored once. Each ladder rung is a fresh fit with the same seed.</p>"
+                        "<table><thead><tr><th>Scenario</th><th class='num'>Epochs chosen</th><th>Early-stop AUC by rung</th>"
+                        "<th class='num'>Fit/context rows</th><th class='num'>Early-stop rows</th>"
+                        "<th class='num'>Trainable</th><th class='num'>Training time</th></tr></thead><tbody>"
+                        + "".join(peft_rows) + "</tbody></table></section>")
     months = sorted({m for e in entries for m in (e.get("monthly_gini") or {})})
     monthly_head = "".join(f"<th class='num'>{_s(m)}</th>" for m in months)
     monthly_rows = "".join(
@@ -3721,7 +3928,8 @@ def render_report(plan: RunPlan, results: list[dict[str, Any]], run_id: str,
     split_text = (f"Out-of-time: latest {cfg.oot_months} calendar month(s) from {_s(split.get('oot_start'))} "
                   f"({split.get('oot_rows', plan.validation_rows):,} rows); "
                   f"reference rows {plan.train_rows:,}" + (
-                      f" (early-stopping months from {_s(split.get('early_stop_start'))}, GBM only)"
+                      f" (early-stopping months from {_s(split.get('early_stop_start'))}: GBM early stopping and PEFT epoch selection; "
+                      f"zero-shot models use them as context)"
                       if split.get("early_stop_start") else ""))
     hardware = "Remote SageMaker Processing GPU instances; see manifest for per-model instance choices"
     return f"""<!doctype html>
@@ -3755,7 +3963,7 @@ tr:last-child td {{ border-bottom:0 }} .num {{ font-variant-numeric:tabular-nums
 <strong>Features supplied:</strong> {len(plan.feature_cols):,} · <strong>Missing cells:</strong> {plan.profile['missing_cells']:,}<br>
 <strong>Reference labels:</strong> {_s(plan.profile.get('reference_target_counts'))} · <strong>OOT labels:</strong> {_s(plan.profile.get('validation_target_counts'))}<br>
 <strong>Hardware:</strong> {hardware}<br><strong>TabTune:</strong> {_s(plan.profile.get('tabtune_version'))} · <strong>Policy:</strong> {_s(plan.policy_version)}</p></section>
-<section><h2>Gini by OOT month</h2><table><thead><tr><th>Model</th>{monthly_head}</tr></thead><tbody>{monthly_rows or '<tr><td>No data</td></tr>'}</tbody></table></section>
+{peft_section}<section><h2>Gini by OOT month</h2><table><thead><tr><th>Model</th>{monthly_head}</tr></thead><tbody>{monthly_rows or '<tr><td>No data</td></tr>'}</tbody></table></section>
 <section><h2>Model limits and comparability</h2><p class="muted">Registry limits of eligible models and what each can use on this dataset. Policy <code>{_s(cfg.limits_policy)}</code> decided the features and context actually used.</p>
 <table><thead><tr><th>Model</th><th class="num">Max features</th><th class="num">Max rows</th><th class="num">Usable features</th><th class="num">Usable context</th></tr></thead><tbody>{limit_rows or '<tr><td colspan="5">None</td></tr>'}</tbody></table></section>
 <section><h2>Parameters and checkpoints</h2><table><thead><tr><th>Model</th><th>Tuning parameters</th><th>Model parameters</th><th>Checkpoint source and identity</th></tr></thead>
@@ -3817,11 +4025,12 @@ def resume_sagemaker_baseline(run_uri: str, output_dir: str | Path) -> CloudBenc
     return resume_run(run_uri, Path(output_dir))
 
 @@@END
-@@@FILE 20d24545b92af076ffb486936bbd61da12620b49a604217c474dc361fca7a476 10266 src/tabtune_baseline/worker.py
+@@@FILE 7927f15395b038a4a15eb172becb248fd1081d602c3feadfd736db56d928ec06 18590 src/tabtune_baseline/worker.py
 """Single-model zero-shot execution, used inside one SageMaker Processing job."""
 
 from __future__ import annotations
 
+import gc
 import hashlib
 import importlib.metadata
 import random
@@ -3834,7 +4043,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 from .models import ModelPlan, RunPlan
-from .planning import split_masks
+from .planning import split_masks, split_parts
 
 
 def select_context(X: pd.DataFrame, y: pd.Series, maximum: int, seed: int,
@@ -3941,7 +4150,7 @@ def _checkpoint_identity(pipeline: Any, model_plan: ModelPlan) -> dict[str, Any]
             identity[attr] = str(value)
     candidates = [getattr(model, attr, None) for attr in
                   ("checkpoint_path", "model_path_", "checkpoint_file", "model_path")]
-    if model_plan.name == "TabPFN" and importlib.metadata.version("tabtune") == "0.2.1":
+    if model_plan.registry_name == "TabPFN" and importlib.metadata.version("tabtune") == "0.2.1":
         try:
             from tabtune.models.tabpfn.model_loading import resolve_model_path
             candidates.insert(0, resolve_model_path(None, "classifier", version="v2")[0])
@@ -3964,6 +4173,200 @@ def _checkpoint_identity(pipeline: Any, model_plan: ModelPlan) -> dict[str, Any]
     return identity
 
 
+def _score(pipeline: Any, X: pd.DataFrame, batch: int, positive_index: int) -> np.ndarray:
+    """Probabilities of the positive class for every row, validated batch by batch."""
+    scores = np.empty(len(X), dtype=np.float64)
+    for start in range(0, len(X), batch):
+        stop = min(start + batch, len(X))
+        probabilities = np.asarray(pipeline.predict_proba(X.iloc[start:stop]))
+        if probabilities.shape != (stop - start, 2):
+            raise ValueError(f"Bad probability shape {probabilities.shape}; expected {(stop-start, 2)}")
+        if not np.isfinite(probabilities).all() or (probabilities < -1e-6).any() or (probabilities > 1 + 1e-6).any():
+            raise ValueError("Probabilities contain non-finite or out-of-range values")
+        if not np.allclose(probabilities.sum(axis=1), 1, atol=1e-3):
+            raise ValueError("Probability rows do not sum to one")
+        scores[start:stop] = np.clip(probabilities[:, positive_index], 0.0, 1.0)
+    return scores
+
+
+def _positive_index(pipeline: Any) -> tuple[list[Any], int]:
+    order = _class_order(pipeline)
+    if len(order) != 2 or set(order) != {0, 1}:
+        raise ValueError(f"Expected probability classes [0, 1], found {order!r}")
+    return order, order.index(1)
+
+
+def _build_pipeline(factory: Callable[..., Any], model_plan: ModelPlan, model_params: dict[str, Any],
+                    strategy: str, tuning_params: dict[str, Any]) -> Any:
+    return factory(
+        model_name=model_plan.registry_name,
+        task_type="classification",
+        tuning_strategy=strategy,
+        tuning_params=tuning_params,
+        processor_params=model_plan.processor_params,
+        model_params=model_params,
+        envelope_mode="error",
+        license_mode="commercial" if model_plan.commercial_ok else "research",
+        validate=True,
+    )
+
+
+def _model_params(model_plan: ModelPlan, pipeline_factory: Callable[..., Any]) -> dict[str, Any]:
+    model_params = dict(model_plan.model_params)
+    if model_plan.registry_name in {"Mitra", "MitraV2"}:
+        model_params["use_pretrained_weights"] = True
+    if model_plan.registry_name == "TabPFN" and pipeline_factory is _default_pipeline_factory:
+        # The registry licenses v2, while TabTune 0.2.1 defaults to v2.5.
+        from tabtune.models.tabpfn.model_loading import resolve_model_path
+        model_params["model_path"] = str(resolve_model_path(None, "classifier", version="v2")[0])
+    return model_params
+
+
+def _torch_module(pipeline: Any) -> Any:
+    model = getattr(pipeline, "model", None)
+    for owner in (model, ):
+        for attr in ("model_", "model", "network_", "net_"):
+            module = getattr(owner, attr, None)
+            if hasattr(module, "named_parameters"):
+                return module
+        if hasattr(owner, "named_parameters"):
+            return owner
+    return None
+
+
+def peft_status(pipeline: Any) -> dict[str, Any]:
+    """Count LoRA/trainable parameters. TabTune silently falls back to full fine-tuning if LoRA
+    cannot be applied, so a PEFT scenario is only reported when adapters are actually present."""
+    module = _torch_module(pipeline)
+    if module is None:
+        raise ValueError("Cannot inspect the network to verify that LoRA adapters were applied")
+    total = trainable = lora = 0
+    for name, param in module.named_parameters():
+        count = int(param.numel())
+        total += count
+        if param.requires_grad:
+            trainable += count
+        if "lora" in name.lower():
+            lora += count
+    if lora == 0 or trainable >= total:
+        raise ValueError("PEFT was requested but no LoRA adapters are active (TabTune fell back to full "
+                         "fine-tuning or skipped training); this scenario is not reported as PEFT")
+    return {"trainable_params": trainable, "total_params": total, "lora_params": lora,
+            "trainable_fraction": round(trainable / total, 6)}
+
+
+def _free_gpu() -> None:
+    gc.collect()
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
+def _es_sample(X: pd.DataFrame, y: pd.Series, maximum: int, seed: int) -> tuple[pd.DataFrame, pd.Series]:
+    """Seeded random early-stop evaluation sample; the natural class mix is kept."""
+    if len(X) > maximum:
+        keep = np.sort(np.random.default_rng(seed).choice(len(X), maximum, replace=False))
+        X, y = X.iloc[keep], y.iloc[keep]
+    if y.nunique() != 2:
+        raise ValueError("The early-stop evaluation sample must contain both classes")
+    return X, y
+
+
+def execute_peft(df: pd.DataFrame, run_plan: RunPlan, model_plan: ModelPlan, scores_path: Path, *,
+                 pipeline_factory: Callable[..., Any] = _default_pipeline_factory,
+                 on_phase: Callable[[str], None] | None = None) -> dict[str, Any]:
+    """LoRA scenario: fit on pre-early-stop months, pick the epoch count on the early-stop months, score OOT once.
+
+    TabTune has no per-epoch validation hook, so each rung of the epoch ladder is a fresh fit
+    (same seed). The best rung stays resident; the others are released.
+    """
+    started = time.perf_counter()
+    cfg = run_plan.config
+    parts = split_parts(df, cfg)
+    feats, label = model_plan.feature_cols, run_plan.positive_label
+    train, es, oot = parts["train"], parts["es"], parts["oot"]
+    if not cfg.early_stop_months or not es.any():
+        raise ValueError("PEFT needs early-stop months to select epochs without touching OOT")
+    X_ref = df.loc[train, feats]
+    y_ref = (df.loc[train, cfg.target_col] == label).astype(int)
+    X_val = df.loc[oot, feats]
+    y_val = (df.loc[oot, cfg.target_col] == label).astype(int)
+    seed_everything(cfg.seed)
+    X_ref, y_ref = select_context(X_ref, y_ref, model_plan.context_rows, cfg.seed, cfg.context_positive_rate)
+    training = model_plan.training
+    X_es, y_es = _es_sample(df.loc[es, feats], (df.loc[es, cfg.target_col] == label).astype(int),
+                            int(training["es_eval_rows"]), cfg.seed)
+    model_params = _model_params(model_plan, pipeline_factory)
+    verify = pipeline_factory is _default_pipeline_factory
+    batch = model_plan.prediction_batch_rows
+    _reset_peaks()
+    rungs: list[dict[str, Any]] = []
+    best: dict[str, Any] | None = None
+    since_best = 0
+    for epochs in training["epoch_ladder"]:
+        if on_phase:
+            on_phase(f"train_{epochs}_epochs")
+        seed_everything(cfg.seed)
+        tuning = {**model_plan.tuning_params, "epochs": epochs}
+        pipeline = _build_pipeline(pipeline_factory, model_plan, model_params, "peft", tuning)
+        t0 = time.perf_counter()
+        pipeline.fit(X_ref, y_ref)
+        train_seconds = time.perf_counter() - t0
+        status = peft_status(pipeline) if verify else {"verified": False}
+        order, positive_index = _positive_index(pipeline)
+        t1 = time.perf_counter()
+        es_auc = float(roc_auc_score(y_es, _score(pipeline, X_es, batch, positive_index)))
+        rungs.append({"epochs": epochs, "es_auc": es_auc, "train_seconds": round(train_seconds, 3),
+                      "es_seconds": round(time.perf_counter() - t1, 3)})
+        if best is None or es_auc > best["es_auc"] + 1e-6:
+            if best is not None:
+                best["pipeline"] = None
+            best = {"pipeline": pipeline, "epochs": epochs, "es_auc": es_auc, "order": order,
+                    "positive_index": positive_index, "status": status}
+            since_best = 0
+        else:
+            since_best += 1
+            del pipeline
+        _free_gpu()
+        if since_best >= training["patience"]:
+            break
+    assert best is not None
+    if on_phase:
+        on_phase("predict")
+    scores = _score(best["pipeline"], X_val, batch, best["positive_index"])
+    auc = float(roc_auc_score(y_val, scores))
+    checkpoint = (_checkpoint_identity(best["pipeline"], model_plan) if verify else {"resolution": "test_stub"})
+    score_frame = pd.DataFrame({cfg.id_col: df.loc[oot, cfg.id_col].to_numpy(),
+                                cfg.target_col: df.loc[oot, cfg.target_col].to_numpy(),
+                                "score_positive": scores})
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    score_frame.to_parquet(scores_path, index=False)
+    if on_phase:
+        on_phase("complete")
+    n_episodes = int(model_plan.tuning_params.get("n_episodes", 0))
+    return {
+        "name": model_plan.name, "status": "completed", "auc": auc, "gini": 2 * auc - 1,
+        "strategy": "peft", "base_model": model_plan.registry_name, "scored_rows": len(scores),
+        "context_rows": len(X_ref), "feature_count": len(feats), "positive_label": label,
+        "probability_order": best["order"], "seconds": round(time.perf_counter() - started, 3),
+        "scores_file": str(scores_path), "seed": cfg.seed, "commercial_ok": model_plan.commercial_ok,
+        "adaptations": list(model_plan.adaptations), "model_params": model_params,
+        "tuning_params": model_plan.tuning_params, "processor_params": model_plan.processor_params,
+        "weights": model_plan.weights, "checkpoint": checkpoint, "prediction_batch_rows": batch,
+        "memory": measured_peaks(),
+        "training": {
+            "selected_epochs": best["epochs"], "selected_es_auc": best["es_auc"], "rungs": rungs,
+            "early_stop_rows": int(es.sum()), "es_eval_rows": len(X_es), "peft": best["status"],
+            "train_seconds": round(sum(r["train_seconds"] for r in rungs), 3),
+            "total_steps": sum(r["epochs"] for r in rungs) * n_episodes,
+            "context_source": "pre_early_stop_months", "fit_rows": len(X_ref),
+            "oot_scored_once": True},
+    }
+
+
 def execute_model(
     df: pd.DataFrame,
     run_plan: RunPlan,
@@ -3976,6 +4379,9 @@ def execute_model(
     """Run one model, preserving every validation row in the score artifact."""
     if model_plan.status != "ready":
         raise ValueError(f"Model {model_plan.name} is not ready")
+    if model_plan.strategy == "peft":
+        return execute_peft(df, run_plan, model_plan, scores_path,
+                            pipeline_factory=pipeline_factory, on_phase=on_phase)
     started = time.perf_counter()
     cfg = run_plan.config
     train, valid, _, _ = split_masks(df, cfg)
@@ -3986,49 +4392,20 @@ def execute_model(
     seed_everything(cfg.seed)
     X_ref, y_ref = select_context(X_ref, y_ref, model_plan.context_rows, cfg.seed,
                                   cfg.context_positive_rate)
-    model_params = dict(model_plan.model_params)
-    if model_plan.name in {"Mitra", "MitraV2"}:
-        model_params["use_pretrained_weights"] = True
-    if model_plan.name == "TabPFN" and pipeline_factory is _default_pipeline_factory:
-        # The registry licenses v2, while TabTune 0.2.1 defaults to v2.5.
-        from tabtune.models.tabpfn.model_loading import resolve_model_path
-        model_params["model_path"] = str(resolve_model_path(None, "classifier", version="v2")[0])
+    model_params = _model_params(model_plan, pipeline_factory)
     if on_phase:
         on_phase("model_initialization")
     _reset_peaks()
-    pipeline = pipeline_factory(
-        model_name=model_plan.name,
-        task_type="classification",
-        tuning_strategy="inference",
-        tuning_params=model_plan.tuning_params,
-        processor_params=model_plan.processor_params,
-        model_params=model_params,
-        envelope_mode="error",
-        license_mode="commercial" if model_plan.commercial_ok else "research",
-        validate=True,
-    )
+    pipeline = _build_pipeline(pipeline_factory, model_plan, model_params, "inference", model_plan.tuning_params)
     if on_phase:
         on_phase("fit")
     pipeline.fit(X_ref, y_ref)
     checkpoint = _checkpoint_identity(pipeline, model_plan) if pipeline_factory is _default_pipeline_factory else {"resolution": "test_stub"}
-    order = _class_order(pipeline)
-    if len(order) != 2 or set(order) != {0, 1}:
-        raise ValueError(f"Expected probability classes [0, 1], found {order!r}")
-    positive_index = order.index(1)
-    scores = np.empty(len(X_val), dtype=np.float64)
+    order, positive_index = _positive_index(pipeline)
     if on_phase:
         on_phase("predict")
     batch = model_plan.prediction_batch_rows
-    for start in range(0, len(X_val), batch):
-        stop = min(start + batch, len(X_val))
-        probabilities = np.asarray(pipeline.predict_proba(X_val.iloc[start:stop]))
-        if probabilities.shape != (stop - start, 2):
-            raise ValueError(f"Bad probability shape {probabilities.shape}; expected {(stop-start, 2)}")
-        if not np.isfinite(probabilities).all() or (probabilities < -1e-6).any() or (probabilities > 1 + 1e-6).any():
-            raise ValueError("Probabilities contain non-finite or out-of-range values")
-        if not np.allclose(probabilities.sum(axis=1), 1, atol=1e-3):
-            raise ValueError("Probability rows do not sum to one")
-        scores[start:stop] = np.clip(probabilities[:, positive_index], 0.0, 1.0)
+    scores = _score(pipeline, X_val, batch, positive_index)
     auc = float(roc_auc_score(y_val, scores))
     score_frame = pd.DataFrame({
         cfg.id_col: df.loc[valid, cfg.id_col].to_numpy(),
@@ -4041,7 +4418,7 @@ def execute_model(
         on_phase("complete")
     return {
         "name": model_plan.name, "status": "completed", "auc": auc,
-        "gini": 2 * auc - 1, "scored_rows": len(scores),
+        "gini": 2 * auc - 1, "strategy": "inference", "scored_rows": len(scores),
         "context_rows": len(X_ref), "feature_count": len(model_plan.feature_cols),
         "positive_label": run_plan.positive_label, "probability_order": order,
         "seconds": round(time.perf_counter() - started, 3),

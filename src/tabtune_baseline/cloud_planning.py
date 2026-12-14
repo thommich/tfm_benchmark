@@ -11,7 +11,8 @@ from .models import (BenchmarkConfig, CloudModelPlan, SageMakerConfig,
                      SageMakerPlan, new_cloud_run_id)
 from .planning import _assemble_plan, _validate_config, resolve_seed, split_masks
 from .cloud_catalog import processing_catalog, suitable_candidates
-from .cloud_estimate import estimate_model_resources, load_calibration
+from .cloud_estimate import estimate_for_item, estimate_model_resources, load_calibration  # noqa: F401
+from . import peft as peft_mod
 
 GIB = 1024 ** 3
 
@@ -42,9 +43,7 @@ MIN_FIT_CONTEXT = 1_000
 
 
 def _estimate(profile, item, config, calibration):
-    return estimate_model_resources(profile, item.context_rows, len(item.feature_cols),
-                                    item.prediction_batch_rows, item.name, model_params=item.model_params,
-                                    safety_factor=config.memory_safety_factor, calibration=calibration)
+    return estimate_for_item(profile, item, config.memory_safety_factor, calibration)
 
 
 def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibration) -> None:
@@ -58,6 +57,8 @@ def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibrat
             estimate = _estimate(profile, item, config, calibration)
             if suitable_candidates(estimate, cloud, catalog, source, priced_at):
                 break
+            if item.strategy == "peft" and peft_mod.halve_episode(item):
+                continue
             if item.name == "TabICLv2" and item.model_params.get("batch_size", 8) > 1:
                 # Ensemble members are independent: fewer in flight saves VRAM without changing results.
                 item.model_params["batch_size"] = max(1, item.model_params.get("batch_size", 8) // 2)
@@ -68,9 +69,12 @@ def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibrat
             item.adaptations.append(f"Context reduced to fit the largest priced GPU: {original} -> {item.context_rows}")
     ready = [m for m in baseline.models if m.status == "ready"]
     if config.limits_policy == "harmonize" and ready:
-        common = min(m.context_rows for m in ready)
+        # PEFT scenarios train on pre-early-stop rows only, so they may sit below the common context.
+        common = min(m.context_rows for m in ready if m.strategy == "inference")
         for item in ready:
-            if item.context_rows != common:
+            if item.strategy == "peft":
+                item.context_rows = min(item.context_rows, common)
+            elif item.context_rows != common:
                 item.adaptations.append(f"Common context for comparability: {item.context_rows} -> {common}")
                 item.context_rows = common
     elif config.limits_policy == "exclude_limited" and config.target_context_rows:
@@ -79,6 +83,15 @@ def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at, calibrat
                 item.status = "excluded"
                 item.reason = (f"Only {item.context_rows} context rows fit; below target_context_rows="
                                f"{config.target_context_rows} (limits_policy=exclude_limited)")
+
+
+def _fit_training_budget(baseline, profile, cloud) -> None:
+    """Keep the worst-case PEFT epoch ladder inside the job runtime limit (with 20% headroom)."""
+    es_rows = int((profile.get("split") or {}).get("early_stop_rows") or 0)
+    for item in baseline.models:
+        if item.status == "ready" and item.strategy == "peft":
+            base_minutes = 15 + item.context_rows / 20_000 + item.validation_rows / 50_000
+            peft_mod.trim_ladder_to_budget(item, es_rows, cloud.max_runtime_seconds / 60 * 0.8 - base_minutes)
 
 
 def build_cloud_plan(df: pd.DataFrame, config: BenchmarkConfig,
@@ -93,6 +106,7 @@ def build_cloud_plan(df: pd.DataFrame, config: BenchmarkConfig,
                               train, valid, source, cutoff, profile)
     catalog, price_source, priced_at = processing_catalog(cloud)
     _fit_contexts(baseline, profile, cloud, catalog, price_source, priced_at, records)
+    _fit_training_budget(baseline, profile, cloud)
     models: list[CloudModelPlan] = []
     for item in baseline.models:
         estimate = _estimate(profile, item, config, records) if item.status == "ready" else {}

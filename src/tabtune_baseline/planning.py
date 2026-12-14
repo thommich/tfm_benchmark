@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from .models import BenchmarkConfig, ModelPlan, POLICY_VERSION, RunPlan
+from . import peft as peft_mod
 
 LIMIT_POLICIES = ("per_model", "harmonize", "exclude_limited")
 MI_BINS = 20
@@ -93,6 +94,10 @@ def _validate_config(df: pd.DataFrame, config: BenchmarkConfig) -> tuple[list[st
         raise ValueError("context_positive_rate must be between 0 and 1")
     if config.memory_safety_factor < 1.0:
         raise ValueError("memory_safety_factor must be >= 1")
+    if config.peft_models is not None and not config.include_peft:
+        raise ValueError("peft_models needs include_peft=True")
+    if config.include_peft and config.early_stop_months < 1:
+        raise ValueError("include_peft needs early_stop_months >= 1 (epochs are selected before OOT)")
     if config.bootstrap_samples < 0:
         raise ValueError("bootstrap_samples must be >= 0")
     return features, positive, negative
@@ -359,12 +364,52 @@ def plan_models(df: pd.DataFrame, config: BenchmarkConfig, features: list[str], 
         sorted(features, key=rank.get)[:common_n], key=features.index))
 
 
+def plan_peft_models(df: pd.DataFrame, config: BenchmarkConfig, models: list[ModelPlan],
+                     specs: list[Any], parts: dict[str, Any]) -> list[ModelPlan]:
+    """One ``<model>+peft`` scenario per ready zero-shot model that TabTune can LoRA-tune.
+
+    Adapters and context use the pre-early-stop months only; the early-stop months select
+    the epoch count; OOT is untouched. Same features as the zero-shot model.
+    """
+    by_name = {s.name: s for s in specs}
+    train_only = int(parts["train"].sum())
+    out: list[ModelPlan] = []
+    for base in models:
+        spec = by_name.get(base.name)
+        support = peft_mod.peft_support(base.name, config) if spec is not None else None
+        if support is None or "peft" not in spec.classification_strategies or base.status != "ready":
+            continue
+        item = ModelPlan(
+            name=peft_mod.peft_name(base.name), status="ready", license=base.license, license_url=base.license_url,
+            attribution_required=base.attribution_required, commercial_ok=base.commercial_ok,
+            weights=base.weights, feature_cols=list(base.feature_cols),
+            context_rows=min(base.context_rows, train_only), validation_rows=base.validation_rows,
+            model_params=dict(base.model_params), processor_params=dict(base.processor_params),
+            prediction_batch_rows=base.prediction_batch_rows, adaptations=list(base.adaptations),
+            strategy="peft", base_model=base.name)
+        tuning, training = peft_mod.propose_training(item.context_rows)
+        item.tuning_params = {**base.tuning_params, **tuning}
+        item.training = training
+        item.adaptations.append(
+            "PEFT (LoRA): adapters fitted on pre-early-stop months only; epochs chosen on the early-stop months; "
+            "OOT scored once")
+        if support == "experimental":
+            item.adaptations.append("EXPERIMENTAL PEFT in TabTune: LoRA may be skipped (the run then fails, "
+                                    "it is never reported as PEFT)")
+        if item.context_rows < 2:
+            item.status, item.reason = "excluded", "Too few pre-early-stop rows for a PEFT context"
+        out.append(item)
+    return out
+
+
 def _assemble_plan(df: pd.DataFrame, config: BenchmarkConfig, features: list[str],
                    positive: Any, negative: Any, train: np.ndarray, valid: np.ndarray,
                    source: str, cutoff: str | None, profile: dict[str, Any]) -> RunPlan:
     from tabtune.registry import list_models
     specs = list_models()
     models, table, common = plan_models(df, config, features, train, valid, profile, specs, positive)
+    if config.include_peft:
+        models.extend(plan_peft_models(df, config, models, specs, split_parts(df, config)))
     profile["limits"] = table
     profile["common_features"] = common
     profile["target_counts"] = {str(k): int(v) for k, v in df[config.target_col].value_counts().items()}
@@ -404,12 +449,15 @@ def validate_plan(df: pd.DataFrame, plan: RunPlan) -> None:
     if len({m.name for m in plan.models}) != len(plan.models):
         raise ValueError("Plan contains duplicate model entries")
     from tabtune.registry import check_envelope, get_model_spec, list_models
-    if {m.name for m in plan.models} != {s.name for s in list_models()}:
+    registry = {s.name for s in list_models()}
+    if {m.name for m in plan.models if m.strategy == "inference"} != registry:
         raise ValueError("Plan must retain every registered model for the report")
+    if any(m.strategy not in ("inference", "peft") for m in plan.models):
+        raise ValueError("Unknown model strategy in plan")
     for item in plan.models:
         if item.status != "ready":
             continue
-        spec = get_model_spec(item.name)
+        spec = get_model_spec(item.registry_name)
         if item.name.upper() == "XRFM":
             raise ValueError("xRFM trains from scratch and is not eligible")
         if spec.license.commercial_use_ok is not True and not plan.config.include_noncommercial:
@@ -421,5 +469,13 @@ def validate_plan(df: pd.DataFrame, plan: RunPlan) -> None:
         if item.context_rows > plan.train_rows or item.context_rows < 2 or item.prediction_batch_rows < 1:
             raise ValueError(f"{item.name} has invalid context or batch size")
         check_envelope(spec, n_rows=item.context_rows, n_features=len(item.feature_cols), n_classes=2, mode="error")
-        if {"epochs", "learning_rate", "peft_config", "save_checkpoint_path"}.intersection(item.tuning_params):
+        if item.strategy == "peft":
+            if not plan.config.include_peft:
+                raise ValueError(f"{item.name} is a PEFT scenario but include_peft is off")
+            if "peft" not in spec.classification_strategies:
+                raise ValueError(f"{item.name} has no PEFT strategy in the TabTune registry")
+            peft_mod.validate_peft_item(item, plan.config, peft_mod.peft_support(item.registry_name, plan.config))
+            if item.context_rows > int(split_parts(df, plan.config)["train"].sum()):
+                raise ValueError(f"{item.name}: PEFT context must come from the pre-early-stop months only")
+        elif {"epochs", "learning_rate", "peft_config", "save_checkpoint_path"}.intersection(item.tuning_params):
             raise ValueError(f"{item.name} includes training-only parameters")

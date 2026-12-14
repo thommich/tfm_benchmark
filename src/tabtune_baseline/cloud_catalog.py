@@ -63,7 +63,7 @@ def suitable_candidates(estimate: dict[str, Any], cloud: SageMakerConfig,
                         priced_at: str) -> list[InstanceCandidate]:
     candidates: list[InstanceCandidate] = []
     minutes = max(15.0, 15 + estimate["reference_rows"] / 20_000 +
-                  estimate["validation_rows"] / 50_000)
+                  estimate["validation_rows"] / 50_000) + (estimate.get("training_minutes") or 0.0)
     usable_disk = cloud.volume_size_gb - 10
     for row in catalog:
         rate = row.get("usd_per_hour")

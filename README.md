@@ -77,6 +77,18 @@ plan = load_plan("plan.json")       # validates the edits, re-estimates memory, 
 
 Only these fields may be edited: per model `context_rows` and `prediction_batch_rows` (never above the planned values), `model_params` (`batch_size`, `n_estimators`, `kv_cache`, `offload_mode`) and `status` (a ready model may be set to `"excluded"`), and per cloud model `pinned_instance`. A pinned instance is tried first and is rejected if its per-GPU VRAM or host RAM is below the estimate. Any other edit (data fingerprint, split, seed, features, licences, cloud settings) is rejected: re-plan instead. `load_plan` refreshes prices and the instance list of edited models and recomputes the plan identity; the data must still match at run time.
 
+### Optional PEFT (LoRA) scenarios
+
+`BenchmarkConfig(include_peft=True, early_stop_months=2)` adds one `<model>+peft` entry next to each zero-shot model that TabTune supports with LoRA (TabICL, OrionMSP, OrionBix, TabDPT, Mitra, TabFM). `peft_experimental=True` also plans TabPFN, ContextTab, MitraV2 and OrionMSPv1.5, which TabTune marks experimental; `peft_models=[...]` restricts the list. PEFT needs `early_stop_months >= 1`.
+
+- **Fair comparison:** adapters are fitted, and the context is taken, from the months **before** the early-stop months (the rows the GBM trains on). The early-stop months pick the epoch count. OOT is scored once, with the chosen epoch count, on the same rows and features as every other row of the report. Zero-shot models still use train + early-stop months as context, so the report states this difference.
+- **Epoch selection:** TabTune has no validation hook, so the planner proposes an `epoch_ladder` (default `[1, 2, 4, 8]`); each rung is a fresh fit with the same seed, scored on the early-stop months (at most `es_eval_rows`, a seeded sample), and the ladder stops after `patience` rungs without improvement. The best rung stays in memory; the rest are released.
+- **Proposed values (editable in the plan file):** LoRA `r=8, alpha=16, dropout=0.05`, `learning_rate=1e-4`, `support_size`/`query_size` 512/256 (capped by the context), `n_episodes=200` per epoch. These are starting points, not tuned values.
+- **Sizing:** the estimate takes the larger of context inference and one training episode (activations x3, attention maps, a second weights copy for the resident best rung). The worst-case ladder time is estimated and added to the cost; the planner trims the ladder to fit 80% of `max_runtime_seconds`. Both numbers are uncalibrated until a real run: `calibration.json` now records strategy, episode size, training seconds and steps.
+- **Safety:** TabTune silently falls back to full fine-tuning when LoRA cannot be applied. The worker inspects the network and fails the scenario if no LoRA parameters are active, so a fallback is never reported as PEFT.
+- **Plan file:** for `strategy: "peft"` entries you may also edit `tuning_params` (learning rate, episode sizes, `n_episodes`, `peft_config`, `epochs`) and `training` (`epoch_ladder`, `patience`, `es_eval_rows`); epochs are capped at 32 and `n_episodes` at 5000.
+- Not covered yet: spot instances and mid-training checkpoints (a PEFT job restarts from scratch on retry), PEFT inside cross-validation folds, and final inference with the early-stop months added to the context.
+
 ### Choosing the right instance the first time
 
 The plan recommends one instance per model (`CloudModelPlan.recommended_instance`, the cheapest priced GPU whose per-GPU VRAM, host RAM and disk cover the estimate) so that no GPU time is wasted on OOM retries.

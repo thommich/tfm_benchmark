@@ -120,3 +120,15 @@ SDK requests do not substitute for them.
 ## Calibration (do this once per model set)
 
 After the smoke run, keep `calibration.json` from the run directory and pass it to the next `plan_sagemaker_baseline(..., calibration=...)`. Record, per model, the measured `peak_vram_reserved_gib` against the planned `vram_per_gpu_gib` estimate; if any measured peak exceeds the estimate, raise `memory_safety_factor` and report it.
+
+## PEFT scenarios (only when `include_peft=True`)
+
+Run after the zero-shot smoke passes, with one model (for example `peft_models=["TabICL"]`) on a small dataset
+with at least `early_stop_months=1`.
+
+- Confirm the job log shows LoRA being applied and `results.json` has `training.peft` with a nonzero
+  `lora_params` and a `trainable_fraction` well below 1. A run that reports full fine-tuning must fail, not complete.
+- Compare `training.rungs[*].train_seconds` with the planned `training_minutes`, and the measured
+  `peak_vram_reserved_gib` with the plan estimate; both are uncalibrated before this run. Feed `calibration.json` back in.
+- Check that `selected_epochs` and the rung AUCs make sense and that OOT scores exist exactly once
+  (`training.oot_scored_once`). The S3 prefix for the scenario contains a `+` in its name; confirm it uploads and resumes.
