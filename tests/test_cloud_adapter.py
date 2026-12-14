@@ -33,7 +33,8 @@ def test_script_processor_request_contract(monkeypatch):
     assert captured["init"]["max_runtime_in_seconds"] == 21600
     assert captured["run"]["job_name"] == "tabtune-run123-tabpfn-2"
     assert captured["run"]["wait"] is False and captured["run"]["logs"] is False
-    assert len(captured["run"]["inputs"]) == 3
+    assert len(captured["run"]["inputs"]) == 4
+    assert captured["run"]["inputs"][1].source == layout.code_uri
     assert captured["run"]["outputs"][0].destination == layout.attempt_output_uri("TabPFN", 2)
 
 
@@ -55,3 +56,14 @@ def test_kms_applies_to_outputs_and_only_ebs_volumes(monkeypatch):
     adapter.submit(layout, model="TabPFN", number=2, job_name="two", instance_type="ml.p5.4xlarge")
     assert captured[0]["output_kms_key"] and captured[0]["volume_kms_key"] is None
     assert captured[1]["volume_kms_key"] == captured[1]["output_kms_key"]
+
+
+def test_code_archive_ships_package_and_requirements_without_image():
+    import io, zipfile
+    from tabtune_baseline.cloud_code import build_code_archive
+    archive = zipfile.ZipFile(io.BytesIO(build_code_archive()))
+    names = set(archive.namelist())
+    assert {"tabtune_baseline/cloud_worker.py", "tabtune_baseline/data/sa_east_1_processing_prices.json",
+            "requirements.txt"} <= names
+    requirements = archive.read("requirements.txt").decode().splitlines()
+    assert "tabtune==0.2.1" in requirements and not any("sagemaker" in r or "pytest" in r for r in requirements)

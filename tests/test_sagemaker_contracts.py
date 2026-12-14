@@ -33,7 +33,7 @@ def test_cloud_contract_roundtrip_and_tamper_detection():
     payload["cloud"]["max_concurrent_jobs"] = 8
     with pytest.raises(ValueError, match="identity changed"):
         SageMakerPlan.from_dict(payload)
-    with pytest.raises(ValueError, match="pinned"):
+    with pytest.raises(ValueError, match="explicit"):
         replace(settings(), image_uri="image:latest")
 
 
@@ -123,6 +123,6 @@ def test_preflight_role_path_and_getrole_denial_are_nonfatal():
         def client(self, service):
             return Client(service)
     cloud = replace(settings(), role_arn="arn:aws:iam::123456789012:role/service-role/Benchmark")
-    result = inspect_account(cloud, session=Session(), check_checkpoint_host=False)
+    result = inspect_account(cloud, session=Session())
     assert role_names == ["Benchmark"]
     assert any("cannot be inspected" in warning for warning in result.warnings)

@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import re
 import time
-from urllib.request import Request, urlopen
 
 from .models import InstanceCandidate, SageMakerConfig
 
@@ -33,9 +32,8 @@ def _session(cloud: SageMakerConfig):
     return boto3.Session(region_name=cloud.region)
 
 
-def inspect_account(cloud: SageMakerConfig, *, session=None,
-                    check_checkpoint_host: bool = True) -> AccountPreflight:
-    """Validate the caller, bucket, IAM role, ECR digest and readable quotas.
+def inspect_account(cloud: SageMakerConfig, *, session=None) -> AccountPreflight:
+    """Validate the caller, bucket, IAM role, readable quotas.
 
     IAM/route checks from Studio cannot prove the Processing job role's runtime
     network access; the real GPU smoke remains the authority for that gate.
@@ -46,8 +44,8 @@ def inspect_account(cloud: SageMakerConfig, *, session=None,
     except Exception as exc:
         raise RuntimeError(f"AWS account access failed: {exc}") from exc
     account = caller["Account"]
-    if account != cloud.role_arn.split(":")[4] or account != cloud.image_uri.split(".")[0]:
-        raise ValueError("IAM role, ECR image and caller must belong to the same AWS account")
+    if account != cloud.role_arn.split(":")[4]:
+        raise ValueError("IAM role and caller must belong to the same AWS account")
     output = AccountPreflight(account_id=account)
     bucket = cloud.staging_uri[5:].split("/", 1)[0]
     try:
@@ -67,13 +65,8 @@ def inspect_account(cloud: SageMakerConfig, *, session=None,
             output.warnings.append(f"Processing IAM role cannot be inspected: {exc}; submission will verify PassRole")
         else:
             raise RuntimeError(f"Processing IAM role cannot be inspected: {exc}") from exc
-    repository = cloud.image_uri.split(".amazonaws.com/", 1)[1].split("@", 1)[0]
-    digest = cloud.image_uri.rsplit("@", 1)[1]
-    try:
-        session.client("ecr").describe_images(
-            repositoryName=repository, imageIds=[{"imageDigest": digest}])
-    except Exception as exc:
-        raise RuntimeError(f"Pinned ECR image digest is inaccessible: {exc}") from exc
+    # The image is normally an AWS-owned Deep Learning Container, so ECR is not inspected;
+    # the job role must be able to pull it and the first job proves it.
     try:
         quotas = session.client("service-quotas")
         paginator = quotas.get_paginator("list_service_quotas")
@@ -108,12 +101,6 @@ def inspect_account(cloud: SageMakerConfig, *, session=None,
                     output.active_job_names.add(item["ProcessingJobName"])
     except Exception as exc:
         output.warnings.append(f"Active Processing jobs unavailable: {exc}; quota capacity may be overstated")
-    if check_checkpoint_host:
-        try:
-            with urlopen(Request("https://huggingface.co", method="HEAD"), timeout=8):
-                pass
-        except Exception as exc:
-            output.warnings.append(f"Checkpoint host unreachable from planner: {exc}; worker route is unverified")
     return output
 
 
