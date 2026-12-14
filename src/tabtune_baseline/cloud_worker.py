@@ -60,6 +60,8 @@ def run_one(data: Path, plan_file: Path, attempt_file: Path, output: Path) -> di
                 item.context_rows > original.context_rows or
                 item.prediction_batch_rows > original.prediction_batch_rows or
                 item.tuning_params != original.tuning_params or
+                item.strategy != original.strategy or item.base_model != original.base_model or
+                item.training != original.training or
                 item.processor_params != original.processor_params or
                 not 1 <= attempt["number"] <= cloud.cloud.max_started_attempts or
                 set(item.model_params).difference(set(original.model_params) |

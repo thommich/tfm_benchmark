@@ -4,7 +4,9 @@
 edits, re-estimates memory and instances for edited models, and re-seals the plan identity:
 
 * per model: ``context_rows`` and ``prediction_batch_rows`` (never above the planned values),
-  ``model_params`` (batch_size, n_estimators, kv_cache, offload_mode), and ``status``
+  ``model_params`` (batch_size, n_estimators, kv_cache, offload_mode), for ``strategy: "peft"`` entries
+  also ``tuning_params`` (learning_rate, support/query size, n_episodes, peft_config, epochs) and
+  ``training`` (epoch_ladder, patience, es_eval_rows), and ``status``
   (a ready model may be set to ``"excluded"``; nothing excluded can become ready);
 * per model in ``cloud``: ``pinned_instance`` (an instance type whose VRAM covers the estimate).
 
@@ -23,11 +25,13 @@ from pathlib import Path
 from typing import Any
 
 from .cloud_catalog import processing_catalog, suitable_candidates
-from .cloud_estimate import estimate_model_resources
-from .models import SageMakerPlan
+from .cloud_estimate import estimate_for_item
+from .models import BenchmarkConfig, ModelPlan, SageMakerPlan
+from . import peft as peft_mod
 
 FORMAT = "tabtune-plan/1"
-EDITABLE_MODEL_FIELDS = ("context_rows", "prediction_batch_rows", "model_params", "status", "reason", "adaptations")
+EDITABLE_MODEL_FIELDS = ("context_rows", "prediction_batch_rows", "model_params", "status", "reason", "adaptations",
+                         "tuning_params", "training")
 EDITABLE_PARAM_KEYS = {"batch_size", "n_estimators", "kv_cache", "offload_mode"}
 GUIDE = [
     "Edit only: baseline.models[*].context_rows / prediction_batch_rows / model_params / status (to 'excluded'),",
@@ -56,7 +60,8 @@ def save_plan(plan: SageMakerPlan, path: str | Path) -> Path:
     path = Path(path)
     data = plan.to_dict()
     planned = {m["name"]: {"status": m["status"], "context_rows": m["context_rows"],
-                           "prediction_batch_rows": m["prediction_batch_rows"]}
+                           "prediction_batch_rows": m["prediction_batch_rows"],
+                           "tuning_params": m["tuning_params"], "training": m["training"]}
                for m in data["baseline"]["models"]}
     summary = [{"model": c.name, "recommended_instance": c.recommended_instance,
                 "vram_gib_needed": c.estimate.get("vram_per_gpu_gib"),
@@ -94,6 +99,14 @@ def _validate_edits(document: dict[str, Any]) -> None:
             raise ValueError(f"{name}: model_params {sorted(extra)} cannot be edited")
         if model["model_params"].get("use_pretrained_weights", True) is not True:
             raise ValueError(f"{name}: use_pretrained_weights must stay true (zero-shot comparison)")
+        if model.get("strategy", "inference") == "peft":
+            config = BenchmarkConfig(**data["baseline"]["config"])
+            item = ModelPlan(**model)
+            peft_mod.validate_peft_item(item, config, peft_mod.peft_support(item.registry_name, config))
+            if item.training.get("es_eval_rows") and item.training["es_eval_rows"] > 1_000_000:
+                raise ValueError(f"{name}: es_eval_rows is capped at 1,000,000")
+        elif model["tuning_params"] != original["tuning_params"] or model["training"] != original["training"]:
+            raise ValueError(f"{name}: tuning_params/training can only be edited for PEFT scenarios")
     for name, cloud in by_cloud.items():
         pin = cloud.get("pinned_instance")
         if pin and not isinstance(pin, str):
@@ -140,15 +153,14 @@ def _reestimate(plan: SageMakerPlan, planned: dict[str, Any], refresh_prices: bo
             continue
         changed = (item.context_rows != planned[cloud.name]["context_rows"] or
                    item.prediction_batch_rows != planned[cloud.name]["prediction_batch_rows"] or
+                   item.tuning_params != planned[cloud.name]["tuning_params"] or
+                   item.training != planned[cloud.name]["training"] or
                    cloud.pinned_instance is not None)
         if not changed and cloud.estimate:
             continue
         if catalog is None:
             catalog, source, priced_at = processing_catalog(plan.cloud, use_live=refresh_prices)
-        estimate = estimate_model_resources(profile, item.context_rows, len(item.feature_cols),
-                                            item.prediction_batch_rows, item.name,
-                                            model_params=item.model_params,
-                                            safety_factor=config.memory_safety_factor, calibration=calibration)
+        estimate = estimate_for_item(profile, item, config.memory_safety_factor, calibration)
         candidates = suitable_candidates(estimate, plan.cloud, catalog, source, priced_at)
         pin = cloud.pinned_instance
         if pin:

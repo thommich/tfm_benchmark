@@ -45,14 +45,17 @@ def render_report(plan: RunPlan, results: list[dict[str, Any]], run_id: str,
         license_text = _s(result.get("license") or "Unknown")
         if result.get("attribution_required"):
             license_text += " · attribution required"
-        if result["name"] == "TabPFN":
+        if (result.get("base_model") or result["name"]) == "TabPFN":
             license_text += " · Built with PriorLabs-TabPFN"
         noncommercial = result.get("commercial_ok") is False
         if noncommercial:
             license_text = ("<span class='warn'>NOT FOR COMMERCIAL USE · do not deploy</span><br>" + license_text)
         ks_text = f"{result['ks']:.3f}" if "ks" in result else "—"
+        peft_tag = ""
+        if result.get("strategy") == "peft":
+            peft_tag = (f" <span class='badge'>PEFT · LoRA · {result['training']['selected_epochs']} epochs</span>")
         rows.append(
-            f"<tr class='{'nc' if noncommercial else ''}'><td>{rank}</td><td><strong>{_s(result['name'])}</strong></td>"
+            f"<tr class='{'nc' if noncommercial else ''}'><td>{rank}</td><td><strong>{_s(result['name'])}</strong>{peft_tag}</td>"
             f"<td class='num'>{result['gini']:.4f}</td><td class='num'>{_ci(result.get('gini_ci'))}</td>"
             f"<td class='num'>{_delta(result.get('delta_vs_baseline'))}</td><td class='num'>{ks_text}</td>"
             f"<td class='num'>{result['context_rows']:,}</td><td class='num'>{result['feature_count']:,}</td>"
@@ -74,6 +77,30 @@ def render_report(plan: RunPlan, results: list[dict[str, Any]], run_id: str,
             f"<td><code>{_s(json.dumps(result.get('model_params', item.model_params), default=str))}</code></td>"
             f"<td>{_s(result.get('weights') or item.weights or '—')}<br><small>{_s(checkpoint_text)}</small></td></tr>"
         )
+    peft_rows = []
+    for result in completed:
+        training = result.get("training")
+        if result.get("strategy") != "peft" or not training:
+            continue
+        ladder = "<br>".join(f"{r['epochs']} epochs: early-stop AUC {r['es_auc']:.4f} ({r['train_seconds']:.0f}s)"
+                             for r in training["rungs"])
+        peft = training.get("peft") or {}
+        fraction = peft.get("trainable_fraction")
+        peft_rows.append(
+            f"<tr><td>{_s(result['name'])}</td><td class='num'>{training['selected_epochs']}</td><td>{ladder}</td>"
+            f"<td class='num'>{training['fit_rows']:,}</td><td class='num'>{training['early_stop_rows']:,}"
+            f" ({training['es_eval_rows']:,} scored)</td>"
+            f"<td class='num'>{'—' if fraction is None else format(fraction, '.2%')}</td>"
+            f"<td class='num'>{training['train_seconds']/60:.1f} min</td></tr>")
+    peft_section = ""
+    if peft_rows:
+        peft_section = ("<section><h2>PEFT (LoRA) scenarios</h2><p class='muted'>Adapters are fitted on the pre-early-stop "
+                        "months only (the rows the GBM trains on); the early-stop months pick the epoch count; the OOT "
+                        "months are scored once. Each ladder rung is a fresh fit with the same seed.</p>"
+                        "<table><thead><tr><th>Scenario</th><th class='num'>Epochs chosen</th><th>Early-stop AUC by rung</th>"
+                        "<th class='num'>Fit/context rows</th><th class='num'>Early-stop rows</th>"
+                        "<th class='num'>Trainable</th><th class='num'>Training time</th></tr></thead><tbody>"
+                        + "".join(peft_rows) + "</tbody></table></section>")
     months = sorted({m for e in entries for m in (e.get("monthly_gini") or {})})
     monthly_head = "".join(f"<th class='num'>{_s(m)}</th>" for m in months)
     monthly_rows = "".join(
@@ -99,7 +126,8 @@ def render_report(plan: RunPlan, results: list[dict[str, Any]], run_id: str,
     split_text = (f"Out-of-time: latest {cfg.oot_months} calendar month(s) from {_s(split.get('oot_start'))} "
                   f"({split.get('oot_rows', plan.validation_rows):,} rows); "
                   f"reference rows {plan.train_rows:,}" + (
-                      f" (early-stopping months from {_s(split.get('early_stop_start'))}, GBM only)"
+                      f" (early-stopping months from {_s(split.get('early_stop_start'))}: GBM early stopping and PEFT epoch selection; "
+                      f"zero-shot models use them as context)"
                       if split.get("early_stop_start") else ""))
     hardware = "Remote SageMaker Processing GPU instances; see manifest for per-model instance choices"
     return f"""<!doctype html>
@@ -133,7 +161,7 @@ tr:last-child td {{ border-bottom:0 }} .num {{ font-variant-numeric:tabular-nums
 <strong>Features supplied:</strong> {len(plan.feature_cols):,} · <strong>Missing cells:</strong> {plan.profile['missing_cells']:,}<br>
 <strong>Reference labels:</strong> {_s(plan.profile.get('reference_target_counts'))} · <strong>OOT labels:</strong> {_s(plan.profile.get('validation_target_counts'))}<br>
 <strong>Hardware:</strong> {hardware}<br><strong>TabTune:</strong> {_s(plan.profile.get('tabtune_version'))} · <strong>Policy:</strong> {_s(plan.policy_version)}</p></section>
-<section><h2>Gini by OOT month</h2><table><thead><tr><th>Model</th>{monthly_head}</tr></thead><tbody>{monthly_rows or '<tr><td>No data</td></tr>'}</tbody></table></section>
+{peft_section}<section><h2>Gini by OOT month</h2><table><thead><tr><th>Model</th>{monthly_head}</tr></thead><tbody>{monthly_rows or '<tr><td>No data</td></tr>'}</tbody></table></section>
 <section><h2>Model limits and comparability</h2><p class="muted">Registry limits of eligible models and what each can use on this dataset. Policy <code>{_s(cfg.limits_policy)}</code> decided the features and context actually used.</p>
 <table><thead><tr><th>Model</th><th class="num">Max features</th><th class="num">Max rows</th><th class="num">Usable features</th><th class="num">Usable context</th></tr></thead><tbody>{limit_rows or '<tr><td colspan="5">None</td></tr>'}</tbody></table></section>
 <section><h2>Parameters and checkpoints</h2><table><thead><tr><th>Model</th><th>Tuning parameters</th><th>Model parameters</th><th>Checkpoint source and identity</th></tr></thead>
