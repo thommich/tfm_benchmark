@@ -54,7 +54,7 @@ def test_queue_advances_after_terminal_release():
 
 
 def test_quota_rejection_falls_back_without_started_attempt():
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     for item in plan.baseline.models:
         if item.status == "ready" and item.name != "ILTM":
             item.status, item.reason = "excluded", "fixture"
@@ -85,7 +85,7 @@ def test_quota_rejection_falls_back_without_started_attempt():
 
 
 def test_ambiguous_submit_response_reconciles_existing_job():
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     state = initial_state(plan, "checksum")
     name = next(m.name for m in plan.baseline.models if m.status == "ready")
     for other, record in state["models"].items():
@@ -105,7 +105,7 @@ def test_ambiguous_submit_response_reconciles_existing_job():
 
 
 def test_own_job_wait_does_not_consume_external_capacity_timer():
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     name = next(m.name for m in plan.baseline.models if m.status == "ready")
     for remote in plan.models:
         if remote.name == name:
@@ -126,7 +126,7 @@ def test_own_job_wait_does_not_consume_external_capacity_timer():
 
 
 def test_quota_rejection_is_remembered_on_later_attempt():
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     name = next(m.name for m in plan.baseline.models if m.status == "ready")
     state = initial_state(plan, "checksum")
     for other, record in state["models"].items():

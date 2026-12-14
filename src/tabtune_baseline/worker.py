@@ -1,13 +1,11 @@
-"""One model per process: a failed checkpoint does not poison the next run."""
+"""Single-model zero-shot execution, used inside one SageMaker Processing job."""
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import importlib.metadata
-import json
+import random
 import time
-import traceback
 from pathlib import Path
 from typing import Any, Callable
 
@@ -15,13 +13,18 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
-from .compat import apply_tabtune_compat
 from .models import ModelPlan, RunPlan
 from .planning import split_masks
 
 
-def select_context(X: pd.DataFrame, y: pd.Series, maximum: int, seed: int) -> tuple[pd.DataFrame, pd.Series]:
-    """Select a seeded, class-aware reference context without touching validation."""
+def select_context(X: pd.DataFrame, y: pd.Series, maximum: int, seed: int,
+                   positive_rate: float | None = None) -> tuple[pd.DataFrame, pd.Series]:
+    """Select a seeded, class-aware reference context without touching the OOT sample.
+
+    By default the class mix of the reference data is preserved. With ``positive_rate``
+    (for very rare defaults) the context is enriched to that share of positives, limited
+    by the positives available; the remainder are sampled negatives.
+    """
     if len(X) <= maximum:
         return X, y
     if maximum < 2:
@@ -29,21 +32,37 @@ def select_context(X: pd.DataFrame, y: pd.Series, maximum: int, seed: int) -> tu
     labels = pd.unique(y)
     if len(labels) != 2:
         raise ValueError("Context selection needs two classes")
-    counts = [int((y == label).sum()) for label in labels]
-    first = max(1, min(counts[0], maximum - 1, round(maximum * counts[0] / len(y))))
-    second = maximum - first
-    if second > counts[1]:
-        second = counts[1]
-        first = maximum - second
-    if first > counts[0] or second < 1:
+    pos_label = 1 if 1 in set(labels) else labels[0]
+    neg_label = next(label for label in labels if label != pos_label)
+    n_pos_avail = int((y == pos_label).sum())
+    n_neg_avail = len(y) - n_pos_avail
+    share = positive_rate if positive_rate is not None else n_pos_avail / len(y)
+    n_pos = max(1, min(n_pos_avail, maximum - 1, round(maximum * share)))
+    n_neg = maximum - n_pos
+    if n_neg > n_neg_avail:
+        n_neg = n_neg_avail
+        n_pos = min(n_pos_avail, maximum - n_neg)
+    if n_pos < 1 or n_neg < 1:
         raise ValueError("Cannot select a two-class context of the requested size")
     rng = np.random.default_rng(seed)
     positions = np.concatenate([
         rng.choice(np.flatnonzero((y == label).to_numpy()), size=n, replace=False)
-        for label, n in zip(labels, (first, second))
+        for label, n in ((pos_label, n_pos), (neg_label, n_neg))
     ])
     positions.sort()
     return X.iloc[positions], y.iloc[positions]
+
+
+def seed_everything(seed: int) -> None:
+    random.seed(seed)
+    np.random.seed(seed % (2**32))
+    try:
+        import torch
+        torch.manual_seed(seed)
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(seed)
+    except ImportError:
+        pass
 
 
 def _class_order(pipeline: Any) -> list[Any]:
@@ -118,8 +137,9 @@ def execute_model(
     y_ref = (df.loc[train, cfg.target_col] == run_plan.positive_label).astype(int)
     X_val = df.loc[valid, model_plan.feature_cols]
     y_val = (df.loc[valid, cfg.target_col] == run_plan.positive_label).astype(int)
-    X_ref, y_ref = select_context(X_ref, y_ref, model_plan.context_rows, cfg.seed)
-    compatibility = apply_tabtune_compat(model_plan.name) if pipeline_factory is _default_pipeline_factory else None
+    seed_everything(cfg.seed)
+    X_ref, y_ref = select_context(X_ref, y_ref, model_plan.context_rows, cfg.seed,
+                                  cfg.context_positive_rate)
     model_params = dict(model_plan.model_params)
     if model_plan.name in {"Mitra", "MitraV2"}:
         model_params["use_pretrained_weights"] = True
@@ -137,7 +157,7 @@ def execute_model(
         processor_params=model_plan.processor_params,
         model_params=model_params,
         envelope_mode="error",
-        license_mode="commercial",
+        license_mode="commercial" if model_plan.commercial_ok else "research",
         validate=True,
     )
     if on_phase:
@@ -161,7 +181,7 @@ def execute_model(
             raise ValueError("Probabilities contain non-finite or out-of-range values")
         if not np.allclose(probabilities.sum(axis=1), 1, atol=1e-3):
             raise ValueError("Probability rows do not sum to one")
-        scores[start:stop] = probabilities[:, positive_index]
+        scores[start:stop] = np.clip(probabilities[:, positive_index], 0.0, 1.0)
     auc = float(roc_auc_score(y_val, scores))
     score_frame = pd.DataFrame({
         cfg.id_col: df.loc[valid, cfg.id_col].to_numpy(),
@@ -178,34 +198,9 @@ def execute_model(
         "context_rows": len(X_ref), "feature_count": len(model_plan.feature_cols),
         "positive_label": run_plan.positive_label, "probability_order": order,
         "seconds": round(time.perf_counter() - started, 3),
-        "scores_file": str(scores_path), "adaptations": list(model_plan.adaptations) + ([compatibility] if compatibility else []),
+        "scores_file": str(scores_path), "seed": cfg.seed,
+        "commercial_ok": model_plan.commercial_ok, "adaptations": list(model_plan.adaptations),
         "model_params": model_params, "tuning_params": model_plan.tuning_params,
         "processor_params": model_plan.processor_params, "weights": model_plan.weights,
         "checkpoint": checkpoint,
     }
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--data", required=True)
-    parser.add_argument("--plan", required=True)
-    parser.add_argument("--model", required=True)
-    parser.add_argument("--scores", required=True)
-    parser.add_argument("--result", required=True)
-    args = parser.parse_args()
-    run_plan = RunPlan.from_dict(json.loads(Path(args.plan).read_text(encoding="utf-8")))
-    item = next(m for m in run_plan.models if m.name == args.model)
-    try:
-        cfg = run_plan.config
-        columns = list(dict.fromkeys(item.feature_cols + [cfg.id_col, cfg.target_col,
-                                                       cfg.split_col or cfg.time_col]))
-        frame = pd.read_parquet(args.data, columns=columns)
-        result = execute_model(frame, run_plan, item, Path(args.scores))
-    except Exception as exc:
-        result = {"name": args.model, "status": "failed", "error": str(exc),
-                  "error_type": type(exc).__name__, "traceback": traceback.format_exc()}
-    Path(args.result).write_text(json.dumps(result, default=str, indent=2), encoding="utf-8")
-
-
-if __name__ == "__main__":
-    main()

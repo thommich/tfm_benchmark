@@ -5,8 +5,8 @@ import pytest
 from tabtune_baseline.models import (
     CloudModelPlan, InstanceCandidate, SageMakerConfig, SageMakerPlan,
 )
-from test_baseline import frame
-from tabtune_baseline import BenchmarkConfig, plan_baseline
+from test_baseline import frame, local_plan
+from tabtune_baseline import BenchmarkConfig
 from tabtune_baseline import plan_sagemaker_baseline
 from tabtune_baseline.cloud_catalog import processing_catalog, suitable_candidates
 from tabtune_baseline.cloud_preflight import AccountPreflight, filter_quota, inspect_account
@@ -22,7 +22,7 @@ def settings():
 
 
 def test_cloud_contract_roundtrip_and_tamper_detection():
-    baseline = plan_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"))
+    baseline = local_plan(frame(), BenchmarkConfig("id", "target", "date", seed=3))
     plan = SageMakerPlan("run123", baseline, settings(),
                          [CloudModelPlan(m.name, {}) for m in baseline.models],
                          "2026-11-12T00:00:00Z")
@@ -37,22 +37,20 @@ def test_cloud_contract_roundtrip_and_tamper_detection():
         replace(settings(), image_uri="image:latest")
 
 
-def test_cpu_only_cloud_plan_uses_remote_gpu_and_full_reference(monkeypatch):
-    monkeypatch.setattr("tabtune_baseline.planning.psutil.virtual_memory",
-                        lambda: type("Memory", (), {"total": 2**30, "available": 1024})())
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+def test_cpu_only_cloud_plan_uses_remote_gpu_and_full_reference():
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     assert plan.baseline.profile["planning_resource"] == "remote_candidate_envelope"
-    assert all(m.tuning_params["device"] == "cuda" and m.context_rows == 6
+    assert all(m.tuning_params["device"] == "cuda" and m.context_rows == 9
                for m in plan.baseline.models if m.status == "ready")
     assert SageMakerPlan.from_dict(plan.to_dict()).identity == plan.identity
 
 
-def test_validation_values_do_not_change_reference_context_budget(monkeypatch):
+def test_oot_values_do_not_change_reference_context_budget(monkeypatch):
     df = frame()
     df["extra"] = df["extra"].astype(str)
     changed = df.copy()
-    changed.loc[changed["split"] == "validation", "extra"] = "x" * 100_000
-    cfg = BenchmarkConfig("id", "target", split_col="split")
+    changed.loc[changed["date"] >= "2025-10-01", "extra"] = "x" * 100_000
+    cfg = BenchmarkConfig("id", "target", "date")
     left = plan_sagemaker_baseline(df, cfg, settings())
     right = plan_sagemaker_baseline(changed, cfg, settings())
     assert left.baseline.profile["reference_row_bytes"] == right.baseline.profile["reference_row_bytes"]

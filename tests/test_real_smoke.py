@@ -1,14 +1,14 @@
 """Opt-in checkpoint smoke test: TABTUNE_REAL_SMOKE=1 pytest -q tests/test_real_smoke.py."""
 
-import os
 import hashlib
+import os
 
 import pandas as pd
 import pytest
 
-from tabtune_baseline import BenchmarkConfig, plan_baseline, run_baseline
+from tabtune_baseline import BenchmarkConfig
 from tabtune_baseline.worker import execute_model
-from tabtune_baseline.compat import apply_tabtune_compat
+from test_baseline import local_plan
 
 
 @pytest.mark.skipif(os.getenv("TABTUNE_REAL_SMOKE") != "1", reason="Downloads a TabTune checkpoint")
@@ -17,9 +17,9 @@ def test_real_tabpfn_zero_shot(tmp_path):
         "id": list(range(16)),
         "feature": [0, 1, 0, 1] * 4,
         "target": [0, 1, 0, 1] * 4,
-        "split": ["train"] * 12 + ["validation"] * 4,
+        "date": pd.date_range("2025-01-01", periods=16, freq="MS"),
     })
-    plan = plan_baseline(df, BenchmarkConfig("id", "target", split_col="split", prediction_batch_rows=2))
+    plan = local_plan(df, BenchmarkConfig("id", "target", "date", oot_months=4, seed=1, prediction_batch_rows=2))
     model = next(m for m in plan.models if m.name == "TabPFN")
     assert model.status == "ready"
     result = execute_model(df, plan, model, tmp_path / "scores.parquet")
@@ -28,16 +28,9 @@ def test_real_tabpfn_zero_shot(tmp_path):
     assert result["checkpoint"]["resolution"] == "local_file"
     assert len(result["checkpoint"]["sha256"]) == 64
     assert -1 <= result["gini"] <= 1
-    for other in plan.models:
-        if other.name != "TabPFN":
-            other.status, other.reason = "excluded", "Smoke-test scope"
-    complete = run_baseline(df, plan, tmp_path / "runs")
-    assert complete.leaderboard()[0]["name"] == "TabPFN"
-    assert pd.read_parquet(complete.leaderboard()[0]["scores_file"]).shape[0] == 4
 
     # Verify the vendored pretrained model is unchanged by prediction.
     from tabtune import TabularPipeline
-    apply_tabtune_compat("TabPFN")
     pipeline = TabularPipeline("TabPFN", task_type="classification",
                                tuning_strategy="inference", license_mode="commercial",
                                tuning_params={"device": "cpu"})

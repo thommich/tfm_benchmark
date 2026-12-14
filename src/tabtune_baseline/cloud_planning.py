@@ -9,7 +9,7 @@ import pandas as pd
 
 from .models import (BenchmarkConfig, CloudModelPlan, SageMakerConfig,
                      SageMakerPlan, new_cloud_run_id)
-from .planning import _assemble_plan, _validate_config, split_masks
+from .planning import _assemble_plan, _validate_config, resolve_seed, split_masks
 from .cloud_catalog import processing_catalog, suitable_candidates
 
 GIB = 1024 ** 3
@@ -66,14 +66,49 @@ def estimate_model_resources(profile: dict[str, Any], context_rows: int,
     }
 
 
+MIN_FIT_CONTEXT = 1_000
+
+
+def _fit_contexts(baseline, profile, cloud, catalog, source, priced_at) -> None:
+    """Shrink each model's context until some priced GPU fits it, then apply the limits policy."""
+    config = baseline.config
+    for item in baseline.models:
+        if item.status != "ready":
+            continue
+        original = item.context_rows
+        while item.context_rows > MIN_FIT_CONTEXT:
+            estimate = estimate_model_resources(profile, item.context_rows, len(item.feature_cols),
+                                                item.prediction_batch_rows, item.name)
+            if suitable_candidates(estimate, cloud, catalog, source, priced_at):
+                break
+            item.context_rows //= 2
+        if item.context_rows < original:
+            item.adaptations.append(f"Context reduced to fit the largest priced GPU: {original} -> {item.context_rows}")
+    ready = [m for m in baseline.models if m.status == "ready"]
+    if config.limits_policy == "harmonize" and ready:
+        common = min(m.context_rows for m in ready)
+        for item in ready:
+            if item.context_rows != common:
+                item.adaptations.append(f"Common context for comparability: {item.context_rows} -> {common}")
+                item.context_rows = common
+    elif config.limits_policy == "exclude_limited" and config.target_context_rows:
+        for item in ready:
+            if item.context_rows < config.target_context_rows:
+                item.status = "excluded"
+                item.reason = (f"Only {item.context_rows} context rows fit; below target_context_rows="
+                               f"{config.target_context_rows} (limits_policy=exclude_limited)")
+
+
 def build_cloud_plan(df: pd.DataFrame, config: BenchmarkConfig,
                      cloud: SageMakerConfig) -> SageMakerPlan:
+    config = resolve_seed(config)
     features, positive, negative = _validate_config(df, config)
     train, valid, source, cutoff = split_masks(df, config)
     profile = _remote_profile(df, features, train, valid)
     baseline = _assemble_plan(df, config, features, positive, negative,
                               train, valid, source, cutoff, profile)
     catalog, price_source, priced_at = processing_catalog(cloud)
+    _fit_contexts(baseline, profile, cloud, catalog, price_source, priced_at)
     models: list[CloudModelPlan] = []
     for item in baseline.models:
         estimate = (estimate_model_resources(profile, item.context_rows, len(item.feature_cols),

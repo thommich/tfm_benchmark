@@ -22,7 +22,7 @@ from .cloud_scheduler import (initial_state, orchestrator_step,
 from .cloud_store import S3RunStore
 from .models import CloudBenchmarkResult, CloudOutputLayout, SageMakerPlan
 from .planning import dataframe_fingerprint
-from .runner import _validate_plan
+from .planning import validate_plan as _validate_plan
 
 
 def _session(region: str):
