@@ -11,6 +11,7 @@ from uuid import uuid4
 
 
 POLICY_VERSION = "1"
+MAX_CONCURRENT_JOBS = 4
 
 
 @dataclass
@@ -46,6 +47,7 @@ class BenchmarkConfig:
     baseline_score_col: str | None = None
     baseline_model_path: str | None = None
     bootstrap_samples: int = 500
+    memory_safety_factor: float = 1.5
 
 
 @dataclass
@@ -120,7 +122,7 @@ class SageMakerConfig:
     image_uri: str
     staging_uri: str
     region: str = "sa-east-1"
-    max_concurrent_jobs: int = 3
+    max_concurrent_jobs: int = 4
     max_started_attempts: int = 5
     max_runtime_seconds: int = 6 * 3600
     external_capacity_wait_seconds: int = 30 * 60
@@ -145,6 +147,8 @@ class SageMakerConfig:
                 or self.poll_seconds > 60
                 or self.volume_size_gb < 30):
             raise ValueError("Invalid SageMaker scheduler or storage limit")
+        if self.max_concurrent_jobs > MAX_CONCURRENT_JOBS:
+            raise ValueError(f"max_concurrent_jobs is capped at {MAX_CONCURRENT_JOBS} to protect Processing quotas")
 
 
 @dataclass
@@ -170,6 +174,8 @@ class CloudModelPlan:
     estimate: dict[str, Any]
     candidates: list[InstanceCandidate] = field(default_factory=list)
     unavailable_reasons: list[str] = field(default_factory=list)
+    recommended_instance: str | None = None  # cheapest type that covers the memory estimate
+    pinned_instance: str | None = None       # user override; the scheduler tries it first
 
 
 @dataclass

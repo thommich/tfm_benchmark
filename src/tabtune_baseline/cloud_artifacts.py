@@ -15,6 +15,7 @@ from sklearn.metrics import roc_auc_score
 from .models import BenchmarkResult, CloudBenchmarkResult, SageMakerPlan
 from .planning import split_masks, split_parts
 from .metrics import compute_metrics
+from .cloud_estimate import calibration_records_from_results
 from .report import render_report
 
 
@@ -75,7 +76,9 @@ def finalize_run(plan: SageMakerPlan, state: dict, store, output_dir: Path) -> C
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "scores").mkdir(exist_ok=True)
     if state.get("artifacts_finalized"):
-        for name in ("results.json", "manifest.json", "report.html", "events.jsonl"):
+        for name in ("results.json", "manifest.json", "report.html", "events.jsonl", "calibration.json"):
+            if name == "calibration.json" and store.maybe_bytes(name) is None:
+                continue  # runs finalized by an older version have none
             store.download_file(name, run_dir / name)
         payload = json.loads((run_dir / "results.json").read_text(encoding="utf-8"))
         for model in payload["models"]:
@@ -165,10 +168,13 @@ def finalize_run(plan: SageMakerPlan, state: dict, store, output_dir: Path) -> C
                     "planner_python": sys.version}
         (run_dir / "results.json").write_text(json.dumps(result_payload, indent=2, default=str), encoding="utf-8")
         (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2, default=str), encoding="utf-8")
+        calibration = {"format": "tabtune-calibration/1", "records": calibration_records_from_results(
+            result_payload, {n: r["attempts"] for n, r in state["models"].items()}, plan.cloud.image_uri)}
+        (run_dir / "calibration.json").write_text(json.dumps(calibration, indent=2, default=str), encoding="utf-8")
         (run_dir / "report.html").write_text(render_report(plan.baseline, models, plan.run_id, baseline_payload, baseline_error), encoding="utf-8")
         events = store.maybe_bytes("events.jsonl")
         (run_dir / "events.jsonl").write_bytes(events if events is not None else b"")
-        for name in ("results.json", "manifest.json", "report.html", "events.jsonl"):
+        for name in ("results.json", "manifest.json", "report.html", "events.jsonl", "calibration.json"):
             store.upload_file(name, run_dir / name)
         state["artifacts_finalized"] = True
         store.put_state(state)

@@ -53,6 +53,32 @@ def select_context(X: pd.DataFrame, y: pd.Series, maximum: int, seed: int,
     return X.iloc[positions], y.iloc[positions]
 
 
+def _reset_peaks() -> None:
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.reset_peak_memory_stats()
+    except Exception:
+        pass
+
+
+def measured_peaks() -> dict[str, float | None]:
+    """Peak GPU memory (allocated and reserved by PyTorch) and host RSS, for calibration."""
+    import resource
+    out: dict[str, float | None] = {
+        "peak_host_rss_gib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024**2, 3),
+        "peak_vram_allocated_gib": None, "peak_vram_reserved_gib": None, "gpu_total_gib": None}
+    try:
+        import torch
+        if torch.cuda.is_available():
+            out.update(peak_vram_allocated_gib=round(torch.cuda.max_memory_allocated() / 1024**3, 3),
+                       peak_vram_reserved_gib=round(torch.cuda.max_memory_reserved() / 1024**3, 3),
+                       gpu_total_gib=round(torch.cuda.get_device_properties(0).total_memory / 1024**3, 3))
+    except Exception:
+        pass
+    return out
+
+
 def seed_everything(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed % (2**32))
@@ -149,6 +175,7 @@ def execute_model(
         model_params["model_path"] = str(resolve_model_path(None, "classifier", version="v2")[0])
     if on_phase:
         on_phase("model_initialization")
+    _reset_peaks()
     pipeline = pipeline_factory(
         model_name=model_plan.name,
         task_type="classification",
@@ -202,5 +229,5 @@ def execute_model(
         "commercial_ok": model_plan.commercial_ok, "adaptations": list(model_plan.adaptations),
         "model_params": model_params, "tuning_params": model_plan.tuning_params,
         "processor_params": model_plan.processor_params, "weights": model_plan.weights,
-        "checkpoint": checkpoint,
+        "checkpoint": checkpoint, "prediction_batch_rows": batch, "memory": measured_peaks(),
     }

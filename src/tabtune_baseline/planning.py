@@ -91,6 +91,8 @@ def _validate_config(df: pd.DataFrame, config: BenchmarkConfig) -> tuple[list[st
         raise ValueError("target_context_rows must be at least 2")
     if config.context_positive_rate is not None and not 0 < config.context_positive_rate < 1:
         raise ValueError("context_positive_rate must be between 0 and 1")
+    if config.memory_safety_factor < 1.0:
+        raise ValueError("memory_safety_factor must be >= 1")
     if config.bootstrap_samples < 0:
         raise ValueError("bootstrap_samples must be >= 0")
     return features, positive, negative

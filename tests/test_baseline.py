@@ -236,6 +236,7 @@ def test_gini_probability_order_clipping_and_full_oot_scoring(tmp_path):
         saved = pd.read_parquet(path)
         assert result["gini"] == pytest.approx(1.0) and result["seed"] == 7
         assert result["scored_rows"] == plan.validation_rows == len(saved) == 3
+        assert result["memory"]["peak_host_rss_gib"] > 0 and result["prediction_batch_rows"] == 2
         assert saved["score_positive"].between(0, 1).all()  # float excursions are clipped, not failed later
         assert saved["id"].tolist() == [9, 10, 11]
 
