@@ -36,6 +36,16 @@ def test_plan_file_roundtrip_and_recommended_instance(tmp_path):
             assert remote.estimate["basis"] == "analytic"
 
 
+def test_plan_files_accept_str_and_path_in_public_and_module_api(tmp_path):
+    from tabtune_baseline import plan_io
+    plan = make_plan()
+    for write, read in ((save_plan, load_plan), (plan_io.save_plan, plan_io.load_plan)):
+        as_str = str(tmp_path / "plan_str.json")
+        assert write(plan, as_str).name == "plan_str.json"
+        assert read(as_str).identity == plan.identity
+        assert read(write(plan, tmp_path / "plan_path.json")).identity == plan.identity
+
+
 def edit(path, mutate):
     document = json.loads(path.read_text())
     mutate(document["plan"])

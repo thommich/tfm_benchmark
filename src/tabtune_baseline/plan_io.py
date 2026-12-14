@@ -52,7 +52,8 @@ def _fixed_digest(plan: dict[str, Any]) -> str:
                                      default=str).encode()).hexdigest()
 
 
-def save_plan(plan: SageMakerPlan, path: Path) -> Path:
+def save_plan(plan: SageMakerPlan, path: str | Path) -> Path:
+    path = Path(path)
     data = plan.to_dict()
     planned = {m["name"]: {"status": m["status"], "context_rows": m["context_rows"],
                            "prediction_batch_rows": m["prediction_batch_rows"]}
@@ -99,7 +100,8 @@ def _validate_edits(document: dict[str, Any]) -> None:
             raise ValueError(f"{name}: pinned_instance must be an instance type string")
 
 
-def load_plan(path: Path, *, refresh_prices: bool = True) -> SageMakerPlan:
+def load_plan(path: str | Path, *, refresh_prices: bool = True) -> SageMakerPlan:
+    path = Path(path)
     document = json.loads(path.read_text(encoding="utf-8"))
     if document.get("format") != FORMAT:
         raise ValueError(f"Not a {FORMAT} plan file")
