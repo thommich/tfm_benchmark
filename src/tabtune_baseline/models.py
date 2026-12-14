@@ -133,8 +133,10 @@ class SageMakerConfig:
             raise ValueError("The verified catalog is limited to sa-east-1")
         if not re.fullmatch(r"arn:aws:iam::\d{12}:role/.+", self.role_arn):
             raise ValueError("role_arn must be an IAM role ARN")
-        if not re.fullmatch(r"\d{12}\.dkr\.ecr\.sa-east-1\.amazonaws\.com/.+@sha256:[0-9a-f]{64}", self.image_uri):
-            raise ValueError("image_uri must be a sa-east-1 ECR image pinned by SHA-256 digest")
+        if not re.fullmatch(r"\d{12}\.dkr\.ecr\.sa-east-1\.amazonaws\.com/[a-z0-9._/-]+(:[\w.-]+|@sha256:[0-9a-f]{64})",
+                            self.image_uri) or self.image_uri.endswith(":latest"):
+            raise ValueError("image_uri must be a sa-east-1 ECR image with an explicit non-latest tag or SHA-256 "
+                             "digest, e.g. the AWS Deep Learning Container pytorch-training image")
         if not re.fullmatch(r"s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/[^?#]+/?", self.staging_uri):
             raise ValueError("staging_uri must be a private S3 prefix, not a bucket root")
         if (self.max_concurrent_jobs < 1 or self.max_started_attempts < 1
@@ -235,6 +237,11 @@ class CloudOutputLayout:
 
     def key(self, suffix: str) -> str:
         return self.run_uri.rstrip("/") + "/" + suffix.lstrip("/")
+
+    @property
+    def code_uri(self) -> str:
+        """Prefix holding only the staged code archive, mounted as a Processing input."""
+        return self.key("staged/code/")
 
     @property
     def state_uri(self) -> str:

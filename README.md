@@ -19,7 +19,7 @@ You supply the data and **a baseline**: a trained LightGBM/XGBoost booster (`.pk
 
 ## SageMaker Processing
 
-Use the [Studio notebook](notebooks/sagemaker_processing.ipynb) to plan on a CPU-only Python 3.11 Studio kernel. Planning does not load or download checkpoints. GPU Processing jobs use a custom ECR image pinned by digest and the SageMaker Python SDK v2 `ScriptProcessor`; each job downloads its own checkpoint into ephemeral storage.
+Use the [Studio notebook](notebooks/sagemaker_processing.ipynb) to plan on a CPU-only Python 3.11 Studio kernel. Planning does not load or download checkpoints. GPU Processing jobs run in an AWS-owned PyTorch GPU Deep Learning Container (no ECR repository or image build in your account) and the SageMaker Python SDK v2 `ScriptProcessor`; each job downloads its own checkpoint into ephemeral storage.
 
 ### Set up Studio and the GPU image
 
@@ -30,11 +30,11 @@ python3.11 -m venv .venv-cloud
 .venv-cloud/bin/python -m pip install -e '.[cloud]'
 ```
 
-Build the [GPU image](cloud/Dockerfile) in Linux CI or CodeBuild using [the publish script](cloud/build_and_push.sh). The base is pinned by digest and `cloud/requirements-linux-py311.lock` contains transitive hashes. Record the ECR output digest and confirm `pip check`, the image self-test, and one real GPU Processing smoke before a production run. Build checks cannot establish the SageMaker host driver or checkpoint access. The image contains no model weights. SageMaker SDK v2 is in maintenance mode and reaches end of support on **2027-07-06**; the SDK calls are confined to `cloud_adapter.py`.
+There is no image to build. Pick an [AWS PyTorch training GPU DLC](https://github.com/aws/deep-learning-containers/blob/master/available_images.md) in `sa-east-1` (registry account `763104351884`, Python 3.10-3.12) and pass its tag as `image_uri`. At run start the tool uploads the package and its dependency list to the private run prefix (`staged/code/code.zip`); each job unpacks it and runs `pip install` from PyPI with the DLC's own torch/CUDA packages pinned, so pip cannot replace them. Jobs therefore need PyPI access (and Hugging Face for checkpoints) and the Processing role needs permission to pull the DLC. The exact installed versions are recorded in each model's `worker_runtime`. Run one real GPU Processing smoke before a production run.
 
 Use [the first-run validation record](SAGEMAKER_FIRST_RUN_VALIDATION.md) for the exact image, account, checkpoint, score, artifact, resume, and failure checks to complete in AWS.
 
-The Studio caller needs permission to inspect the account, Processing quotas and active jobs, role and ECR digest, and to submit/describe jobs and read CloudWatch Processing logs. It needs read/write/delete access to one **private** S3 prefix in `sa-east-1`. The Processing role needs ECR pull, S3 input/output, CloudWatch logging, and outbound access to checkpoint hosts such as Hugging Face (or a configured private route). If a KMS key is selected, both caller and job role need its S3 encryption permissions. Processing quotas may start at zero; request a per-type increase in Service Quotas. Quota availability does not reserve capacity.
+The Studio caller needs permission to inspect the account, Processing quotas and active jobs, role, and to submit/describe jobs and read CloudWatch Processing logs. It needs read/write/delete access to one **private** S3 prefix in `sa-east-1`. The Processing role needs permission to pull the AWS DLC image, S3 input/output, CloudWatch logging, and outbound access to checkpoint hosts such as Hugging Face (or a configured private route). If a KMS key is selected, both caller and job role need its S3 encryption permissions. Processing quotas may start at zero; request a per-type increase in Service Quotas. Quota availability does not reserve capacity.
 
 ### Plan, run, and resume
 
@@ -51,7 +51,7 @@ config = BenchmarkConfig(
 )
 cloud = SageMakerConfig(
     role_arn="arn:aws:iam::123456789012:role/your-processing-role",
-    image_uri="123456789012.dkr.ecr.sa-east-1.amazonaws.com/your-repo@sha256:<64 hex characters>",
+    image_uri="763104351884.dkr.ecr.sa-east-1.amazonaws.com/pytorch-training:<DLC tag>",
     staging_uri="s3://your-private-bucket/tabtune-runs/",
 )
 plan = plan_sagemaker_baseline(df, config, cloud)

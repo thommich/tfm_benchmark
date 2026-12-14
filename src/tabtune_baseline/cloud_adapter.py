@@ -42,6 +42,7 @@ class SageMakerAdapter:
             sagemaker_session=session)
         inputs = [
             Input(source=layout.dataset_uri, destination="/opt/ml/processing/input/data", input_name="dataset"),
+            Input(source=layout.code_uri, destination="/opt/ml/processing/input/code", input_name="code"),
             Input(source=layout.plan_uri, destination="/opt/ml/processing/input/plan", input_name="plan"),
             Input(source=layout.key(f"attempts/{model}/{number}/attempt.json"),
                   destination="/opt/ml/processing/input/attempt", input_name="attempt"),

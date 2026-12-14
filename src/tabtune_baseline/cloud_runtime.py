@@ -15,6 +15,7 @@ from typing import Any
 
 import pandas as pd
 
+from .cloud_code import build_code_archive
 from .cloud_adapter import SageMakerAdapter
 from .cloud_preflight import inspect_account
 from .cloud_scheduler import (initial_state, orchestrator_step,
@@ -175,6 +176,7 @@ def launch_run(df: pd.DataFrame, plan: SageMakerPlan, output_dir: Path) -> Cloud
             store.put_json("plan.json", plan.to_dict())
             entry = files("tabtune_baseline").joinpath("processing_entry.py").read_bytes()
             store.put_bytes("staged/processing_entry.py", entry)
+            store.put_bytes("staged/code/code.zip", build_code_archive())
             store.put_state(state)
         return _drive(plan, state, store, session, output_dir)
     finally:

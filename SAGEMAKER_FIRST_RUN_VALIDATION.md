@@ -7,13 +7,12 @@ counts, statuses, and links to private AWS logs) in your private run notes.
 
 ## 1. Image and account gate
 
-- Build and publish `cloud/Dockerfile` with `cloud/build_and_push.sh` in Linux
-  CI/CodeBuild. Record the ECR digest and the successful `pip check` and
-  `python -m tabtune_baseline.image_self_test` output. Confirm the running image
-  has Python 3.11, TabTune 0.2.1, PyTorch 2.7.1 with CUDA 11.8, and the locked
-  dependency versions. A local development environment is not this test.
+- Choose the AWS PyTorch GPU DLC tag (`image_uri`). Confirm the job role can pull it,
+  the job can reach PyPI, and the job log shows the code bundle install succeeding. Record
+  the DLC tag/digest and the Python, torch, CUDA and TabTune versions from `worker_runtime`.
+  A local development environment is not this test.
 - In the Studio caller account, check the private staging bucket's Region,
-  execution role ARN (including a possible `service-role/` path), ECR digest,
+  execution role ARN (including a possible `service-role/` path), 
   applied Processing quotas, and currently active Processing jobs. A caller
   without `iam:GetRole` may continue with a warning; job submission must still
   prove `iam:PassRole` and the execution role's actual permissions.
@@ -106,7 +105,7 @@ against the same run. Record the original and resumed job names.
 
 | Gate | Pass/fail and evidence |
 | --- | --- |
-| Image build, self-test, ECR digest | |
+| DLC tag, code bundle install, versions | |
 | Account, role path, quota, pricing, KMS | |
 | One GPU job, CUDA, checkpoint version/SHA | |
 | Complete validation scores and recomputed Gini | |
