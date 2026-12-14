@@ -30,7 +30,7 @@ def test_cloud_contract_roundtrip_and_tamper_detection():
     restored = SageMakerPlan.from_dict(plan.to_dict())
     assert restored.identity == plan.identity
     payload = plan.to_dict()
-    payload["cloud"]["max_concurrent_jobs"] = 8
+    payload["cloud"]["max_concurrent_jobs"] = 2
     with pytest.raises(ValueError, match="identity changed"):
         SageMakerPlan.from_dict(payload)
     with pytest.raises(ValueError, match="pinned"):

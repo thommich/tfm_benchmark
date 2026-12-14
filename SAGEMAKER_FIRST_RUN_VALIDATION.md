@@ -116,3 +116,8 @@ against the same run. Record the original and resumed job names.
 
 The image build and real GPU smoke are required gates. Unit tests and mocked
 SDK requests do not substitute for them.
+
+
+## Calibration (do this once per model set)
+
+After the smoke run, keep `calibration.json` from the run directory and pass it to the next `plan_sagemaker_baseline(..., calibration=...)`. Record, per model, the measured `peak_vram_reserved_gib` against the planned `vram_per_gpu_gib` estimate; if any measured peak exceeds the estimate, raise `memory_safety_factor` and report it.

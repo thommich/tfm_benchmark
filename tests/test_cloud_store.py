@@ -221,7 +221,8 @@ def test_finalize_adds_baseline_metrics_confidence_intervals_and_flags(tmp_path)
     record["attempts"] = [{"number": 1, "job_name": "j"}]
     record["result"] = {"name": name, "status": "completed", "auc": auc, "gini": 2 * auc - 1,
                         "scored_rows": len(oot), "context_rows": 100, "feature_count": 6, "seconds": 1.0,
-                        "commercial_ok": False}
+                        "commercial_ok": False, "prediction_batch_rows": 64, "model_params": {},
+                        "memory": {"peak_vram_reserved_gib": 5.5, "peak_host_rss_gib": 3.0, "gpu_total_gib": 24.0}}
     assert store.acquire_lease()
     store.put_state(state)
     finalize_run(plan, state, store, tmp_path / "results")
@@ -231,5 +232,8 @@ def test_finalize_adds_baseline_metrics_confidence_intervals_and_flags(tmp_path)
     assert model["delta_vs_baseline"]["ci"] and model["ks"] > 0 and model["monthly_gini"]
     assert out["baselines"][0]["name"] == "GBM (as provided)" and out["baselines"][0]["comparison_reference"]
     assert out["seed"] == 5 and out["baseline_error"] is None
+    calibration = json.loads((tmp_path / "results" / plan.run_id / "calibration.json").read_text())
+    assert calibration["records"][0]["model"] == name and calibration["records"][0]["peak_vram_reserved_gib"] == 5.5
+    assert store.key("calibration.json") in s3.objects
     html = (tmp_path / "results" / plan.run_id / "report.html").read_text()
     assert "NOT FOR COMMERCIAL USE" in html and "GBM (as provided)" in html

@@ -67,9 +67,27 @@ print(result.local_result.report_html)
 
 If the Studio process restarts, resume with the printed run URI: `resume_sagemaker_baseline("<run URI>", "./baseline-runs")`.
 
+### Edit the plan as a file
+
+```python
+from tabtune_baseline import save_plan, load_plan
+save_plan(plan, "plan.json")        # review/edit, then:
+plan = load_plan("plan.json")       # validates the edits, re-estimates memory, re-seals the identity
+```
+
+Only these fields may be edited: per model `context_rows` and `prediction_batch_rows` (never above the planned values), `model_params` (`batch_size`, `n_estimators`, `kv_cache`, `offload_mode`) and `status` (a ready model may be set to `"excluded"`), and per cloud model `pinned_instance`. A pinned instance is tried first and is rejected if its per-GPU VRAM or host RAM is below the estimate. Any other edit (data fingerprint, split, seed, features, licences, cloud settings) is rejected: re-plan instead. `load_plan` refreshes prices and the instance list of edited models and recomputes the plan identity; the data must still match at run time.
+
+### Choosing the right instance the first time
+
+The plan recommends one instance per model (`CloudModelPlan.recommended_instance`, the cheapest priced GPU whose per-GPU VRAM, host RAM and disk cover the estimate) so that no GPU time is wasted on OOM retries.
+
+- **First plan (no measurements):** an architecture-aware formula (weights floor, activation tokens, ensemble members in flight, query-to-context attention, off-GPU KV cache) times `memory_safety_factor` (default 1.5). For TabICLv2 the planner first lowers the ensemble `batch_size` (results are unchanged) before it shrinks the context. This is conservative but **not measured**.
+- **After any real run:** workers record peak GPU memory (allocated and reserved) and host RSS. Every finished run writes `calibration.json` next to `results.json`. Pass it to the next plan, `plan_sagemaker_baseline(df, config, cloud, calibration="calibration.json")`: measured peaks, scaled to the new context/features/batch, replace the formula (margin 1.2; 1.5 when extrapolating beyond 4x the measured size). Each estimate states its `basis` (`analytic` or `calibrated`) and `confidence`.
+- Run the first-run smoke (`SAGEMAKER_FIRST_RUN_VALIDATION.md`) with a small dataset first to obtain calibration records for every model.
+
 ### Pricing, retries, and artifacts
 
-Planning may query the public AWS Bulk Price List. It falls back to the bundled, dated São Paulo Processing price snapshot when pricing is unavailable. Candidates are ordered by on-demand USD/minute and filtered against estimated CPU RAM, **per-GPU** VRAM, and configured EBS; estimates are conservative but uncalibrated until the real smoke. No spending cap is imposed. The default is three concurrent jobs and one initial started job plus up to four OOM retries per model. The notebook reports status every 60 seconds. Quota/capacity rejections fall through to the next suitable priced type without consuming an attempt. OOM adaptations and every failure appear in `events.jsonl`, `results.json`, and `manifest.json`; an unknown failure is not treated as OOM. Host-memory kills (SIGKILL / exit 137) count as OOM; transient checkpoint-download failures are retried unchanged up to three started attempts. Cost estimates use the job's own start and end times.
+Planning may query the public AWS Bulk Price List. It falls back to the bundled, dated São Paulo Processing price snapshot when pricing is unavailable. Candidates are ordered by on-demand USD/minute and filtered against estimated CPU RAM, **per-GPU** VRAM, and configured EBS; the cheapest type that covers the estimate is the model's **recommended instance** (see below). No spending cap is imposed. At most **four** jobs run at once (a hard cap, to protect Processing quotas); the moment a job reaches a terminal state its slot and per-type quota are released and the next queued model starts. Each model gets one initial started job plus up to four OOM retries per model. The notebook reports status every 60 seconds. Quota/capacity rejections fall through to the next suitable priced type without consuming an attempt. OOM adaptations and every failure appear in `events.jsonl`, `results.json`, and `manifest.json`; an unknown failure is not treated as OOM. Host-memory kills (SIGKILL / exit 137) count as OOM; transient checkpoint-download failures are retried unchanged up to three started attempts. Cost estimates use the job's own start and end times.
 
 Each run keeps state, attempt outputs, final artifacts and scores under the private S3 run URI. The staged input is deleted only after the run is terminal and the final S3 artifacts have been copied into Studio. A crash or blocked copy retains staged input for `resume_sagemaker_baseline`. A second active notebook monitors without submitting duplicate jobs. The local result is available as `result.local_result` after completion; inspect its `report_html` and `leaderboard()`.
 
