@@ -9,6 +9,9 @@ from typing import Any
 from .models import InstanceCandidate, ModelPlan
 
 
+MAX_TRANSIENT_ATTEMPTS = 3
+
+
 @dataclass(frozen=True)
 class Failure:
     kind: str
@@ -39,12 +42,15 @@ def classify_failure(*, worker: dict[str, Any] | None = None,
     if any(marker in lowered for marker in ("insufficientinstancecapacity", "insufficient capacity",
                                              "capacity unavailable")):
         return Failure("capacity", phase, reason.strip())
-    if any(marker in lowered for marker in ("cuda out of memory", "cuda error: out of memory",
-                                             "torch.outofmemoryerror", "memoryerror", "out of memory")):
+    # Host-RAM kills leave no Python exception: SIGKILL / exit 137 / a bare "Killed" line.
+    if (any(marker in lowered for marker in ("cuda out of memory", "cuda error: out of memory",
+                                              "torch.outofmemoryerror", "memoryerror", "out of memory",
+                                              "oomkilled", "exit code 137", "exit code: 137", "exitcode: 137",
+                                              "sigkill", "signal 9")) or lowered.rstrip().endswith("killed")):
         return Failure("oom", phase, reason.strip())
-    if "maxruntimeinseconds" in lowered or "runtime limit" in lowered or "timed out" in lowered:
+    if "maxruntimeinseconds" in lowered or "runtime limit" in lowered:
         return Failure("timeout", phase, reason.strip())
-    if any(marker in lowered for marker in ("accessdenied", "not authorized", "permission denied")):
+    if any(marker in lowered for marker in ("accessdenied", "not authorized")):
         return Failure("iam", phase, reason.strip())
     if any(marker in lowered for marker in ("checkpoint", "huggingface", "model weights", "gatedrepoerror")):
         return Failure("checkpoint", phase, reason.strip())
@@ -58,6 +64,9 @@ def adapt_for_retry(item: ModelPlan, failure: Failure, started_attempts: int,
                     max_started_attempts: int = 5
                     ) -> tuple[ModelPlan, InstanceCandidate, str | None] | None:
     """Return settings for the next started attempt, never exceeding attempt five."""
+    if failure.kind == "checkpoint" and started_attempts < min(max_started_attempts, MAX_TRANSIENT_ATTEMPTS):
+        # Hugging Face downloads and similar are often transient: retry unchanged, a bounded number of times.
+        return copy.deepcopy(item), current, None
     if failure.kind != "oom" or started_attempts >= max_started_attempts:
         return None
     updated = copy.deepcopy(item)

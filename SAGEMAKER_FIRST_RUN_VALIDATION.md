@@ -11,7 +11,7 @@ counts, statuses, and links to private AWS logs) in your private run notes.
   CI/CodeBuild. Record the ECR digest and the successful `pip check` and
   `python -m tabtune_baseline.image_self_test` output. Confirm the running image
   has Python 3.11, TabTune 0.2.1, PyTorch 2.7.1 with CUDA 11.8, and the locked
-  dependency versions. A local Windows virtual environment is not this test.
+  dependency versions. A local development environment is not this test.
 - In the Studio caller account, check the private staging bucket's Region,
   execution role ARN (including a possible `service-role/` path), ECR digest,
   applied Processing quotas, and currently active Processing jobs. A caller
@@ -28,8 +28,8 @@ counts, statuses, and links to private AWS logs) in your private run notes.
 
 ## 2. One-model, small-data smoke
 
-Use a small, non-sensitive binary dataset with an explicit reference/validation
-split and known positive label. Plan on a CPU-only Studio kernel. For this
+Use a small, non-sensitive binary dataset with a time column (several months, both classes in the
+reference and OOT months) and known positive label. Plan on a CPU-only Studio kernel. For this
 first smoke, retain only `TabPFN` as ready and mark other ready registry entries
 excluded with reason `First-run single-model smoke`, then recompute
 `plan.identity = plan.compute_identity()` and inspect the resulting plan before

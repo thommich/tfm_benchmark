@@ -119,9 +119,10 @@ def orchestrator_step(plan: SageMakerPlan, state: dict[str, Any], tokens: Capaci
         tokens.release(attempt["job_name"])
         attempt["status"] = status
         attempt["ended_utc"] = _now()
-        attempt["runtime_seconds"] = max(0.0, (
-            datetime.fromisoformat(attempt["ended_utc"]) -
-            datetime.fromisoformat(attempt["started_utc"])).total_seconds())
+        started = description.get("ProcessingStartTime") or datetime.fromisoformat(attempt["started_utc"])
+        ended = description.get("ProcessingEndTime") or datetime.fromisoformat(attempt["ended_utc"])
+        # Billed time runs from the job's own start/end, not from submission.
+        attempt["runtime_seconds"] = max(0.0, (ended - started).total_seconds())
         attempt["estimated_runtime_cost_usd"] = round(
             attempt["runtime_seconds"] / 60 * attempt["usd_per_minute"], 4)
         output = read_output(name, attempt["number"], description)

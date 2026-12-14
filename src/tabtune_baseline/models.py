@@ -15,17 +15,37 @@ POLICY_VERSION = "1"
 
 @dataclass
 class BenchmarkConfig:
+    """Time-aware benchmark settings.
+
+    ``oot_months`` latest calendar months form the out-of-time (OOT) sample on which
+    every model is scored. The ``early_stop_months`` before it are used only to
+    retrain the GBM baseline (early stopping); foundation models use every
+    pre-OOT row as reference data. ``seed=None`` draws a random seed at planning
+    time; it is stored in the plan and the manifest.
+    """
+
     id_col: str
     target_col: str
-    split_col: str | None = None
-    time_col: str | None = None
+    time_col: str
+    oot_months: int = 3
+    early_stop_months: int = 0
+    cv_folds: int = 0
     feature_cols: list[str] | None = None
     positive_label: str | int | float | bool | None = None
-    train_value: str = "train"
-    validation_value: str = "validation"
-    seed: int = 42
+    seed: int | None = None
     prediction_batch_rows: int = 1024
-    per_model_timeout_seconds: float | None = None
+    # Comparability policy for models whose limits (features/context) are below the data.
+    #   per_model:      every model uses its own best-effort limits (not like-for-like)
+    #   harmonize:      all models and the GBM use the smallest common features/context
+    #   exclude_limited: models that cannot take all features / the target context are dropped
+    limits_policy: str = "harmonize"
+    target_context_rows: int | None = None
+    context_positive_rate: float | None = None
+    include_noncommercial: bool = False
+    exclude_models: list[str] = field(default_factory=list)
+    baseline_score_col: str | None = None
+    baseline_model_path: str | None = None
+    bootstrap_samples: int = 500
 
 
 @dataclass
@@ -36,6 +56,7 @@ class ModelPlan:
     license: str | None = None
     license_url: str | None = None
     attribution_required: bool = False
+    commercial_ok: bool = True
     weights: str | None = None
     feature_cols: list[str] = field(default_factory=list)
     context_rows: int = 0

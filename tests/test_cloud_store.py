@@ -94,7 +94,7 @@ def test_heartbeat_renews_lease_during_long_work():
 
 
 def test_resume_reconciles_name_before_dispatch_and_preserves_concurrency():
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     state = initial_state(plan, "checksum")
     model = next(m for m in plan.baseline.models if m.status == "ready")
     for name, record in state["models"].items():
@@ -125,7 +125,7 @@ def test_resume_reconciles_name_before_dispatch_and_preserves_concurrency():
 
 
 def test_resume_does_not_subtract_completed_own_job_from_external_count():
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     state = initial_state(plan, "checksum")
     model = next(m for m in plan.baseline.models if m.status == "ready")
     candidate = next(m.candidates[0] for m in plan.models if m.name == model.name)
@@ -142,7 +142,7 @@ def test_resume_does_not_subtract_completed_own_job_from_external_count():
 def test_resume_restores_kms_before_lease_write(tmp_path, monkeypatch):
     from dataclasses import replace
     import tabtune_baseline.cloud_runtime as runtime
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"),
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"),
                                    replace(settings(), kms_key_id="arn:aws:kms:sa-east-1:123456789012:key/test"))
     state = initial_state(plan, "checksum")
     s3 = FakeS3()
@@ -165,7 +165,7 @@ def test_resume_restores_kms_before_lease_write(tmp_path, monkeypatch):
 
 def test_terminal_report_includes_registry_and_deletes_input_after_copy(tmp_path):
     from tabtune_baseline.cloud_artifacts import finalize_run
-    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", split_col="split"), settings())
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
     state = initial_state(plan, "checksum")
     state["status"] = "terminal"
     for record in state["models"].values():
@@ -183,3 +183,53 @@ def test_terminal_report_includes_registry_and_deletes_input_after_copy(tmp_path
     assert (tmp_path / "results" / plan.run_id / "report.html").is_file()
     assert store.key("staged/input.parquet") not in s3.objects
     assert store.key("report.html") in s3.objects
+
+
+def test_finalize_adds_baseline_metrics_confidence_intervals_and_flags(tmp_path):
+    import json
+    import numpy as np
+    import pandas as pd
+    from sklearn.metrics import roc_auc_score
+    from tabtune_baseline.cloud_artifacts import finalize_run
+    from test_baseline import wide_frame
+    df = wide_frame(per_month=60)
+    df["gbm"] = df["f0"] * 0.8 + np.random.default_rng(2).normal(size=len(df))
+    config = BenchmarkConfig("id", "target", "date", seed=5, baseline_score_col="gbm", bootstrap_samples=50,
+                             include_noncommercial=True)
+    plan = plan_sagemaker_baseline(df, config, settings())
+    state = initial_state(plan, "checksum")
+    state["status"] = "terminal"
+    name = next(m.name for m in plan.baseline.models if m.status == "ready" and not m.commercial_ok)
+    for model, record in state["models"].items():
+        if model != name:
+            record["status"], record["reason"] = "excluded", "fixture"
+    oot = df[df["date"] >= "2025-10-01"]
+    score = (oot["f0"] + oot["f1"] * 0.5).to_numpy()
+    probability = 1 / (1 + np.exp(-score))
+    auc = float(roc_auc_score(oot["target"], probability))
+    s3 = FakeS3()
+    store = S3RunStore(s3, "s3://bucket/run/1/")
+    data = tmp_path / "input.parquet"
+    df.to_parquet(data, index=False)
+    store.upload_file("staged/input.parquet", data)
+    scores = tmp_path / "scores.parquet"
+    pd.DataFrame({"id": oot["id"].to_numpy(), "target": oot["target"].to_numpy(),
+                  "score_positive": probability}).to_parquet(scores, index=False)
+    store.upload_file(f"attempts/{name}/1/scores.parquet", scores)
+    record = state["models"][name]
+    record["status"] = "completed"
+    record["attempts"] = [{"number": 1, "job_name": "j"}]
+    record["result"] = {"name": name, "status": "completed", "auc": auc, "gini": 2 * auc - 1,
+                        "scored_rows": len(oot), "context_rows": 100, "feature_count": 6, "seconds": 1.0,
+                        "commercial_ok": False}
+    assert store.acquire_lease()
+    store.put_state(state)
+    finalize_run(plan, state, store, tmp_path / "results")
+    out = json.loads((tmp_path / "results" / plan.run_id / "results.json").read_text())
+    model = next(m for m in out["models"] if m["name"] == name)
+    assert model["gini_ci"][0] < model["gini"] < model["gini_ci"][1]
+    assert model["delta_vs_baseline"]["ci"] and model["ks"] > 0 and model["monthly_gini"]
+    assert out["baselines"][0]["name"] == "GBM (as provided)" and out["baselines"][0]["comparison_reference"]
+    assert out["seed"] == 5 and out["baseline_error"] is None
+    html = (tmp_path / "results" / plan.run_id / "report.html").read_text()
+    assert "NOT FOR COMMERCIAL USE" in html and "GBM (as provided)" in html

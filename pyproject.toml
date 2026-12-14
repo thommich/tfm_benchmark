@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tabtune-baseline"
 version = "0.1.0"
-description = "Reproducible zero-shot binary classification baselines with TabTune"
+description = "Compare production GBMs against zero-shot tabular foundation models on SageMaker"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 dependencies = [
@@ -13,13 +13,13 @@ dependencies = [
   "pandas>=2.2,<2.4",
   "numpy>=1.26,<3",
   "scikit-learn>=1.6,<2",
-  "psutil>=5.9",
   "pyarrow>=16",
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
-cloud = ["sagemaker==2.257.7", "boto3>=1.44,<2", "botocore>=1.44,<2"]
+test = ["pytest>=8", "lightgbm>=4.3", "xgboost>=2.0", "scipy>=1.11"]
+cloud = ["sagemaker==2.257.7", "boto3>=1.44,<2", "botocore>=1.44,<2",
+         "lightgbm>=4.3", "xgboost>=2.0", "scipy>=1.11"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

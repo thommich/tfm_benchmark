@@ -17,7 +17,7 @@ import pandas as pd
 
 from .models import ModelPlan, SageMakerPlan
 from .planning import dataframe_fingerprint
-from .runner import _validate_plan
+from .planning import validate_plan as _validate_plan
 from .worker import execute_model
 
 
