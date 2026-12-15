@@ -129,6 +129,10 @@ class SageMakerConfig:
     poll_seconds: int = 60
     volume_size_gb: int = 100
     kms_key_id: str | None = None
+    # SageMaker network isolation (EnableNetworkIsolation) cuts every job off from the internet, so
+    # dependencies and model checkpoints must be staged in S3 first (``prepare_offline_assets``).
+    network_isolation: bool = True
+    offline_assets_uri: str | None = None
 
     def __post_init__(self) -> None:
         if self.region != "sa-east-1":
@@ -141,6 +145,12 @@ class SageMakerConfig:
                              "digest, e.g. the AWS Deep Learning Container pytorch-training image")
         if not re.fullmatch(r"s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/[^?#]+/?", self.staging_uri):
             raise ValueError("staging_uri must be a private S3 prefix, not a bucket root")
+        if self.network_isolation and not self.offline_assets_uri:
+            raise ValueError("network_isolation needs offline_assets_uri: the S3 prefix filled by "
+                             "prepare_offline_assets (wheelhouse and model checkpoints)")
+        if self.offline_assets_uri and not re.fullmatch(r"s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/[^?#]+/?",
+                                                        self.offline_assets_uri):
+            raise ValueError("offline_assets_uri must be a private S3 prefix, not a bucket root")
         if (self.max_concurrent_jobs < 1 or self.max_started_attempts < 1
                 or self.max_started_attempts > 5 or self.max_runtime_seconds < 60
                 or self.external_capacity_wait_seconds < 0 or self.poll_seconds < 1

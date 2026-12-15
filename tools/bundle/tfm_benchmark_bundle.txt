@@ -1,44 +1,47 @@
 @@@BUNDLE v1 tfm_benchmark
-@@@COMMIT 0e0af0c9a08941bcd8a5b8ad09da6b8288dc3fe5
-@@@FILES 38
+@@@COMMIT e3ebe088bb17777ecc0cca973c17ca2e65ab2c4e
+@@@FILES 41
 @@@MANIFEST aff53124f968644dee98d53ec79a879b78b46b067d238c2d991363ff7f25d21f 78 .gitignore
-@@@MANIFEST 5bd1ab44c029f946cba18cb3f620c4235ffc235557a71ec800be651a5d18c060 11815 README.md
-@@@MANIFEST c717667947747607c868272e48f34b298b6f31a9dc70544e9213478330eadb88 7826 SAGEMAKER_FIRST_RUN_VALIDATION.md
-@@@MANIFEST f6c131fdd738efdcb29c2689922ec4f09564f1a9e218b8ce9ee328725f1a1f77 8172 notebooks/sagemaker_processing.ipynb
+@@@MANIFEST 4a2593ebf3a46d7e1fa63dea6d3c749fa23e47d579bd1764291d605a132f28fa 14219 README.md
+@@@MANIFEST 7704a682fb4ed3fc1c5a4db86629290066f48b4b668141eeccc407f83e027f52 8176 SAGEMAKER_FIRST_RUN_VALIDATION.md
+@@@MANIFEST c3eea792aa3b3bf37353ed15afebc79faebd289b5f634625c9e70cf737950561 8322 notebooks/sagemaker_processing.ipynb
 @@@MANIFEST 1f813ac791149086d77545ad26cec68c7685c9189a94ab88d3ddeb0647b9ace5 819 pyproject.toml
-@@@MANIFEST 83f321b2328a0a10741c97869c3bf58cdd1279554724aea67fcaa5ece5c83f95 642 src/tabtune_baseline/__init__.py
-@@@MANIFEST bcff8cd1ea83c9631f1625c6edbf5237df7c45090c6ff8253008642255f36498 3059 src/tabtune_baseline/cloud_adapter.py
+@@@MANIFEST c208aafd2feebb80d8cc2e81fba442cfa7edaf2c5d236f28d6b6264c97a000e8 692 src/tabtune_baseline/__init__.py
+@@@MANIFEST 3d40015dbcbab45dc48e19b5a9dba43ac85a761290fb9d3760f5b10566000868 4133 src/tabtune_baseline/cloud_adapter.py
 @@@MANIFEST 2cc61e5056b5f757679b0820e66fda67e3799e816dad6a27b6b7ea3490aa2917 11002 src/tabtune_baseline/cloud_artifacts.py
 @@@MANIFEST 67472291e4204ac3a0330d98d2cfd587ad484053b1244c082c6fee14206214c4 3705 src/tabtune_baseline/cloud_catalog.py
 @@@MANIFEST da5d14e5d03a9d7c8d5ae88973df9651395a86f10956cbca91abb5e89c22295d 1116 src/tabtune_baseline/cloud_code.py
 @@@MANIFEST 38ba07ed6ec4764b54d5841310d4cd9da6c76dfa310778497b556d255807bd6a 9263 src/tabtune_baseline/cloud_estimate.py
 @@@MANIFEST f7a538d3468dab1e7828c3b6cbe5ee8d6a51987377d52f205457d235dd5e97ba 6046 src/tabtune_baseline/cloud_planning.py
-@@@MANIFEST 63df901982d2388cfa627b8416be8eecaeb8c68d038f5d550922fb125e454a98 5537 src/tabtune_baseline/cloud_preflight.py
+@@@MANIFEST 81839300785ffd6fb734db7d8999b5c3a6d4792e9d39c445309facc42b39409a 6395 src/tabtune_baseline/cloud_preflight.py
 @@@MANIFEST 96d2351667efa9876bbf29531ece7c7160aabb437fc2cf63e143775423215b00 5624 src/tabtune_baseline/cloud_retry.py
-@@@MANIFEST 05afc227b726d45417e9724b63ebc556204c9ec78455306beae4bd033bd8d67f 10569 src/tabtune_baseline/cloud_runtime.py
+@@@MANIFEST 5b8a8d9521b1bf22500d7dc89c3c618a5c8f30ee610333d2579983a7a0203c80 10824 src/tabtune_baseline/cloud_runtime.py
 @@@MANIFEST 31e438cdaba5d369c72ddc47a30d16d41082e42d9a5d5f13a18c0be3b92ce75c 14625 src/tabtune_baseline/cloud_scheduler.py
 @@@MANIFEST 458aa8f6df0ca29be3325376557e50bb0b8b889fb504920a7b9308f13d3c4e45 6704 src/tabtune_baseline/cloud_store.py
-@@@MANIFEST 90d189b2d14cbce11de6005590a0e44dd8ca521743520ad0c2b3e17fef54e54a 6709 src/tabtune_baseline/cloud_worker.py
+@@@MANIFEST 7c91d7b99509bfa7bb27e8a8b7f902a3040b8c2f9cda633e33569bf5ae8269f9 6686 src/tabtune_baseline/cloud_worker.py
 @@@MANIFEST cc442fa0a1c7be46de63c95fce8905a4d609858059a20c93cf7e8e2e095ec1f9 5899 src/tabtune_baseline/data/sa_east_1_processing_prices.json
 @@@MANIFEST d6ec6ba3d1c314b67ee796978a719937b6c9b0342888acd499b3e009c014a079 8355 src/tabtune_baseline/gbm.py
 @@@MANIFEST 52a454cad4a1c505d6384b23c647f82a0fcd59ede8274d9a2fbdcd94e5b51d6f 2473 src/tabtune_baseline/metrics.py
-@@@MANIFEST a937b214d26f8b4b9d8d82beeb20a623ae961854e27f1444aa932453ad5ad99d 9266 src/tabtune_baseline/models.py
+@@@MANIFEST 842f2a8b04f145bf95e2250c1fd06325ee93fc1c34a930637c7dc08d1a2962c9 10085 src/tabtune_baseline/models.py
+@@@MANIFEST 64e948dcc9265b446db5976cd1030d08b82456defa3a5d6cd612dc643fdc9380 20482 src/tabtune_baseline/offline_assets.py
+@@@MANIFEST 6767dd190a2a16c7d1f722dd3f25797808424d42d1b1f1e8a085466c8aa8df77 1773 src/tabtune_baseline/offline_env.py
 @@@MANIFEST 9efe5cd14ec8f724ce905d2e1f0f618c52619b34be77516176e36c16670ea54b 9216 src/tabtune_baseline/plan_io.py
 @@@MANIFEST 4a54c03843fb61343ed7d91a594b442ea4f3f84afd00b373622c4801e40ff60e 23419 src/tabtune_baseline/planning.py
-@@@MANIFEST 328e2bf5cc819036f55b35186d71be565b1af3b5c6099c035391ead94a3378e0 1696 src/tabtune_baseline/processing_entry.py
+@@@MANIFEST b48b5fe2851d979f8a34f937fa3a49484b4c17ff68261fbf74f036094df474c7 2255 src/tabtune_baseline/processing_entry.py
 @@@MANIFEST 962f025b6d6203801e455f74247dbd03013af921c92e2f07e236852f2eda6d91 11705 src/tabtune_baseline/report.py
-@@@MANIFEST 06b83beee931bbe1383c0212b5e9a91e5ce7fc23321e5a835dabfe8c93ab4173 1950 src/tabtune_baseline/sagemaker.py
+@@@MANIFEST f34aa1bc4f5556c7c0246fa289d3be7b0d0c7e62ed77a6f78170019cfd692497 2410 src/tabtune_baseline/sagemaker.py
 @@@MANIFEST 20d24545b92af076ffb486936bbd61da12620b49a604217c474dc361fca7a476 10266 src/tabtune_baseline/worker.py
 @@@MANIFEST dcbf4fb9b9c858e8152ae9e71088d9d86e33c02b206afbf43d6079f56902a359 14271 tests/test_baseline.py
-@@@MANIFEST ad0e87edd840fccbe35211bd79c12fe7091108175097eac906b4113a71a4329c 3383 tests/test_cloud_adapter.py
+@@@MANIFEST 6bc049221b51d3a1dcf1c2bfbfffe37b824a3f1222ad416961816dd7c01f0032 5325 tests/test_cloud_adapter.py
 @@@MANIFEST c303641eb70bbe1fd55717891e48a4435bf29a9a8c606b07be9d707ce1c29db2 3687 tests/test_cloud_retry.py
 @@@MANIFEST adacffc9a332cdab78b236aaa82ace025fe2305c6debe71e49453d051e2029b5 7427 tests/test_cloud_scheduler.py
 @@@MANIFEST 276090210add5e3b75b84953d05f54a38306a6891e249e030f1aba94975418f5 10919 tests/test_cloud_store.py
 @@@MANIFEST 8d2b4de17db3559510517fd3bb211f80441a4fd5dc1bdef5b95c009f637235c3 2437 tests/test_cloud_worker.py
 @@@MANIFEST 87bf0abf7399fcac727a9a14f47b7e6f575f5f5d3836c959b2647df2400210d2 3957 tests/test_metrics_and_gbm.py
+@@@MANIFEST 85b0f0e3fe09fffc26a9602e23aa033ad75e9646cf291320fec24581f3cd33d4 7904 tests/test_offline_assets.py
 @@@MANIFEST ef0658e44317c6205eaf13bf84392115132efec16f2227afd58107fe3b8769d6 10820 tests/test_plan_io_and_estimates.py
 @@@MANIFEST 24d5f9f711b7674729eac68ed7326f33b6a2b01213715fff0df807e3428755be 1961 tests/test_real_smoke.py
-@@@MANIFEST 25b2d4e23b97ca771bc53821fb52dcdcebe62f0d27d7900044e61d7c01e87d07 5869 tests/test_sagemaker_contracts.py
+@@@MANIFEST 6e230b2d9c846d354c940babf003c23a79f950324748b3f4c9652783a5401f3d 5976 tests/test_sagemaker_contracts.py
 @@@ENDMANIFEST
 @@@FILE aff53124f968644dee98d53ec79a879b78b46b067d238c2d991363ff7f25d21f 78 .gitignore
 __pycache__/
@@ -50,7 +53,7 @@ dist/
 baseline-runs/
 
 @@@END
-@@@FILE 5bd1ab44c029f946cba18cb3f620c4235ffc235557a71ec800be651a5d18c060 11815 README.md
+@@@FILE 4a2593ebf3a46d7e1fa63dea6d3c749fa23e47d579bd1764291d605a132f28fa 14219 README.md
 # TFM benchmark: tabular foundation models vs your GBM
 
 A tool for credit-risk teams to compare a production-ready **gradient-boosting model (GBM)** against the **zero-shot tabular foundation models** in the installed TabTune registry, on the same out-of-time (OOT) sample. It runs on **Amazon SageMaker only** (planning in a CPU Studio kernel, inference in GPU Processing jobs in `sa-east-1`). Every model is scored on every OOT row; metrics are Gini (`2 × ROC AUC − 1`) with 95% bootstrap intervals, the paired Gini difference versus the GBM, KS and per-month Gini.
@@ -83,11 +86,29 @@ python3.11 -m venv .venv-cloud
 .venv-cloud/bin/python -m pip install -e '.[cloud]'
 ```
 
-There is no image to build. Pick an [AWS PyTorch training GPU DLC](https://github.com/aws/deep-learning-containers/blob/master/available_images.md) in `sa-east-1` (registry account `763104351884`, Python 3.10-3.12) and pass its tag as `image_uri`. At run start the tool uploads the package and its dependency list to the private run prefix (`staged/code/code.zip`); each job unpacks it and runs `pip install` from PyPI with the DLC's own torch/CUDA packages pinned, so pip cannot replace them. Jobs therefore need PyPI access (and Hugging Face for checkpoints) and the Processing role needs permission to pull the DLC. The exact installed versions are recorded in each model's `worker_runtime`. Run one real GPU Processing smoke before a production run.
+There is no image to build. Pick an [AWS PyTorch training GPU DLC](https://github.com/aws/deep-learning-containers/blob/master/available_images.md) in `sa-east-1` (registry account `763104351884`, Python 3.10-3.12) and pass its tag as `image_uri`. At run start the tool uploads the package and its dependency list to the private run prefix (`staged/code/code.zip`); each job unpacks it and installs the dependencies with the DLC's own torch/CUDA packages pinned, so pip cannot replace them. The Processing role needs permission to pull the DLC. The exact installed versions are recorded in each model's `worker_runtime`. Run one real GPU Processing smoke before a production run.
+
+### Network isolation (default)
+
+Every job is created with `EnableNetworkIsolation=True`, as the company SageMaker policy requires: the container has **no internet** (no PyPI, no Hugging Face); S3 input and output channels still work. So everything a job downloads must be staged in S3 beforehand, once per tool/TabTune/image version, from a machine that **has internet** (a Studio JupyterLab space, a laptop, CI). It needs `.[cloud]` installed (so TabTune is importable), write access to the assets prefix and, for the most faithful check, a GPU:
+
+```python
+from tabtune_baseline import prepare_offline_assets
+prepare_offline_assets("s3://your-private-bucket/tabtune-offline/", image_uri="763104351884...:<DLC tag>")
+# or: python -m tabtune_baseline.offline_assets prepare --assets-uri s3://... --image-uri ...
+```
+
+It writes three things under that prefix:
+
+* `wheelhouse/`: every dependency as a wheel for the image's Python (read from the DLC tag), without the image's torch/CUDA. Jobs run `pip install --no-index --find-links`. Use a linux x86_64 host with the image's Python version, so source-only dependencies can be built into wheels; on any other host only dependencies with ready binary wheels can be collected.
+* `checkpoints/`: the model caches (`HF_HOME`, `TORCH_HOME`, `XDG_CACHE_HOME`, `TABPFN_MODEL_CACHE_DIR`, `ILTM_CKPT_DIR`), mounted into the job as an S3 channel. Jobs set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` and load weights from there. Gated repositories (TabPFN 2.5+, etc.) need `HF_TOKEN` and an accepted licence on the preparing machine only.
+* `offline_manifest.json`: every TabTune model is loaded once online on tiny synthetic data, then **again with the network blocked** (a network namespace or a socket guard). Only models that pass are `ok`. At launch the tool reads the manifest; a model without a verified offline load path is shown as blocked with the recorded reason instead of failing in a job. A manifest built for another Python version or TabTune version stops the launch.
+
+Set `SageMakerConfig(offline_assets_uri="s3://.../tabtune-offline/")`. `network_isolation=False` restores the old behaviour (jobs reach PyPI and Hugging Face) for accounts without the policy. The tool only submits Processing jobs, so there is no Training-job path to cover.
 
 Use [the first-run validation record](SAGEMAKER_FIRST_RUN_VALIDATION.md) for the exact image, account, checkpoint, score, artifact, resume, and failure checks to complete in AWS.
 
-The Studio caller needs permission to inspect the account, Processing quotas and active jobs, role, and to submit/describe jobs and read CloudWatch Processing logs. It needs read/write/delete access to one **private** S3 prefix in `sa-east-1`. The Processing role needs permission to pull the AWS DLC image, S3 input/output, CloudWatch logging, and outbound access to checkpoint hosts such as Hugging Face (or a configured private route). If a KMS key is selected, both caller and job role need its S3 encryption permissions. Processing quotas may start at zero; request a per-type increase in Service Quotas. Quota availability does not reserve capacity.
+The Studio caller needs permission to inspect the account, Processing quotas and active jobs, role, and to submit/describe jobs and read CloudWatch Processing logs. It needs read/write/delete access to one **private** S3 prefix in `sa-east-1`. The Processing role needs permission to pull the AWS DLC image, S3 input/output, CloudWatch logging, and read access to the offline assets prefix (no outbound access is needed with network isolation). The caller of `prepare_offline_assets` needs write access to it. If a KMS key is selected, both caller and job role need its S3 encryption permissions. Processing quotas may start at zero; request a per-type increase in Service Quotas. Quota availability does not reserve capacity.
 
 ### Plan, run, and resume
 
@@ -106,6 +127,7 @@ cloud = SageMakerConfig(
     role_arn="arn:aws:iam::123456789012:role/your-processing-role",
     image_uri="763104351884.dkr.ecr.sa-east-1.amazonaws.com/pytorch-training:<DLC tag>",
     staging_uri="s3://your-private-bucket/tabtune-runs/",
+    offline_assets_uri="s3://your-private-bucket/tabtune-offline/",   # filled by prepare_offline_assets
 )
 plan = plan_sagemaker_baseline(df, config, cloud)
 print(plan.baseline.config.seed, plan.baseline.profile["limits"])     # limits table
@@ -161,7 +183,7 @@ python3.11 -m pip install -e ".[test]" && python3.11 -m pytest -q
 Unit tests use stub pipelines and fake S3; they download no checkpoints. `tests/test_real_smoke.py` is opt-in (`TABTUNE_REAL_SMOKE=1`) because it downloads weights.
 
 @@@END
-@@@FILE c717667947747607c868272e48f34b298b6f31a9dc70544e9213478330eadb88 7826 SAGEMAKER_FIRST_RUN_VALIDATION.md
+@@@FILE 7704a682fb4ed3fc1c5a4db86629290066f48b4b668141eeccc407f83e027f52 8176 SAGEMAKER_FIRST_RUN_VALIDATION.md
 # First SageMaker Processing run: validation record
 
 Use this checklist for the first real run in `sa-east-1`. Keep AWS account IDs,
@@ -172,7 +194,7 @@ counts, statuses, and links to private AWS logs) in your private run notes.
 ## 1. Image and account gate
 
 - Choose the AWS PyTorch GPU DLC tag (`image_uri`). Confirm the job role can pull it,
-  the job can reach PyPI, and the job log shows the code bundle install succeeding. Record
+  the job (created with network isolation) installs the code bundle from the S3 wheelhouse with `pip --no-index`, and the job log shows that install succeeding. Run `prepare_offline_assets` first and confirm `offline_manifest.json` lists the models you need as `ok`; the offline check on the preparing machine does not prove the image has every native library, only this job does. Record
   the DLC tag/digest and the Python, torch, CUDA and TabTune versions from `worker_runtime`.
   A local development environment is not this test.
 - In the Studio caller account, check the private staging bucket's Region,
@@ -209,8 +231,8 @@ the full benchmark before the one-model result passes these checks.
   runtime/cost estimate. There should be no access to an unrelated SageMaker
   default bucket and no duplicate submission for that attempt.
 - In CloudWatch, verify CUDA sees the expected GPU and the worker reaches
-  snapshot validation, fit, predict, and completion. Verify outbound checkpoint
-  access from the **job role/network**, not merely from Studio. Confirm TabPFN
+  snapshot validation, fit, predict, and completion. Verify checkpoints load from the
+  mounted S3 `checkpoints` channel with the job network isolated (no outbound access), not merely from Studio. Confirm TabPFN
   loads v2 classifier weights (`Prior-Labs/TabPFN-v2-clf`, described as
   `Prior-Labs/TabPFN-v2` in the registry), never v2.5, and records a local
   checkpoint SHA-256. If the checkpoint cannot be obtained, the job must fail;
@@ -286,7 +308,7 @@ SDK requests do not substitute for them.
 After the smoke run, keep `calibration.json` from the run directory and pass it to the next `plan_sagemaker_baseline(..., calibration=...)`. Record, per model, the measured `peak_vram_reserved_gib` against the planned `vram_per_gpu_gib` estimate; if any measured peak exceeds the estimate, raise `memory_safety_factor` and report it.
 
 @@@END
-@@@FILE f6c131fdd738efdcb29c2689922ec4f09564f1a9e218b8ce9ee328725f1a1f77 8172 notebooks/sagemaker_processing.ipynb
+@@@FILE c3eea792aa3b3bf37353ed15afebc79faebd289b5f634625c9e70cf737950561 8322 notebooks/sagemaker_processing.ipynb
 {
  "cells": [
   {
@@ -336,6 +358,7 @@ After the smoke run, keep `calibration.json` from the run directory and pass it 
     "    role_arn=\"arn:aws:iam::123456789012:role/your-processing-role\",\n",
     "    image_uri=\"763104351884.dkr.ecr.sa-east-1.amazonaws.com/pytorch-training:<DLC tag>\",\n",
     "    staging_uri=\"s3://your-private-bucket/tabtune-runs/\",\n",
+    "    offline_assets_uri=\"s3://your-private-bucket/tabtune-offline/\",  # jobs run network-isolated; fill it once with prepare_offline_assets\n",
     ")\n"
    ]
   },
@@ -490,22 +513,22 @@ testpaths = ["tests"]
 
 
 @@@END
-@@@FILE 83f321b2328a0a10741c97869c3bf58cdd1279554724aea67fcaa5ece5c83f95 642 src/tabtune_baseline/__init__.py
+@@@FILE c208aafd2feebb80d8cc2e81fba442cfa7edaf2c5d236f28d6b6264c97a000e8 692 src/tabtune_baseline/__init__.py
 """Compare production GBMs against zero-shot tabular foundation models on SageMaker."""
 
 from .models import (BenchmarkConfig, BenchmarkResult, CloudBenchmarkResult, ModelPlan,
                      RunPlan, SageMakerConfig, SageMakerPlan)
-from .sagemaker import (load_plan, plan_sagemaker_baseline, resume_sagemaker_baseline,
+from .sagemaker import (load_plan, plan_sagemaker_baseline, prepare_offline_assets, resume_sagemaker_baseline,
                         run_sagemaker_baseline, save_plan)
 
 __all__ = [
     "BenchmarkConfig", "BenchmarkResult", "ModelPlan", "RunPlan",
     "SageMakerConfig", "SageMakerPlan", "CloudBenchmarkResult",
-    "plan_sagemaker_baseline", "save_plan", "load_plan", "run_sagemaker_baseline", "resume_sagemaker_baseline",
+    "plan_sagemaker_baseline", "prepare_offline_assets", "save_plan", "load_plan", "run_sagemaker_baseline", "resume_sagemaker_baseline",
 ]
 
 @@@END
-@@@FILE bcff8cd1ea83c9631f1625c6edbf5237df7c45090c6ff8253008642255f36498 3059 src/tabtune_baseline/cloud_adapter.py
+@@@FILE 3d40015dbcbab45dc48e19b5a9dba43ac85a761290fb9d3760f5b10566000868 4133 src/tabtune_baseline/cloud_adapter.py
 """Small SDK v2 boundary; all GPU job submissions use ScriptProcessor."""
 
 from __future__ import annotations
@@ -515,6 +538,7 @@ from typing import Any
 
 from .cloud_catalog import _snapshot
 from .models import CloudOutputLayout, SageMakerConfig
+from .offline_env import JOB_CHECKPOINT_ROOT, JOB_WHEELHOUSE, cache_env
 
 
 def _sdk():
@@ -524,6 +548,17 @@ def _sdk():
     except ImportError as exc:
         raise RuntimeError('Install the optional cloud dependencies: pip install -e ".[cloud]"') from exc
     return ProcessingInput, ProcessingOutput, ScriptProcessor, Session
+
+
+def _network_config(isolated: bool):
+    from sagemaker.network import NetworkConfig
+    return NetworkConfig(enable_network_isolation=isolated)
+
+
+def offline_asset_uris(cloud: SageMakerConfig) -> tuple[str, str]:
+    """(wheelhouse prefix, checkpoint prefix) written by ``prepare_offline_assets``."""
+    base = cloud.offline_assets_uri.rstrip("/") + "/"
+    return base + "wheelhouse/", base + "checkpoints/"
 
 
 @dataclass
@@ -547,7 +582,10 @@ class SageMakerAdapter:
             output_kms_key=self.cloud.kms_key_id,
             volume_kms_key=self.cloud.kms_key_id if storage == "EBS only" else None,
             max_runtime_in_seconds=self.cloud.max_runtime_seconds,
-            sagemaker_session=session)
+            sagemaker_session=session,
+            # With isolation the container has no network at all; S3 channels still work.
+            network_config=_network_config(self.cloud.network_isolation),
+            env=cache_env(JOB_CHECKPOINT_ROOT, offline=True) if self.cloud.network_isolation else None)
         inputs = [
             Input(source=layout.dataset_uri, destination="/opt/ml/processing/input/data", input_name="dataset"),
             Input(source=layout.code_uri, destination="/opt/ml/processing/input/code", input_name="code"),
@@ -555,6 +593,10 @@ class SageMakerAdapter:
             Input(source=layout.key(f"attempts/{model}/{number}/attempt.json"),
                   destination="/opt/ml/processing/input/attempt", input_name="attempt"),
         ]
+        if self.cloud.network_isolation:
+            wheelhouse, checkpoints = offline_asset_uris(self.cloud)
+            inputs += [Input(source=wheelhouse, destination=JOB_WHEELHOUSE, input_name="wheelhouse"),
+                       Input(source=checkpoints, destination=JOB_CHECKPOINT_ROOT, input_name="checkpoints")]
         output = Output(source="/opt/ml/processing/output",
                         destination=layout.attempt_output_uri(model, number), output_name="artifacts")
         processor.run(
@@ -1161,7 +1203,7 @@ def build_cloud_plan(df: pd.DataFrame, config: BenchmarkConfig,
     return plan
 
 @@@END
-@@@FILE 63df901982d2388cfa627b8416be8eecaeb8c68d038f5d550922fb125e454a98 5537 src/tabtune_baseline/cloud_preflight.py
+@@@FILE 81839300785ffd6fb734db7d8999b5c3a6d4792e9d39c445309facc42b39409a 6395 src/tabtune_baseline/cloud_preflight.py
 """Read-only account checks and candidate quota filtering before job creation."""
 
 from __future__ import annotations
@@ -1180,6 +1222,7 @@ class AccountPreflight:
     active_jobs: dict[str, int] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     active_job_names: set[str] = field(default_factory=set)
+    offline_blocked: dict[str, str] = field(default_factory=dict)
 
     def available(self, candidate: InstanceCandidate) -> int | None:
         quota = self.quotas.get(candidate.instance_type)
@@ -1199,8 +1242,9 @@ def _session(cloud: SageMakerConfig):
 def inspect_account(cloud: SageMakerConfig, *, session=None) -> AccountPreflight:
     """Validate the caller, bucket, IAM role, readable quotas.
 
-    IAM/route checks from Studio cannot prove the Processing job role's runtime
-    network access; the real GPU smoke remains the authority for that gate.
+    With network isolation the jobs have no internet, so the staged offline assets (wheelhouse,
+    checkpoints, manifest) are verified here and models without an offline load path are listed
+    in ``offline_blocked``. Only a real GPU job proves the assets work inside the image.
     """
     session = session or _session(cloud)
     try:
@@ -1220,6 +1264,18 @@ def inspect_account(cloud: SageMakerConfig, *, session=None) -> AccountPreflight
             raise ValueError(f"Staging bucket is in {location!r}, expected {cloud.region}")
     except Exception as exc:
         raise RuntimeError(f"S3 staging bucket is inaccessible or in the wrong Region: {exc}") from exc
+    if cloud.network_isolation:
+        import importlib.metadata
+        from .offline_assets import check_manifest, load_manifest
+        try:
+            manifest = load_manifest(s3, cloud.offline_assets_uri)
+        except Exception as exc:
+            raise RuntimeError(f"Offline assets cannot be read from {cloud.offline_assets_uri}: {exc}") from exc
+        problems, output.offline_blocked = check_manifest(
+            manifest, cloud.image_uri, importlib.metadata.version("tabtune"))
+        if problems:
+            raise RuntimeError("Network isolation is on but the offline assets are not usable: "
+                               + "; ".join(problems))
     role_name = cloud.role_arn.rsplit("/", 1)[-1]
     try:
         session.client("iam").get_role(RoleName=role_name)
@@ -1383,7 +1439,7 @@ def adapt_for_retry(item: ModelPlan, failure: Failure, started_attempts: int,
     return updated, next_type, notice
 
 @@@END
-@@@FILE 05afc227b726d45417e9724b63ebc556204c9ec78455306beae4bd033bd8d67f 10569 src/tabtune_baseline/cloud_runtime.py
+@@@FILE 5b8a8d9521b1bf22500d7dc89c3c618a5c8f30ee610333d2579983a7a0203c80 10824 src/tabtune_baseline/cloud_runtime.py
 """S3 staging, lease ownership, reconciliation and notebook-side polling."""
 
 from __future__ import annotations
@@ -1445,7 +1501,11 @@ def _preflight_models(plan: SageMakerPlan, state: dict, account, emit) -> None:
         record = state["models"][cloud_model.name]
         if record["status"] != "pending":
             continue
-        if not cloud_model.candidates:
+        if cloud_model.name in account.offline_blocked:
+            record["status"] = "blocked"
+            record["reason"] = account.offline_blocked[cloud_model.name]
+            emit("model_blocked", model=cloud_model.name, reason=record["reason"])
+        elif not cloud_model.candidates:
             record["status"] = "blocked"
             record["reason"] = "; ".join(cloud_model.unavailable_reasons)
             emit("model_blocked", model=cloud_model.name, reason=record["reason"])
@@ -2083,7 +2143,7 @@ def _conflict(exc: Exception) -> bool:
     return _error_code(exc) in {"409", "412", "PreconditionFailed", "ConditionalRequestConflict"}
 
 @@@END
-@@@FILE 90d189b2d14cbce11de6005590a0e44dd8ca521743520ad0c2b3e17fef54e54a 6709 src/tabtune_baseline/cloud_worker.py
+@@@FILE 7c91d7b99509bfa7bb27e8a8b7f902a3040b8c2f9cda633e33569bf5ae8269f9 6686 src/tabtune_baseline/cloud_worker.py
 """One GPU Processing job, one TabTune model, no accepted partial result."""
 
 from __future__ import annotations
@@ -2102,6 +2162,7 @@ from pathlib import Path
 import pandas as pd
 
 from .models import ModelPlan, SageMakerPlan
+from .offline_env import JOB_CHECKPOINT_ROOT, ONLINE_CHECKPOINT_ROOT, configure_cache_env
 from .planning import dataframe_fingerprint
 from .planning import validate_plan as _validate_plan
 from .worker import execute_model
@@ -2167,13 +2228,11 @@ def run_one(data: Path, plan_file: Path, attempt_file: Path, output: Path) -> di
         emit("gpu", name=props.name, vram_bytes=props.total_memory,
              torch=torch.__version__, cuda=torch.version.cuda,
              cudnn=torch.backends.cudnn.version())
-        cache = Path("/opt/ml/processing/checkpoints")
-        cache.mkdir(parents=True, exist_ok=True)
-        os.environ["HF_HOME"] = str(cache / "huggingface")
-        os.environ["TORCH_HOME"] = str(cache / "torch")
-        os.environ["XDG_CACHE_HOME"] = str(cache / "xdg")
-        os.environ["TABPFN_MODEL_CACHE_DIR"] = str(cache / "tabpfn")
-        os.environ["ILTM_CKPT_DIR"] = str(cache / "iltm")
+        if cloud.cloud.network_isolation:
+            # Checkpoints were staged in S3 and mounted as a channel; nothing may be downloaded.
+            configure_cache_env(JOB_CHECKPOINT_ROOT, offline=True)
+        else:
+            configure_cache_env(ONLINE_CHECKPOINT_ROOT, offline=False)
         if item.name == "TabICLv2" and item.model_params.get("kv_cache"):
             offload = Path("/opt/ml/processing/scratch/tabiclv2_kv")
             offload.mkdir(parents=True, exist_ok=True)
@@ -2692,7 +2751,7 @@ def month_labels(months: pd.Series) -> np.ndarray:
     return months.astype(str).to_numpy()
 
 @@@END
-@@@FILE a937b214d26f8b4b9d8d82beeb20a623ae961854e27f1444aa932453ad5ad99d 9266 src/tabtune_baseline/models.py
+@@@FILE 842f2a8b04f145bf95e2250c1fd06325ee93fc1c34a930637c7dc08d1a2962c9 10085 src/tabtune_baseline/models.py
 """Public configuration and result types. Plans are JSON serializable and editable."""
 
 from __future__ import annotations
@@ -2824,6 +2883,10 @@ class SageMakerConfig:
     poll_seconds: int = 60
     volume_size_gb: int = 100
     kms_key_id: str | None = None
+    # SageMaker network isolation (EnableNetworkIsolation) cuts every job off from the internet, so
+    # dependencies and model checkpoints must be staged in S3 first (``prepare_offline_assets``).
+    network_isolation: bool = True
+    offline_assets_uri: str | None = None
 
     def __post_init__(self) -> None:
         if self.region != "sa-east-1":
@@ -2836,6 +2899,12 @@ class SageMakerConfig:
                              "digest, e.g. the AWS Deep Learning Container pytorch-training image")
         if not re.fullmatch(r"s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/[^?#]+/?", self.staging_uri):
             raise ValueError("staging_uri must be a private S3 prefix, not a bucket root")
+        if self.network_isolation and not self.offline_assets_uri:
+            raise ValueError("network_isolation needs offline_assets_uri: the S3 prefix filled by "
+                             "prepare_offline_assets (wheelhouse and model checkpoints)")
+        if self.offline_assets_uri and not re.fullmatch(r"s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/[^?#]+/?",
+                                                        self.offline_assets_uri):
+            raise ValueError("offline_assets_uri must be a private S3 prefix, not a bucket root")
         if (self.max_concurrent_jobs < 1 or self.max_started_attempts < 1
                 or self.max_started_attempts > 5 or self.max_runtime_seconds < 60
                 or self.external_capacity_wait_seconds < 0 or self.poll_seconds < 1
@@ -2973,6 +3042,448 @@ class CloudBenchmarkResult:
 
 def new_cloud_run_id() -> str:
     return uuid4().hex
+
+@@@END
+@@@FILE 64e948dcc9265b446db5976cd1030d08b82456defa3a5d6cd612dc643fdc9380 20482 src/tabtune_baseline/offline_assets.py
+"""Stage everything a network-isolated SageMaker job needs, from a machine that has internet access.
+
+Jobs run with ``EnableNetworkIsolation=True``: no PyPI, no Hugging Face. Only S3 input channels
+still work. ``prepare_offline_assets`` therefore builds, once per package/TabTune/image version:
+
+* ``wheelhouse/``   every dependency as a wheel for the job image's Python and platform (the
+                    image's own torch/CUDA stack is excluded; the job keeps using it);
+* ``checkpoints/``  the model caches, filled by running each TabTune model once on a tiny
+                    synthetic dataset, exactly as the job would load it;
+* ``offline_manifest.json``  the outcome per model. After the online fill every model is run
+                    again with the network blocked, and only a model that still works is ``ok``.
+                    The others are blocked at launch with the recorded reason.
+
+Run it from SageMaker Studio / a laptop / CI with internet access and an AWS profile that may write
+to ``offline_assets_uri``. A GPU host gives the most faithful check, since some models need CUDA.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+from .offline_env import cache_env, configure_cache_env
+
+MANIFEST_NAME = "offline_manifest.json"
+PLATFORMS = ("manylinux_2_28_x86_64", "manylinux_2_27_x86_64", "manylinux_2_17_x86_64",
+             "manylinux2014_x86_64", "manylinux_2_5_x86_64", "manylinux1_x86_64", "linux_x86_64")
+# The job image already ships these; pip must never replace them (see processing_entry).
+IMAGE_OWNED = {"torch", "torchvision", "torchaudio", "triton"}
+# Never listed for offline staging: trained from scratch, there are no weights to stage.
+NO_WEIGHTS = {"XRFM"}
+
+
+def _owned_by_image(name: str) -> bool:
+    name = name.lower().replace("_", "-")
+    return name in IMAGE_OWNED or name.startswith("nvidia-")
+
+
+def image_python_tag(image_uri: str) -> str:
+    """'312' for a DLC tag such as ...-gpu-py312-cu130-..."""
+    match = re.search(r"-py(\d)(\d+)(?:-|$)", image_uri)
+    if not match:
+        raise ValueError("Cannot read the Python version from image_uri (expected a DLC tag containing "
+                         "'-py312-' or similar); pass python_version explicitly")
+    return match.group(1) + match.group(2)
+
+
+def image_torch_version(image_uri: str) -> str | None:
+    match = re.search(r":(\d+\.\d+\.\d+)-", image_uri)
+    return match.group(1) if match else None
+
+
+# ----------------------------------------------------------------------------- wheelhouse
+
+def _pip(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run([sys.executable, "-m", "pip", "--disable-pip-version-check", *args],
+                          capture_output=True, text=True, check=False)
+
+
+def _target_flags(python_tag: str) -> list[str]:
+    flags = ["--only-binary=:all:", "--implementation", "cp", "--python-version", python_tag]
+    for platform in PLATFORMS:
+        flags += ["--platform", platform]
+    return flags
+
+
+def _host_matches_image(python_tag: str) -> bool:
+    import platform
+    return (platform.system() == "Linux" and platform.machine() in {"x86_64", "AMD64"}
+            and f"{sys.version_info.major}{sys.version_info.minor}" == python_tag)
+
+
+def build_wheelhouse(destination: Path, requirements: list[str], image_uri: str, *,
+                     python_tag: str | None = None, log: Callable[[str], None] = print) -> list[str]:
+    """Collect every dependency as a wheel for the job image's Python; return the wheel file names.
+
+    On a linux x86_64 host with the image's Python version (e.g. a Studio JupyterLab space) pip
+    resolves natively, so source-only packages (several TabTune dependencies have no wheel) are
+    built into wheels. Any other host can only fetch ready-made binary wheels, which fails when a
+    dependency has none. The image's own torch/CUDA stack is never collected.
+    """
+    from .cloud_code import runtime_requirements
+    python_tag = python_tag or image_python_tag(image_uri)
+    requirements = requirements or runtime_requirements()
+    native = _host_matches_image(python_tag)
+    destination.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="tabtune-wheelhouse-") as scratch:
+        scratch = Path(scratch)
+        (scratch / "requirements.txt").write_text("\n".join(requirements) + "\n", encoding="utf-8")
+        constraints = scratch / "constraints.txt"
+        torch_version = image_torch_version(image_uri)
+        # Resolve against the image's torch so no dependency is chosen that needs a different one.
+        constraints.write_text((f"torch=={torch_version}\n" if torch_version else ""), encoding="utf-8")
+        report = scratch / "report.json"
+        mode = "natively" if native else "for linux x86_64 from binary wheels only (use a linux x86_64 host with " \
+                                         f"Python {python_tag[0]}.{python_tag[1:]} if this fails)"
+        log(f"Resolving dependencies for CPython {python_tag} {mode} ...")
+        flags = [] if native else [*_target_flags(python_tag), "--target", str(scratch / "target")]
+        resolved = _pip("install", "--dry-run", "--ignore-installed", "--quiet", "--report", str(report),
+                        "-c", str(constraints), "-r", str(scratch / "requirements.txt"), *flags)
+        if resolved.returncode != 0:
+            raise RuntimeError("Could not resolve the dependencies for the job image. Run prepare_offline_assets "
+                               f"on a linux x86_64 host with Python {python_tag[0]}.{python_tag[1:]}.\n"
+                               + resolved.stderr[-3000:])
+        items = json.loads(report.read_text(encoding="utf-8"))["install"]
+        pins = sorted({f"{i['metadata']['name']}=={i['metadata']['version']}" for i in items
+                       if not _owned_by_image(i["metadata"]["name"])})
+        log(f"Collecting {len(pins)} wheels (the image's torch/CUDA stack is excluded) ...")
+        for start in range(0, len(pins), 25):
+            part = (_pip("wheel", "--no-deps", "--quiet", "-w", str(destination), *pins[start:start + 25])
+                    if native else
+                    _pip("download", "--no-deps", "--quiet", "-d", str(destination),
+                         *_target_flags(python_tag), *pins[start:start + 25]))
+            if part.returncode != 0:
+                raise RuntimeError("Wheel collection failed:\n" + part.stderr[-3000:])
+    return sorted(p.name for p in destination.glob("*.whl"))
+
+
+# ----------------------------------------------------------------------------- checkpoints
+
+def _is_loopback(host: Any) -> bool:
+    return isinstance(host, str) and (host in {"localhost", "::1", ""} or host.startswith("127."))
+
+
+def block_network() -> None:
+    """In-process guard: any non-loopback connection or DNS lookup raises, as it would in an isolated job."""
+    real_connect, real_connect_ex, real_lookup = (socket.socket.connect, socket.socket.connect_ex,
+                                                  socket.getaddrinfo)
+
+    def _check(sock, address):
+        if sock.family in (socket.AF_INET, socket.AF_INET6) and not _is_loopback(address[0]):
+            raise OSError(f"network blocked (offline verification): {address[0]}")
+
+    def connect(self, address):
+        _check(self, address)
+        return real_connect(self, address)
+
+    def connect_ex(self, address):
+        _check(self, address)
+        return real_connect_ex(self, address)
+
+    def lookup(host, *args, **kwargs):
+        if not _is_loopback(host):
+            raise socket.gaierror(f"network blocked (offline verification): {host}")
+        return real_lookup(host, *args, **kwargs)
+
+    socket.socket.connect, socket.socket.connect_ex, socket.getaddrinfo = connect, connect_ex, lookup
+
+
+def _synthetic_frame():
+    import numpy as np
+    import pandas as pd
+    rng = np.random.default_rng(0)
+    n = 12 * 40
+    X = pd.DataFrame(rng.normal(size=(n, 6)), columns=[f"f{i}" for i in range(6)])
+    y = (X["f0"] + 0.5 * X["f1"] + rng.normal(size=n) > 0.5).astype(int)
+    months = np.repeat(pd.date_range("2025-01-01", periods=12, freq="MS"), 40)
+    return X.assign(id=range(n), target=y, date=months)
+
+
+def warm_model(model: str, cache_root: Path, *, offline: bool) -> dict[str, Any]:
+    """Load ``model`` and score a tiny synthetic frame through the same code path as a job."""
+    configure_cache_env(cache_root, offline=offline)
+    if offline:
+        block_network()
+    try:
+        from .cloud_planning import _remote_profile
+        from .models import BenchmarkConfig
+        from .planning import (_assemble_plan, _validate_config, resolve_seed, split_masks)
+        from .worker import execute_model
+        df = _synthetic_frame()
+        config = resolve_seed(BenchmarkConfig("id", "target", "date", oot_months=2, seed=0,
+                                              include_noncommercial=True))
+        features, positive, negative = _validate_config(df, config)
+        train, valid, source, cutoff = split_masks(df, config)
+        profile = _remote_profile(df, features, train, valid)
+        plan = _assemble_plan(df, config, features, positive, negative, train, valid, source, cutoff, profile)
+        item = next((m for m in plan.models if m.name == model), None)
+        if item is None:
+            return {"status": "failed", "reason": "model is not in the TabTune registry"}
+        if item.status != "ready":
+            return {"status": "skipped", "reason": item.reason or item.status}
+        import torch
+        item.tuning_params = {"device": "cuda" if torch.cuda.is_available() else "cpu"}
+        with tempfile.TemporaryDirectory() as scratch:
+            execute_model(df, plan, item, Path(scratch) / "scores.parquet")
+        return {"status": "ok", "device": item.tuning_params["device"]}
+    except BaseException as exc:  # noqa: BLE001 - every failure mode must be recorded, not raised
+        return {"status": "failed", "reason": f"{type(exc).__name__}: {str(exc)[:500]}",
+                "traceback": traceback.format_exc()[-3000:]}
+
+
+def _isolated(command: list[str]) -> list[str]:
+    """Run inside an empty network namespace when the host allows it (also covers subprocesses)."""
+    if shutil.which("unshare") and subprocess.run(["unshare", "--net", "--map-root-user", "true"],
+                                                  capture_output=True).returncode == 0:
+        quoted = " ".join(subprocess.list2cmdline([c]) if " " in c else c for c in command)
+        return ["unshare", "--net", "--map-root-user", "sh", "-c",
+                f"ip link set lo up >/dev/null 2>&1; exec {quoted}"]
+    return command
+
+
+def _run_model(model: str, cache_root: Path, *, offline: bool, timeout: int) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as scratch:
+        out = Path(scratch) / "result.json"
+        command = [sys.executable, "-m", "tabtune_baseline.offline_assets", "warm-model",
+                   "--model", model, "--cache", str(cache_root), "--out", str(out)]
+        if offline:
+            command = _isolated(command + ["--offline"])
+        try:
+            done = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return {"status": "failed", "reason": f"timed out after {timeout}s"}
+        if out.exists():
+            return json.loads(out.read_text(encoding="utf-8"))
+        return {"status": "failed", "reason": "worker process died: " + (done.stderr or done.stdout)[-500:]}
+
+
+def registry_models() -> list[str]:
+    from tabtune.registry import list_models
+    return [s.name for s in list_models(task="classification", strategy="inference")]
+
+
+def warm_checkpoints(cache_root: Path, models: list[str] | None = None, *, timeout: int = 3600,
+                     log: Callable[[str], None] = print) -> dict[str, dict[str, Any]]:
+    """Fill ``cache_root`` online, then prove every model loads again with no network."""
+    results: dict[str, dict[str, Any]] = {}
+    for name in models or registry_models():
+        if name in NO_WEIGHTS:
+            results[name] = {"status": "skipped", "reason": "trains from scratch; no pretrained weights"}
+            continue
+        log(f"[{name}] downloading and loading (online) ...")
+        online = _run_model(name, cache_root, offline=False, timeout=timeout)
+        if online["status"] != "ok":
+            results[name] = {**online, "phase": "online"}
+            log(f"[{name}] {online['status']}: {online.get('reason')}")
+            continue
+        log(f"[{name}] verifying with the network blocked ...")
+        offline = _run_model(name, cache_root, offline=True, timeout=timeout)
+        results[name] = {**offline, "phase": "offline"}
+        log(f"[{name}] {offline['status']}" + (f": {offline.get('reason')}" if offline["status"] != "ok" else ""))
+    return results
+
+
+# ----------------------------------------------------------------------------- S3
+
+def _split(uri: str) -> tuple[str, str]:
+    bucket, _, key = uri[5:].partition("/")
+    return bucket, key.rstrip("/") + "/"
+
+
+def upload_tree(s3, uri: str, root: Path, *, kms_key_id: str | None = None,
+                skip_dirs: frozenset[str] = frozenset({"blobs", ".locks", ".no_exist"})) -> int:
+    """Upload a directory. Symlinks are followed so HF snapshots become plain files (blobs are skipped)."""
+    bucket, prefix = _split(uri)
+    extra = ({"ServerSideEncryption": "aws:kms", "SSEKMSKeyId": kms_key_id} if kms_key_id
+             else {"ServerSideEncryption": "AES256"})
+    count = 0
+    for folder, dirs, names in os.walk(root, followlinks=True):
+        dirs[:] = [d for d in dirs if d not in skip_dirs]
+        for name in names:
+            path = Path(folder) / name
+            if path.is_file():
+                s3.upload_file(str(path), bucket, prefix + path.relative_to(root).as_posix(), ExtraArgs=extra)
+                count += 1
+    return count
+
+
+def load_manifest(s3, assets_uri: str) -> dict[str, Any] | None:
+    bucket, prefix = _split(assets_uri)
+    try:
+        body = s3.get_object(Bucket=bucket, Key=prefix + MANIFEST_NAME)["Body"].read()
+    except Exception as exc:
+        if str(getattr(exc, "response", {}).get("Error", {}).get("Code", "")) in {"NoSuchKey", "404"}:
+            return None
+        raise
+    return json.loads(body)
+
+
+def check_manifest(manifest: dict[str, Any] | None, image_uri: str,
+                   tabtune_version: str) -> tuple[list[str], dict[str, str]]:
+    """(blocking problems, {model: reason it cannot run offline})."""
+    if manifest is None:
+        return (["offline_assets_uri has no offline_manifest.json: run prepare_offline_assets first"], {})
+    problems: list[str] = []
+    if not manifest.get("wheelhouse"):
+        problems.append("the offline wheelhouse has not been built (prepare_offline_assets)")
+    elif manifest["wheelhouse"].get("python_tag") != image_python_tag(image_uri):
+        problems.append(f"the wheelhouse was built for CPython {manifest['wheelhouse'].get('python_tag')}, "
+                        f"image_uri uses {image_python_tag(image_uri)}; rebuild it")
+    elif manifest["wheelhouse"].get("tabtune_baseline_requirements") is None:
+        problems.append("the wheelhouse manifest is incomplete; rebuild it")
+    if manifest.get("tabtune_version") != tabtune_version:
+        problems.append(f"offline assets were prepared with tabtune {manifest.get('tabtune_version')}, "
+                        f"this environment has {tabtune_version}; rebuild them")
+    if "models" not in manifest:
+        problems.append("model checkpoints have not been staged (prepare_offline_assets)")
+    blocked: dict[str, str] = {}
+    for name, result in (manifest.get("models") or {}).items():
+        if result.get("status") != "ok":
+            blocked[name] = (f"No offline load path verified ({result.get('status')}, {result.get('phase', '-')}): "
+                             f"{result.get('reason')}")
+    return problems, blocked
+
+
+def prepare_offline_assets(assets_uri: str, image_uri: str, *, models: list[str] | None = None,
+                           wheelhouse: bool = True, checkpoints: bool = True,
+                           workdir: str | Path | None = None, kms_key_id: str | None = None,
+                           region: str = "sa-east-1", session=None, timeout: int = 3600,
+                           log: Callable[[str], None] = print) -> dict[str, Any]:
+    """Build the wheelhouse and checkpoint cache locally and upload them with a manifest.
+
+    Needs internet access and (for the checkpoints) the ``tabtune`` environment. Safe to re-run;
+    ``models`` limits the checkpoint step to some models and keeps the others' recorded results.
+    """
+    import importlib.metadata
+    from .cloud_code import runtime_requirements
+    if session is None:
+        import boto3
+        session = boto3.Session(region_name=region)
+    s3 = session.client("s3")
+    base = assets_uri.rstrip("/") + "/"
+    manifest = load_manifest(s3, base) or {}
+    work = Path(workdir) if workdir else Path(tempfile.mkdtemp(prefix="tabtune-offline-"))
+    if wheelhouse:
+        requirements = runtime_requirements()
+        wheels = build_wheelhouse(work / "wheelhouse", requirements, image_uri, log=log)
+        log(f"Uploading {len(wheels)} wheels ...")
+        upload_tree(s3, base + "wheelhouse/", work / "wheelhouse", kms_key_id=kms_key_id)
+        manifest["wheelhouse"] = {"python_tag": image_python_tag(image_uri), "wheels": len(wheels),
+                                  "tabtune_baseline_requirements": requirements}
+    if checkpoints:
+        cache = work / "checkpoints"
+        cache.mkdir(parents=True, exist_ok=True)
+        results = warm_checkpoints(cache, models, timeout=timeout, log=log)
+        log("Uploading checkpoint cache ...")
+        upload_tree(s3, base + "checkpoints/", cache, kms_key_id=kms_key_id)
+        manifest["models"] = {**(manifest.get("models") or {}), **results}
+    manifest.update({"tabtune_version": importlib.metadata.version("tabtune"), "image_uri": image_uri,
+                     "created_utc": datetime.now(timezone.utc).isoformat()})
+    bucket, prefix = _split(base)
+    s3.put_object(Bucket=bucket, Key=prefix + MANIFEST_NAME, Body=json.dumps(manifest, indent=2).encode(),
+                  ServerSideEncryption="aws:kms" if kms_key_id else "AES256",
+                  **({"SSEKMSKeyId": kms_key_id} if kms_key_id else {}))
+    log("Offline assets ready: " + base)
+    for name, result in sorted((manifest.get("models") or {}).items()):
+        if result.get("status") != "ok":
+            log(f"  NOT AVAILABLE OFFLINE  {name}: {result.get('reason')}")
+    return manifest
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m tabtune_baseline.offline_assets")
+    sub = parser.add_subparsers(dest="command", required=True)
+    prep = sub.add_parser("prepare", help="build and upload the wheelhouse and checkpoint cache")
+    prep.add_argument("--assets-uri", required=True)
+    prep.add_argument("--image-uri", required=True)
+    prep.add_argument("--models", nargs="*")
+    prep.add_argument("--skip-wheelhouse", action="store_true")
+    prep.add_argument("--skip-checkpoints", action="store_true")
+    prep.add_argument("--workdir")
+    prep.add_argument("--kms-key-id")
+    prep.add_argument("--region", default="sa-east-1")
+    warm = sub.add_parser("warm-model", help="(internal) load one model on synthetic data")
+    warm.add_argument("--model", required=True)
+    warm.add_argument("--cache", required=True)
+    warm.add_argument("--out", required=True)
+    warm.add_argument("--offline", action="store_true")
+    args = parser.parse_args(argv)
+    if args.command == "warm-model":
+        result = warm_model(args.model, Path(args.cache), offline=args.offline)
+        Path(args.out).write_text(json.dumps(result), encoding="utf-8")
+        return 0
+    prepare_offline_assets(args.assets_uri, args.image_uri, models=args.models,
+                           wheelhouse=not args.skip_wheelhouse, checkpoints=not args.skip_checkpoints,
+                           workdir=args.workdir, kms_key_id=args.kms_key_id, region=args.region)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+@@@END
+@@@FILE 6767dd190a2a16c7d1f722dd3f25797808424d42d1b1f1e8a085466c8aa8df77 1773 src/tabtune_baseline/offline_env.py
+"""Cache-directory and offline-mode environment shared by the offline prep step and the job worker.
+
+SageMaker jobs run with network isolation, so every model checkpoint must already sit in the
+local cache the job mounts from S3. The prep step fills a cache laid out exactly like this one.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+# Environment variable -> sub-directory of the checkpoint root, as read by the TabTune models.
+CACHE_SUBDIRS = {
+    "HF_HOME": "huggingface",
+    "TORCH_HOME": "torch",
+    "XDG_CACHE_HOME": "xdg",
+    "TABPFN_MODEL_CACHE_DIR": "tabpfn",
+    "ILTM_CKPT_DIR": "iltm",
+}
+OFFLINE_FLAGS = {"HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1",
+                 "HF_HUB_DISABLE_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
+
+# Where the S3 "checkpoints" and "wheelhouse" channels are mounted in an isolated job.
+JOB_CHECKPOINT_ROOT = "/opt/ml/processing/input/checkpoints"
+JOB_WHEELHOUSE = "/opt/ml/processing/input/wheelhouse"
+# Where a job with internet access (network_isolation=False) keeps its own downloads.
+ONLINE_CHECKPOINT_ROOT = "/opt/ml/processing/checkpoints"
+
+
+def cache_env(root: str | Path, *, offline: bool) -> dict[str, str]:
+    env = {name: str(Path(root) / sub) for name, sub in CACHE_SUBDIRS.items()}
+    if offline:
+        env.update(OFFLINE_FLAGS)
+    return env
+
+
+def configure_cache_env(root: str | Path, *, offline: bool) -> dict[str, str]:
+    """Point every cache variable at ``root`` (created if absent) and optionally forbid network use."""
+    env = cache_env(root, offline=offline)
+    for name, value in env.items():
+        if name in CACHE_SUBDIRS:
+            Path(value).mkdir(parents=True, exist_ok=True)
+        os.environ[name] = value
+    return env
 
 @@@END
 @@@FILE 9efe5cd14ec8f724ce905d2e1f0f618c52619b34be77516176e36c16670ea54b 9216 src/tabtune_baseline/plan_io.py
@@ -3578,26 +4089,29 @@ def validate_plan(df: pd.DataFrame, plan: RunPlan) -> None:
             raise ValueError(f"{item.name} includes training-only parameters")
 
 @@@END
-@@@FILE 328e2bf5cc819036f55b35186d71be565b1af3b5c6099c035391ead94a3378e0 1696 src/tabtune_baseline/processing_entry.py
+@@@FILE b48b5fe2851d979f8a34f937fa3a49484b4c17ff68261fbf74f036094df474c7 2255 src/tabtune_baseline/processing_entry.py
 """ScriptProcessor entry uploaded to the private run prefix.
 
 Runs in an AWS Deep Learning Container (no custom image). The package arrives from S3 as
-/opt/ml/processing/input/code/code.zip; its dependencies are installed from PyPI with the
-image's own torch/CUDA pinned so pip cannot replace them. Nothing from tabtune_baseline may be
-imported before the install.
+/opt/ml/processing/input/code/code.zip. Its dependencies are installed with the image's own
+torch/CUDA pinned so pip cannot replace them: offline from the S3 wheelhouse channel when the job
+runs with network isolation (no internet at all), otherwise from PyPI. Nothing from
+tabtune_baseline may be imported before the install.
 """
 
 import importlib.metadata
+import os
 import subprocess
 import sys
 import zipfile
 from pathlib import Path
 
 CODE = Path("/opt/ml/processing/input/code")
+WHEELHOUSE = Path("/opt/ml/processing/input/wheelhouse")
 TARGET = Path("/opt/ml/processing/code")
 
 
-def bootstrap(code=CODE, target=TARGET):
+def bootstrap(code=CODE, target=TARGET, wheelhouse=WHEELHOUSE):
     with zipfile.ZipFile(code / "code.zip") as archive:
         archive.extractall(target)
     # Keep the DLC's torch stack: constrain every preinstalled torch/CUDA distribution to its version.
@@ -3606,8 +4120,13 @@ def bootstrap(code=CODE, target=TARGET):
                                          or d.metadata["Name"].lower().startswith("nvidia-"))]
     constraints = target / "constraints.txt"
     constraints.write_text("\n".join(pinned) + "\n", encoding="utf-8")
-    subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
-                    "-c", str(constraints), "-r", str(target / "requirements.txt")], check=True)
+    command = [sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
+               "-c", str(constraints), "-r", str(target / "requirements.txt")]
+    if wheelhouse.is_dir() or os.environ.get("HF_HUB_OFFLINE") == "1":
+        # --no-index: pip must never try to reach PyPI, which a network-isolated job cannot. An empty
+        # wheelhouse then fails fast with pip's "no matching distribution" instead of hanging.
+        command[5:5] = ["--no-index", "--find-links", str(wheelhouse)]
+    subprocess.run(command, check=True)
     # DLCs can ship with pre-existing conflicts, so report rather than abort.
     subprocess.run([sys.executable, "-m", "pip", "check"], check=False)
     sys.path.insert(0, str(target))
@@ -3766,7 +4285,7 @@ tr:last-child td {{ border-bottom:0 }} .num {{ font-variant-numeric:tabular-nums
 </main></body></html>"""
 
 @@@END
-@@@FILE 06b83beee931bbe1383c0212b5e9a91e5ce7fc23321e5a835dabfe8c93ab4173 1950 src/tabtune_baseline/sagemaker.py
+@@@FILE f34aa1bc4f5556c7c0246fa289d3be7b0d0c7e62ed77a6f78170019cfd692497 2410 src/tabtune_baseline/sagemaker.py
 """Public, optional SageMaker Processing API.
 
 Importing this module never loads the SageMaker SDK or a model checkpoint.
@@ -3815,6 +4334,16 @@ def resume_sagemaker_baseline(run_uri: str, output_dir: str | Path) -> CloudBenc
     """Reconcile a staged run and continue it without duplicate submissions."""
     from .cloud_runtime import resume_run
     return resume_run(run_uri, Path(output_dir))
+
+
+def prepare_offline_assets(assets_uri: str, image_uri: str, **kwargs):
+    """Stage the wheelhouse and model checkpoints that network-isolated jobs need (run with internet).
+
+    See ``tabtune_baseline.offline_assets``; also available as
+    ``python -m tabtune_baseline.offline_assets prepare --assets-uri ... --image-uri ...``.
+    """
+    from .offline_assets import prepare_offline_assets as _prepare
+    return _prepare(assets_uri, image_uri, **kwargs)
 
 @@@END
 @@@FILE 20d24545b92af076ffb486936bbd61da12620b49a604217c474dc361fca7a476 10266 src/tabtune_baseline/worker.py
@@ -4356,7 +4885,7 @@ def test_report_flags_noncommercial_models_and_shows_baseline_comparison():
     assert "could not be evaluated" in render_report(plan, [], "fixture", [], "ValueError: boom")
 
 @@@END
-@@@FILE ad0e87edd840fccbe35211bd79c12fe7091108175097eac906b4113a71a4329c 3383 tests/test_cloud_adapter.py
+@@@FILE 6bc049221b51d3a1dcf1c2bfbfffe37b824a3f1222ad416961816dd7c01f0032 5325 tests/test_cloud_adapter.py
 from types import SimpleNamespace
 
 from tabtune_baseline.cloud_adapter import SageMakerAdapter
@@ -4382,6 +4911,8 @@ def test_script_processor_request_contract(monkeypatch):
 
     monkeypatch.setattr("tabtune_baseline.cloud_adapter._sdk",
                         lambda: (Input, Output, ScriptProcessor, object))
+    monkeypatch.setattr("tabtune_baseline.cloud_adapter._network_config",
+                        lambda isolated: SimpleNamespace(enable_network_isolation=isolated))
     adapter = SageMakerAdapter(settings(), SimpleNamespace(client=lambda _: object()), sdk_session=object())
     layout = CloudOutputLayout("s3://private-benchmark/runs/run123/")
     assert adapter.submit(layout, model="TabPFN", number=2,
@@ -4392,7 +4923,13 @@ def test_script_processor_request_contract(monkeypatch):
     assert captured["init"]["max_runtime_in_seconds"] == 21600
     assert captured["run"]["job_name"] == "tabtune-run123-tabpfn-2"
     assert captured["run"]["wait"] is False and captured["run"]["logs"] is False
-    assert len(captured["run"]["inputs"]) == 4
+    assert [i.input_name for i in captured["run"]["inputs"]] == [
+        "dataset", "code", "plan", "attempt", "wheelhouse", "checkpoints"]
+    assert captured["run"]["inputs"][4].source == "s3://private-benchmark/offline/wheelhouse/"
+    assert captured["run"]["inputs"][5].destination == "/opt/ml/processing/input/checkpoints"
+    assert captured["init"]["network_config"].enable_network_isolation is True
+    assert captured["init"]["env"]["HF_HUB_OFFLINE"] == "1"
+    assert captured["init"]["env"]["HF_HOME"] == "/opt/ml/processing/input/checkpoints/huggingface"
     assert captured["run"]["inputs"][1].source == layout.code_uri
     assert captured["run"]["outputs"][0].destination == layout.attempt_output_uri("TabPFN", 2)
 
@@ -4407,6 +4944,7 @@ def test_kms_applies_to_outputs_and_only_ebs_volumes(monkeypatch):
     monkeypatch.setattr("tabtune_baseline.cloud_adapter._sdk",
                         lambda: (lambda **kwargs: kwargs, lambda **kwargs: kwargs,
                                  ScriptProcessor, object))
+    monkeypatch.setattr("tabtune_baseline.cloud_adapter._network_config", lambda isolated: None)
     from dataclasses import replace
     adapter = SageMakerAdapter(replace(settings(), kms_key_id="arn:aws:kms:sa-east-1:123456789012:key/test"),
                                SimpleNamespace(client=lambda _: object()), sdk_session=object())
@@ -4426,6 +4964,30 @@ def test_code_archive_ships_package_and_requirements_without_image():
             "requirements.txt"} <= names
     requirements = archive.read("requirements.txt").decode().splitlines()
     assert "tabtune==0.2.1" in requirements and not any("sagemaker" in r or "pytest" in r for r in requirements)
+
+
+def test_without_isolation_job_has_internet_and_no_offline_channels(monkeypatch):
+    from dataclasses import replace
+    captured = {}
+
+    class ScriptProcessor:
+        def __init__(self, **kwargs):
+            captured["init"] = kwargs
+
+        def run(self, **kwargs):
+            captured["run"] = kwargs
+
+    monkeypatch.setattr("tabtune_baseline.cloud_adapter._sdk",
+                        lambda: (lambda **kw: SimpleNamespace(**kw), lambda **kw: kw, ScriptProcessor, object))
+    monkeypatch.setattr("tabtune_baseline.cloud_adapter._network_config",
+                        lambda isolated: SimpleNamespace(enable_network_isolation=isolated))
+    cloud = replace(settings(), network_isolation=False, offline_assets_uri=None)
+    SageMakerAdapter(cloud, SimpleNamespace(client=lambda _: object()), sdk_session=object()).submit(
+        CloudOutputLayout("s3://private-benchmark/runs/run123/"), model="TabPFN", number=1,
+        job_name="one", instance_type="ml.g5.xlarge")
+    assert captured["init"]["network_config"].enable_network_isolation is False
+    assert captured["init"]["env"] is None
+    assert len(captured["run"]["inputs"]) == 4
 
 @@@END
 @@@FILE c303641eb70bbe1fd55717891e48a4435bf29a9a8c606b07be9d707ce1c29db2 3687 tests/test_cloud_retry.py
@@ -5020,6 +5582,180 @@ def test_no_retrain_when_features_are_not_reduced(tmp_path, monkeypatch):
     assert [r["kind"] for r in rows] == ["provided"]
 
 @@@END
+@@@FILE 85b0f0e3fe09fffc26a9602e23aa033ad75e9646cf291320fec24581f3cd33d4 7904 tests/test_offline_assets.py
+import json
+import socket
+import subprocess
+import sys
+from dataclasses import replace
+from types import SimpleNamespace
+
+import pytest
+
+from tabtune_baseline import offline_assets as oa
+from tabtune_baseline.cloud_preflight import inspect_account
+from tabtune_baseline.models import SageMakerConfig
+from test_sagemaker_contracts import settings
+
+IMAGE = ("763104351884.dkr.ecr.sa-east-1.amazonaws.com/pytorch-training:"
+         "2.9.0-gpu-py312-cu130-ubuntu22.04-sagemaker-v2.2-2026-09-07-22-13-38")
+
+
+def test_isolation_requires_offline_assets_prefix():
+    with pytest.raises(ValueError, match="offline_assets_uri"):
+        replace(settings(), offline_assets_uri=None)
+    with pytest.raises(ValueError, match="not a bucket root"):
+        replace(settings(), offline_assets_uri="s3://private-benchmark/")
+    assert replace(settings(), network_isolation=False, offline_assets_uri=None).network_isolation is False
+
+
+def test_image_tag_parsing():
+    assert oa.image_python_tag(IMAGE) == "312"
+    assert oa.image_torch_version(IMAGE) == "2.9.0"
+    with pytest.raises(ValueError, match="Python version"):
+        oa.image_python_tag("123456789012.dkr.ecr.sa-east-1.amazonaws.com/x:v1")
+    assert oa._owned_by_image("nvidia-cudnn-cu13") and oa._owned_by_image("torch")
+    assert not oa._owned_by_image("pandas")
+
+
+def good_manifest(**changes):
+    manifest = {"wheelhouse": {"python_tag": "312", "wheels": 10, "tabtune_baseline_requirements": ["pandas"]},
+                "tabtune_version": "0.2.1", "models": {"TabPFN": {"status": "ok"},
+                "Mitra": {"status": "failed", "phase": "offline", "reason": "URLError: no network"}}}
+    manifest.update(changes)
+    return manifest
+
+
+def test_manifest_check_blocks_models_without_offline_path():
+    problems, blocked = oa.check_manifest(good_manifest(), IMAGE, "0.2.1")
+    assert problems == [] and list(blocked) == ["Mitra"] and "no network" in blocked["Mitra"]
+
+
+@pytest.mark.parametrize("manifest, tabtune, text", [
+    (None, "0.2.1", "run prepare_offline_assets"),
+    (good_manifest(wheelhouse=None), "0.2.1", "wheelhouse has not been built"),
+    (good_manifest(wheelhouse={"python_tag": "311", "tabtune_baseline_requirements": []}), "0.2.1", "CPython 311"),
+    (good_manifest(), "0.3.0", "rebuild"),
+    ({"wheelhouse": good_manifest()["wheelhouse"], "tabtune_version": "0.2.1"}, "0.2.1", "checkpoints have not been staged"),
+])
+def test_manifest_check_problems(manifest, tabtune, text):
+    problems, _ = oa.check_manifest(manifest, IMAGE, tabtune)
+    assert any(text in p for p in problems)
+
+
+class FakeS3:
+    def __init__(self, manifest):
+        self.manifest = manifest
+
+    def get_object(self, Bucket, Key):
+        assert Key == "offline/offline_manifest.json"
+        if self.manifest is None:
+            error = Exception("missing")
+            error.response = {"Error": {"Code": "NoSuchKey"}}
+            raise error
+        return {"Body": SimpleNamespace(read=lambda: json.dumps(self.manifest).encode())}
+
+    def __getattr__(self, name):
+        return lambda *a, **k: {"LocationConstraint": "sa-east-1"} if name == "get_bucket_location" else {}
+
+
+def fake_session(manifest):
+    class Client(FakeS3):
+        def get_caller_identity(self):
+            return {"Account": "123456789012"}
+
+        def get_paginator(self, name):
+            return self
+
+        def paginate(self, **kwargs):
+            return []
+
+    return SimpleNamespace(client=lambda service: Client(manifest))
+
+
+def test_preflight_uses_manifest(monkeypatch):
+    monkeypatch.setattr("importlib.metadata.version", lambda name: "0.2.1")
+    cloud = replace(settings(), image_uri=IMAGE.replace("763104351884", "123456789012"))
+    result = inspect_account(cloud, session=fake_session(good_manifest()))
+    assert set(result.offline_blocked) == {"Mitra"}
+    with pytest.raises(RuntimeError, match="offline assets are not usable"):
+        inspect_account(cloud, session=fake_session(None))
+
+
+def test_blocked_model_is_not_submitted():
+    from tabtune_baseline.cloud_preflight import AccountPreflight
+    from tabtune_baseline.cloud_runtime import _preflight_models
+    from tabtune_baseline import BenchmarkConfig, plan_sagemaker_baseline
+    from test_baseline import frame
+    plan = plan_sagemaker_baseline(frame(), BenchmarkConfig("id", "target", "date"), settings())
+    ready = next(m.name for m in plan.models if m.candidates)
+    state = {"models": {m.name: {"status": "pending"} for m in plan.models}}
+    events = []
+    account = AccountPreflight("123456789012", offline_blocked={ready: "No offline load path verified"})
+    _preflight_models(plan, state, account, lambda kind, **f: events.append((kind, f)))
+    assert state["models"][ready]["status"] == "blocked"
+    assert "offline" in state["models"][ready]["reason"].lower()
+
+
+def test_network_guard_blocks_external_but_not_loopback():
+    code = ("import socket; from tabtune_baseline.offline_assets import block_network; block_network()\n"
+            "s=socket.socket(); s.bind(('127.0.0.1',0)); s.listen(); c=socket.socket(); "
+            "c.connect(s.getsockname()); print('loopback ok')\n"
+            "try:\n socket.create_connection(('example.com',443),timeout=2)\nexcept OSError as e: print('blocked')")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=30)
+    assert out.stdout.split() == ["loopback", "ok", "blocked"], out.stderr
+
+
+def test_upload_tree_follows_symlinks_and_skips_blobs(tmp_path):
+    (tmp_path / "hub/models--a/blobs").mkdir(parents=True)
+    (tmp_path / "hub/models--a/snapshots/h").mkdir(parents=True)
+    blob = tmp_path / "hub/models--a/blobs/abc"
+    blob.write_bytes(b"weights")
+    (tmp_path / "hub/models--a/snapshots/h/model.bin").symlink_to(blob)
+    uploaded = {}
+    s3 = SimpleNamespace(upload_file=lambda path, bucket, key, ExtraArgs: uploaded.update({key: ExtraArgs}))
+    assert oa.upload_tree(s3, "s3://b/offline/checkpoints/", tmp_path) == 1
+    assert list(uploaded) == ["offline/checkpoints/hub/models--a/snapshots/h/model.bin"]
+    assert uploaded[next(iter(uploaded))] == {"ServerSideEncryption": "AES256"}
+
+
+def test_warm_checkpoints_requires_offline_success(monkeypatch, tmp_path):
+    calls = []
+
+    def fake_run(model, cache, *, offline, timeout):
+        calls.append((model, offline))
+        if model == "Bad" and not offline:
+            return {"status": "failed", "reason": "gated repo"}
+        if model == "Net" and offline:
+            return {"status": "failed", "reason": "URLError"}
+        return {"status": "ok"}
+
+    monkeypatch.setattr(oa, "_run_model", fake_run)
+    result = oa.warm_checkpoints(tmp_path, ["Good", "Bad", "Net", "XRFM"], log=lambda m: None)
+    assert [result[n]["status"] for n in ("Good", "Bad", "Net", "XRFM")] == ["ok", "failed", "failed", "skipped"]
+    assert result["Net"]["phase"] == "offline" and result["Bad"]["phase"] == "online"
+    assert ("Bad", True) not in calls and ("XRFM", False) not in calls
+
+
+def test_entry_installs_from_wheelhouse_without_index(monkeypatch, tmp_path):
+    import zipfile
+    from tabtune_baseline import processing_entry
+    code, wheelhouse = tmp_path / "code", tmp_path / "wheelhouse"
+    code.mkdir(); wheelhouse.mkdir()
+    with zipfile.ZipFile(code / "code.zip", "w") as z:
+        z.writestr("requirements.txt", "pandas\n")
+    commands = []
+    monkeypatch.setattr(processing_entry.subprocess, "run", lambda cmd, **k: commands.append(cmd))
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    processing_entry.bootstrap(code, tmp_path / "target", wheelhouse)
+    install = commands[0]
+    assert "--no-index" in install and install[install.index("--find-links") + 1] == str(wheelhouse)
+    commands.clear()
+    monkeypatch.delenv("HF_HUB_OFFLINE", raising=False)
+    processing_entry.bootstrap(code, tmp_path / "target2", tmp_path / "missing")
+    assert "--no-index" not in commands[0]
+
+@@@END
 @@@FILE ef0658e44317c6205eaf13bf84392115132efec16f2227afd58107fe3b8769d6 10820 tests/test_plan_io_and_estimates.py
 import json
 from datetime import datetime, timezone
@@ -5279,7 +6015,7 @@ def test_real_tabpfn_zero_shot(tmp_path):
     assert weights_hash() == before
 
 @@@END
-@@@FILE 25b2d4e23b97ca771bc53821fb52dcdcebe62f0d27d7900044e61d7c01e87d07 5869 tests/test_sagemaker_contracts.py
+@@@FILE 6e230b2d9c846d354c940babf003c23a79f950324748b3f4c9652783a5401f3d 5976 tests/test_sagemaker_contracts.py
 from dataclasses import replace
 
 import pytest
@@ -5300,6 +6036,7 @@ def settings():
         role_arn="arn:aws:iam::123456789012:role/Benchmark",
         image_uri="123456789012.dkr.ecr.sa-east-1.amazonaws.com/baseline@sha256:" + "a" * 64,
         staging_uri="s3://private-benchmark/runs/",
+        offline_assets_uri="s3://private-benchmark/offline/",
     )
 
 
@@ -5404,7 +6141,8 @@ def test_preflight_role_path_and_getrole_denial_are_nonfatal():
     class Session:
         def client(self, service):
             return Client(service)
-    cloud = replace(settings(), role_arn="arn:aws:iam::123456789012:role/service-role/Benchmark")
+    cloud = replace(settings(), role_arn="arn:aws:iam::123456789012:role/service-role/Benchmark",
+                    network_isolation=False)
     result = inspect_account(cloud, session=Session())
     assert role_names == ["Benchmark"]
     assert any("cannot be inspected" in warning for warning in result.warnings)

@@ -30,11 +30,29 @@ python3.11 -m venv .venv-cloud
 .venv-cloud/bin/python -m pip install -e '.[cloud]'
 ```
 
-There is no image to build. Pick an [AWS PyTorch training GPU DLC](https://github.com/aws/deep-learning-containers/blob/master/available_images.md) in `sa-east-1` (registry account `763104351884`, Python 3.10-3.12) and pass its tag as `image_uri`. At run start the tool uploads the package and its dependency list to the private run prefix (`staged/code/code.zip`); each job unpacks it and runs `pip install` from PyPI with the DLC's own torch/CUDA packages pinned, so pip cannot replace them. Jobs therefore need PyPI access (and Hugging Face for checkpoints) and the Processing role needs permission to pull the DLC. The exact installed versions are recorded in each model's `worker_runtime`. Run one real GPU Processing smoke before a production run.
+There is no image to build. Pick an [AWS PyTorch training GPU DLC](https://github.com/aws/deep-learning-containers/blob/master/available_images.md) in `sa-east-1` (registry account `763104351884`, Python 3.10-3.12) and pass its tag as `image_uri`. At run start the tool uploads the package and its dependency list to the private run prefix (`staged/code/code.zip`); each job unpacks it and installs the dependencies with the DLC's own torch/CUDA packages pinned, so pip cannot replace them. The Processing role needs permission to pull the DLC. The exact installed versions are recorded in each model's `worker_runtime`. Run one real GPU Processing smoke before a production run.
+
+### Network isolation (default)
+
+Every job is created with `EnableNetworkIsolation=True`, as the company SageMaker policy requires: the container has **no internet** (no PyPI, no Hugging Face); S3 input and output channels still work. So everything a job downloads must be staged in S3 beforehand, once per tool/TabTune/image version, from a machine that **has internet** (a Studio JupyterLab space, a laptop, CI). It needs `.[cloud]` installed (so TabTune is importable), write access to the assets prefix and, for the most faithful check, a GPU:
+
+```python
+from tabtune_baseline import prepare_offline_assets
+prepare_offline_assets("s3://your-private-bucket/tabtune-offline/", image_uri="763104351884...:<DLC tag>")
+# or: python -m tabtune_baseline.offline_assets prepare --assets-uri s3://... --image-uri ...
+```
+
+It writes three things under that prefix:
+
+* `wheelhouse/`: every dependency as a wheel for the image's Python (read from the DLC tag), without the image's torch/CUDA. Jobs run `pip install --no-index --find-links`. Use a linux x86_64 host with the image's Python version, so source-only dependencies can be built into wheels; on any other host only dependencies with ready binary wheels can be collected.
+* `checkpoints/`: the model caches (`HF_HOME`, `TORCH_HOME`, `XDG_CACHE_HOME`, `TABPFN_MODEL_CACHE_DIR`, `ILTM_CKPT_DIR`), mounted into the job as an S3 channel. Jobs set `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` and load weights from there. Gated repositories (TabPFN 2.5+, etc.) need `HF_TOKEN` and an accepted licence on the preparing machine only.
+* `offline_manifest.json`: every TabTune model is loaded once online on tiny synthetic data, then **again with the network blocked** (a network namespace or a socket guard). Only models that pass are `ok`. At launch the tool reads the manifest; a model without a verified offline load path is shown as blocked with the recorded reason instead of failing in a job. A manifest built for another Python version or TabTune version stops the launch.
+
+Set `SageMakerConfig(offline_assets_uri="s3://.../tabtune-offline/")`. `network_isolation=False` restores the old behaviour (jobs reach PyPI and Hugging Face) for accounts without the policy. The tool only submits Processing jobs, so there is no Training-job path to cover.
 
 Use [the first-run validation record](SAGEMAKER_FIRST_RUN_VALIDATION.md) for the exact image, account, checkpoint, score, artifact, resume, and failure checks to complete in AWS.
 
-The Studio caller needs permission to inspect the account, Processing quotas and active jobs, role, and to submit/describe jobs and read CloudWatch Processing logs. It needs read/write/delete access to one **private** S3 prefix in `sa-east-1`. The Processing role needs permission to pull the AWS DLC image, S3 input/output, CloudWatch logging, and outbound access to checkpoint hosts such as Hugging Face (or a configured private route). If a KMS key is selected, both caller and job role need its S3 encryption permissions. Processing quotas may start at zero; request a per-type increase in Service Quotas. Quota availability does not reserve capacity.
+The Studio caller needs permission to inspect the account, Processing quotas and active jobs, role, and to submit/describe jobs and read CloudWatch Processing logs. It needs read/write/delete access to one **private** S3 prefix in `sa-east-1`. The Processing role needs permission to pull the AWS DLC image, S3 input/output, CloudWatch logging, and read access to the offline assets prefix (no outbound access is needed with network isolation). The caller of `prepare_offline_assets` needs write access to it. If a KMS key is selected, both caller and job role need its S3 encryption permissions. Processing quotas may start at zero; request a per-type increase in Service Quotas. Quota availability does not reserve capacity.
 
 ### Plan, run, and resume
 
@@ -53,6 +71,7 @@ cloud = SageMakerConfig(
     role_arn="arn:aws:iam::123456789012:role/your-processing-role",
     image_uri="763104351884.dkr.ecr.sa-east-1.amazonaws.com/pytorch-training:<DLC tag>",
     staging_uri="s3://your-private-bucket/tabtune-runs/",
+    offline_assets_uri="s3://your-private-bucket/tabtune-offline/",   # filled by prepare_offline_assets
 )
 plan = plan_sagemaker_baseline(df, config, cloud)
 print(plan.baseline.config.seed, plan.baseline.profile["limits"])     # limits table

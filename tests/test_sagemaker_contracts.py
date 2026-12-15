@@ -18,6 +18,7 @@ def settings():
         role_arn="arn:aws:iam::123456789012:role/Benchmark",
         image_uri="123456789012.dkr.ecr.sa-east-1.amazonaws.com/baseline@sha256:" + "a" * 64,
         staging_uri="s3://private-benchmark/runs/",
+        offline_assets_uri="s3://private-benchmark/offline/",
     )
 
 
@@ -122,7 +123,8 @@ def test_preflight_role_path_and_getrole_denial_are_nonfatal():
     class Session:
         def client(self, service):
             return Client(service)
-    cloud = replace(settings(), role_arn="arn:aws:iam::123456789012:role/service-role/Benchmark")
+    cloud = replace(settings(), role_arn="arn:aws:iam::123456789012:role/service-role/Benchmark",
+                    network_isolation=False)
     result = inspect_account(cloud, session=Session())
     assert role_names == ["Benchmark"]
     assert any("cannot be inspected" in warning for warning in result.warnings)
