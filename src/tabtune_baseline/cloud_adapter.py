@@ -7,6 +7,7 @@ from typing import Any
 
 from .cloud_catalog import _snapshot
 from .models import CloudOutputLayout, SageMakerConfig
+from .offline_env import JOB_CHECKPOINT_ROOT, JOB_WHEELHOUSE, cache_env
 
 
 def _sdk():
@@ -16,6 +17,17 @@ def _sdk():
     except ImportError as exc:
         raise RuntimeError('Install the optional cloud dependencies: pip install -e ".[cloud]"') from exc
     return ProcessingInput, ProcessingOutput, ScriptProcessor, Session
+
+
+def _network_config(isolated: bool):
+    from sagemaker.network import NetworkConfig
+    return NetworkConfig(enable_network_isolation=isolated)
+
+
+def offline_asset_uris(cloud: SageMakerConfig) -> tuple[str, str]:
+    """(wheelhouse prefix, checkpoint prefix) written by ``prepare_offline_assets``."""
+    base = cloud.offline_assets_uri.rstrip("/") + "/"
+    return base + "wheelhouse/", base + "checkpoints/"
 
 
 @dataclass
@@ -39,7 +51,10 @@ class SageMakerAdapter:
             output_kms_key=self.cloud.kms_key_id,
             volume_kms_key=self.cloud.kms_key_id if storage == "EBS only" else None,
             max_runtime_in_seconds=self.cloud.max_runtime_seconds,
-            sagemaker_session=session)
+            sagemaker_session=session,
+            # With isolation the container has no network at all; S3 channels still work.
+            network_config=_network_config(self.cloud.network_isolation),
+            env=cache_env(JOB_CHECKPOINT_ROOT, offline=True) if self.cloud.network_isolation else None)
         inputs = [
             Input(source=layout.dataset_uri, destination="/opt/ml/processing/input/data", input_name="dataset"),
             Input(source=layout.code_uri, destination="/opt/ml/processing/input/code", input_name="code"),
@@ -47,6 +62,10 @@ class SageMakerAdapter:
             Input(source=layout.key(f"attempts/{model}/{number}/attempt.json"),
                   destination="/opt/ml/processing/input/attempt", input_name="attempt"),
         ]
+        if self.cloud.network_isolation:
+            wheelhouse, checkpoints = offline_asset_uris(self.cloud)
+            inputs += [Input(source=wheelhouse, destination=JOB_WHEELHOUSE, input_name="wheelhouse"),
+                       Input(source=checkpoints, destination=JOB_CHECKPOINT_ROOT, input_name="checkpoints")]
         output = Output(source="/opt/ml/processing/output",
                         destination=layout.attempt_output_uri(model, number), output_name="artifacts")
         processor.run(

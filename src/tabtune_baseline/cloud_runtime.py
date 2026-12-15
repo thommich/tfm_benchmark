@@ -59,7 +59,11 @@ def _preflight_models(plan: SageMakerPlan, state: dict, account, emit) -> None:
         record = state["models"][cloud_model.name]
         if record["status"] != "pending":
             continue
-        if not cloud_model.candidates:
+        if cloud_model.name in account.offline_blocked:
+            record["status"] = "blocked"
+            record["reason"] = account.offline_blocked[cloud_model.name]
+            emit("model_blocked", model=cloud_model.name, reason=record["reason"])
+        elif not cloud_model.candidates:
             record["status"] = "blocked"
             record["reason"] = "; ".join(cloud_model.unavailable_reasons)
             emit("model_blocked", model=cloud_model.name, reason=record["reason"])

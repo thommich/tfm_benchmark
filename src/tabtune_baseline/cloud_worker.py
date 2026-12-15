@@ -16,6 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 from .models import ModelPlan, SageMakerPlan
+from .offline_env import JOB_CHECKPOINT_ROOT, ONLINE_CHECKPOINT_ROOT, configure_cache_env
 from .planning import dataframe_fingerprint
 from .planning import validate_plan as _validate_plan
 from .worker import execute_model
@@ -81,13 +82,11 @@ def run_one(data: Path, plan_file: Path, attempt_file: Path, output: Path) -> di
         emit("gpu", name=props.name, vram_bytes=props.total_memory,
              torch=torch.__version__, cuda=torch.version.cuda,
              cudnn=torch.backends.cudnn.version())
-        cache = Path("/opt/ml/processing/checkpoints")
-        cache.mkdir(parents=True, exist_ok=True)
-        os.environ["HF_HOME"] = str(cache / "huggingface")
-        os.environ["TORCH_HOME"] = str(cache / "torch")
-        os.environ["XDG_CACHE_HOME"] = str(cache / "xdg")
-        os.environ["TABPFN_MODEL_CACHE_DIR"] = str(cache / "tabpfn")
-        os.environ["ILTM_CKPT_DIR"] = str(cache / "iltm")
+        if cloud.cloud.network_isolation:
+            # Checkpoints were staged in S3 and mounted as a channel; nothing may be downloaded.
+            configure_cache_env(JOB_CHECKPOINT_ROOT, offline=True)
+        else:
+            configure_cache_env(ONLINE_CHECKPOINT_ROOT, offline=False)
         if item.name == "TabICLv2" and item.model_params.get("kv_cache"):
             offload = Path("/opt/ml/processing/scratch/tabiclv2_kv")
             offload.mkdir(parents=True, exist_ok=True)

@@ -16,6 +16,7 @@ class AccountPreflight:
     active_jobs: dict[str, int] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     active_job_names: set[str] = field(default_factory=set)
+    offline_blocked: dict[str, str] = field(default_factory=dict)
 
     def available(self, candidate: InstanceCandidate) -> int | None:
         quota = self.quotas.get(candidate.instance_type)
@@ -35,8 +36,9 @@ def _session(cloud: SageMakerConfig):
 def inspect_account(cloud: SageMakerConfig, *, session=None) -> AccountPreflight:
     """Validate the caller, bucket, IAM role, readable quotas.
 
-    IAM/route checks from Studio cannot prove the Processing job role's runtime
-    network access; the real GPU smoke remains the authority for that gate.
+    With network isolation the jobs have no internet, so the staged offline assets (wheelhouse,
+    checkpoints, manifest) are verified here and models without an offline load path are listed
+    in ``offline_blocked``. Only a real GPU job proves the assets work inside the image.
     """
     session = session or _session(cloud)
     try:
@@ -56,6 +58,18 @@ def inspect_account(cloud: SageMakerConfig, *, session=None) -> AccountPreflight
             raise ValueError(f"Staging bucket is in {location!r}, expected {cloud.region}")
     except Exception as exc:
         raise RuntimeError(f"S3 staging bucket is inaccessible or in the wrong Region: {exc}") from exc
+    if cloud.network_isolation:
+        import importlib.metadata
+        from .offline_assets import check_manifest, load_manifest
+        try:
+            manifest = load_manifest(s3, cloud.offline_assets_uri)
+        except Exception as exc:
+            raise RuntimeError(f"Offline assets cannot be read from {cloud.offline_assets_uri}: {exc}") from exc
+        problems, output.offline_blocked = check_manifest(
+            manifest, cloud.image_uri, importlib.metadata.version("tabtune"))
+        if problems:
+            raise RuntimeError("Network isolation is on but the offline assets are not usable: "
+                               + "; ".join(problems))
     role_name = cloud.role_arn.rsplit("/", 1)[-1]
     try:
         session.client("iam").get_role(RoleName=role_name)

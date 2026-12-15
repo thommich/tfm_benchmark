@@ -8,7 +8,7 @@ counts, statuses, and links to private AWS logs) in your private run notes.
 ## 1. Image and account gate
 
 - Choose the AWS PyTorch GPU DLC tag (`image_uri`). Confirm the job role can pull it,
-  the job can reach PyPI, and the job log shows the code bundle install succeeding. Record
+  the job (created with network isolation) installs the code bundle from the S3 wheelhouse with `pip --no-index`, and the job log shows that install succeeding. Run `prepare_offline_assets` first and confirm `offline_manifest.json` lists the models you need as `ok`; the offline check on the preparing machine does not prove the image has every native library, only this job does. Record
   the DLC tag/digest and the Python, torch, CUDA and TabTune versions from `worker_runtime`.
   A local development environment is not this test.
 - In the Studio caller account, check the private staging bucket's Region,
@@ -45,8 +45,8 @@ the full benchmark before the one-model result passes these checks.
   runtime/cost estimate. There should be no access to an unrelated SageMaker
   default bucket and no duplicate submission for that attempt.
 - In CloudWatch, verify CUDA sees the expected GPU and the worker reaches
-  snapshot validation, fit, predict, and completion. Verify outbound checkpoint
-  access from the **job role/network**, not merely from Studio. Confirm TabPFN
+  snapshot validation, fit, predict, and completion. Verify checkpoints load from the
+  mounted S3 `checkpoints` channel with the job network isolated (no outbound access), not merely from Studio. Confirm TabPFN
   loads v2 classifier weights (`Prior-Labs/TabPFN-v2-clf`, described as
   `Prior-Labs/TabPFN-v2` in the registry), never v2.5, and records a local
   checkpoint SHA-256. If the checkpoint cannot be obtained, the job must fail;

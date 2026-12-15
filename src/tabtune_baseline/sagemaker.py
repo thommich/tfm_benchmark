@@ -46,3 +46,13 @@ def resume_sagemaker_baseline(run_uri: str, output_dir: str | Path) -> CloudBenc
     """Reconcile a staged run and continue it without duplicate submissions."""
     from .cloud_runtime import resume_run
     return resume_run(run_uri, Path(output_dir))
+
+
+def prepare_offline_assets(assets_uri: str, image_uri: str, **kwargs):
+    """Stage the wheelhouse and model checkpoints that network-isolated jobs need (run with internet).
+
+    See ``tabtune_baseline.offline_assets``; also available as
+    ``python -m tabtune_baseline.offline_assets prepare --assets-uri ... --image-uri ...``.
+    """
+    from .offline_assets import prepare_offline_assets as _prepare
+    return _prepare(assets_uri, image_uri, **kwargs)
